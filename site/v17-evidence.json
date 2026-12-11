@@ -1,0 +1,193 @@
+{
+  "version": "17.0",
+  "source": "https://github.com/ZhuoranLu/Trustworthy-ML",
+  "path": "data/expTwoFinalPredictionsValid1125.csv",
+  "blob": "a27f9023d2dd522477c45c7f55e4439972917c9b",
+  "retrieved": "2026-12-11",
+  "rows": 13980,
+  "participants": 466,
+  "correctness_mismatches": 0,
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 1717,
+    "unit": "participant within group",
+    "interval": "empirical percentile, index floor(p*n)",
+    "estimand": "pooled trial rate; cluster resampling"
+  },
+  "groups": [
+    {
+      "group": "50|all",
+      "participants": 252,
+      "trials": 7560,
+      "ai_correct": 4284,
+      "initial_correct": 4688,
+      "final_correct": 4637,
+      "harm_N": 1707,
+      "harm_n": 292,
+      "benefit_N": 1303,
+      "benefit_n": 313,
+      "gain_ci": [
+        -0.013888888888888888,
+        0.0003968253968253968
+      ],
+      "harm_ci": [
+        0.143026706231454,
+        0.20174927113702623
+      ],
+      "benefit_ci": [
+        0.20810600155884645,
+        0.2743295019157088
+      ]
+    },
+    {
+      "group": "50|post",
+      "participants": 252,
+      "trials": 2520,
+      "ai_correct": 1764,
+      "initial_correct": 1418,
+      "final_correct": 1457,
+      "harm_N": 412,
+      "harm_n": 76,
+      "benefit_N": 758,
+      "benefit_n": 178,
+      "gain_ci": [
+        0.0007936507936507937,
+        0.029365079365079365
+      ],
+      "harm_ci": [
+        0.14527845036319612,
+        0.22596153846153846
+      ],
+      "benefit_ci": [
+        0.196,
+        0.27467811158798283
+      ]
+    },
+    {
+      "group": "50|pre",
+      "participants": 252,
+      "trials": 5040,
+      "ai_correct": 2520,
+      "initial_correct": 3270,
+      "final_correct": 3180,
+      "harm_N": 1295,
+      "harm_n": 216,
+      "benefit_N": 545,
+      "benefit_n": 135,
+      "gain_ci": [
+        -0.02619047619047619,
+        -0.009722222222222222
+      ],
+      "harm_ci": [
+        0.13528481012658228,
+        0.2003069838833461
+      ],
+      "benefit_ci": [
+        0.20081135902636918,
+        0.2951127819548872
+      ]
+    },
+    {
+      "group": "80|all",
+      "participants": 214,
+      "trials": 6420,
+      "ai_correct": 3638,
+      "initial_correct": 3977,
+      "final_correct": 4002,
+      "harm_N": 1490,
+      "harm_n": 324,
+      "benefit_N": 1151,
+      "benefit_n": 370,
+      "gain_ci": [
+        -0.004517133956386293,
+        0.012305295950155764
+      ],
+      "harm_ci": [
+        0.18432883750802825,
+        0.2519633507853403
+      ],
+      "benefit_ci": [
+        0.27912824811399833,
+        0.3645021645021645
+      ]
+    },
+    {
+      "group": "80|post",
+      "participants": 214,
+      "trials": 2140,
+      "ai_correct": 1498,
+      "initial_correct": 1191,
+      "final_correct": 1290,
+      "harm_N": 348,
+      "harm_n": 114,
+      "benefit_N": 655,
+      "benefit_n": 238,
+      "gain_ci": [
+        0.029906542056074768,
+        0.06261682242990654
+      ],
+      "harm_ci": [
+        0.2737752161383285,
+        0.3830409356725146
+      ],
+      "benefit_ci": [
+        0.3132530120481928,
+        0.41479099678456594
+      ]
+    },
+    {
+      "group": "80|pre",
+      "participants": 214,
+      "trials": 4280,
+      "ai_correct": 2140,
+      "initial_correct": 2786,
+      "final_correct": 2712,
+      "harm_N": 1142,
+      "harm_n": 210,
+      "benefit_N": 496,
+      "benefit_n": 132,
+      "gain_ci": [
+        -0.02663551401869159,
+        -0.008177570093457943
+      ],
+      "harm_ci": [
+        0.14908456843940715,
+        0.2206008583690987
+      ],
+      "benefit_ci": [
+        0.21158129175946547,
+        0.322463768115942
+      ]
+    },
+    {
+      "group": "all|all",
+      "participants": 466,
+      "trials": 13980,
+      "ai_correct": 7922,
+      "initial_correct": 8665,
+      "final_correct": 8639,
+      "harm_N": 3197,
+      "harm_n": 616,
+      "benefit_N": 2454,
+      "benefit_n": 683,
+      "gain_ci": [
+        -0.00715307582260372,
+        0.0035050071530758225
+      ],
+      "harm_ci": [
+        0.17034005037783376,
+        0.2153125
+      ],
+      "benefit_ci": [
+        0.2511904761904762,
+        0.30601092896174864
+      ]
+    }
+  ],
+  "limitations": [
+    "Nominal pre-feedback accuracy differs from recorded correctness; both groups show 50% actual accuracy in pre-feedback rows.",
+    "Post-feedback recommendation accuracy 70% in both groups.",
+    "Exploratory intervals; no causal interpretation, no adjustment for multiple comparisons.",
+    "No participant-level records distributed; this is a reanalysis of an existing study, not newly collected observations."
+  ]
+}
