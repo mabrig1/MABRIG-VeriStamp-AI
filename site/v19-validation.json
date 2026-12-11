@@ -1,0 +1,513 @@
+{
+  "version": "19.0",
+  "source_rows": 8763,
+  "participants": 123,
+  "paired": 1230,
+  "eligible": 102,
+  "eligible_participants": 70,
+  "harmful": 57,
+  "fold_sizes": [
+    21,
+    21,
+    20,
+    20,
+    20
+  ],
+  "confidence_range": [
+    1,
+    5
+  ],
+  "schemes": {
+    "participant": {
+      "metrics": [
+        {
+          "name": "Training prevalence",
+          "auc": 0.40721247563352825,
+          "brier": 0.2504374453718304,
+          "mean_prediction": 0.5590449368545979,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.41143367678455395,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.3791423001949318,
+              "brier": 0.2481532698043757
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.4861111111111111,
+              "brier": 0.2614253587415261
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.36904761904761907,
+              "brier": 0.24684675666723876
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 102,
+              "mean_prediction": 0.5590449368545979,
+              "observed": 0.5588235294117647
+            }
+          ]
+        },
+        {
+          "name": "Condition only",
+          "auc": 0.3937621832358674,
+          "brier": 0.2569154770988826,
+          "mean_prediction": 0.5503569187172177,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.38670419434830466,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.4649122807017544,
+              "brier": 0.24914917496624256
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.37037037037037035,
+              "brier": 0.2723638681187001
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.32482993197278914,
+              "brier": 0.2578535824327477
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 94,
+              "mean_prediction": 0.5425904257101795,
+              "observed": 0.5851063829787234
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 8,
+              "mean_prediction": 0.6416132115499185,
+              "observed": 0.25
+            }
+          ]
+        },
+        {
+          "name": "Confidence only",
+          "auc": 0.6155945419103314,
+          "brier": 0.23686985388920118,
+          "mean_prediction": 0.554775325424315,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.6566979618358064,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.5662768031189084,
+              "brier": 0.2487541836703925
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.8425925925925926,
+              "brier": 0.20438114456288903
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.5612244897959183,
+              "brier": 0.24074367462970855
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 16,
+              "mean_prediction": 0.3563550977246218,
+              "observed": 0.375
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 46,
+              "mean_prediction": 0.5037716385349779,
+              "observed": 0.5
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 39,
+              "mean_prediction": 0.6897063990773777,
+              "observed": 0.717948717948718
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "mean_prediction": 0.8133566930594718,
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "name": "Condition + confidence",
+          "auc": 0.6243664717348928,
+          "brier": 0.24085632147693697,
+          "mean_prediction": 0.547832424665844,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.6725925262892681,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.6023391812865497,
+              "brier": 0.24842198616771344
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.8287037037037037,
+              "brier": 0.20667835337108242
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.5867346938775511,
+              "brier": 0.25141965731828575
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 22,
+              "mean_prediction": 0.3392987642019829,
+              "observed": 0.4090909090909091
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 44,
+              "mean_prediction": 0.5142411570205353,
+              "observed": 0.5909090909090909
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 33,
+              "mean_prediction": 0.7037799297034483,
+              "observed": 0.6060606060606061
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 3,
+              "mean_prediction": 0.8543286381183637,
+              "observed": 0.6666666666666666
+            }
+          ]
+        }
+      ],
+      "train_sizes": [
+        81,
+        82
+      ],
+      "contrast": {
+        "model": "Condition + confidence",
+        "reference": "Condition only",
+        "difference": 0.23060428849902537,
+        "ci95": [
+          0.10388049450549453,
+          0.36179921773142115
+        ],
+        "ci_bonferroni_97_5": [
+          0.08870967741935487,
+          0.3763115415657788
+        ],
+        "draws": 5000
+      }
+    },
+    "participant_and_task": {
+      "metrics": [
+        {
+          "name": "Training prevalence",
+          "auc": 0.45321637426900585,
+          "brier": 0.2484444938482788,
+          "mean_prediction": 0.5500589099300128,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.4898008911166807,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.5097465886939572,
+              "brier": 0.2435965762918923
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.49537037037037035,
+              "brier": 0.27025596794292467
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.4642857142857143,
+              "brier": 0.2417291581798845
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 97,
+              "mean_prediction": 0.546175512225538,
+              "observed": 0.5670103092783505
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 5,
+              "mean_prediction": 0.6253968253968254,
+              "observed": 0.4
+            }
+          ]
+        },
+        {
+          "name": "Condition only",
+          "auc": 0.45458089668615986,
+          "brier": 0.25430499887858665,
+          "mean_prediction": 0.5385357732152092,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.44663576931747356,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.48635477582846004,
+              "brier": 0.24967085727610033
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.35185185185185186,
+              "brier": 0.28401131052772977
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.5017006802721088,
+              "brier": 0.24257179799522544
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 85,
+              "mean_prediction": 0.5217054825682332,
+              "observed": 0.611764705882353
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 17,
+              "mean_prediction": 0.6226872264500897,
+              "observed": 0.29411764705882354
+            }
+          ]
+        },
+        {
+          "name": "Confidence only",
+          "auc": 0.6267056530214425,
+          "brier": 0.2307673831113469,
+          "mean_prediction": 0.5376238116066833,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.7017742769622469,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.6072124756335283,
+              "brier": 0.2444240391103744
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.8518518518518519,
+              "brier": 0.2274492459852892
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.6462585034013606,
+              "brier": 0.21480951750254537
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "mean_prediction": 0.18075238821361694,
+              "observed": 0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 17,
+              "mean_prediction": 0.30579827235445245,
+              "observed": 0.35294117647058826
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 45,
+              "mean_prediction": 0.49632306607972326,
+              "observed": 0.5333333333333333
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 35,
+              "mean_prediction": 0.6738859589972539,
+              "observed": 0.6571428571428571
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 4,
+              "mean_prediction": 0.884439806787746,
+              "observed": 1
+            }
+          ]
+        },
+        {
+          "name": "Condition + confidence",
+          "auc": 0.6311890838206627,
+          "brier": 0.2308916697471569,
+          "mean_prediction": 0.5336307680785983,
+          "observed": 0.5588235294117647,
+          "macro_task_auc": 0.6970551378446115,
+          "bytask": [
+            {
+              "task": "task5",
+              "n": 46,
+              "positive": 27,
+              "auc": 0.6354775828460039,
+              "brier": 0.24321169806504134
+            },
+            {
+              "task": "task6",
+              "n": 21,
+              "positive": 9,
+              "auc": 0.8009259259259259,
+              "brier": 0.2315813178091887
+            },
+            {
+              "task": "task7",
+              "n": 35,
+              "positive": 21,
+              "auc": 0.6547619047619048,
+              "brier": 0.21428584369214637
+            }
+          ],
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 3,
+              "mean_prediction": 0.12752366215400177,
+              "observed": 0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 20,
+              "mean_prediction": 0.3237603684772848,
+              "observed": 0.4
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 47,
+              "mean_prediction": 0.519492900557431,
+              "observed": 0.5957446808510638
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 27,
+              "mean_prediction": 0.6963341705438802,
+              "observed": 0.6296296296296297
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 5,
+              "mean_prediction": 0.8710742114250613,
+              "observed": 0.8
+            }
+          ]
+        }
+      ],
+      "train_sizes": [
+        42,
+        67
+      ],
+      "contrast": {
+        "model": "Condition + confidence",
+        "reference": "Condition only",
+        "difference": 0.17660818713450288,
+        "ci95": [
+          0.05748987854251014,
+          0.2961904761904762
+        ],
+        "ci_bonferroni_97_5": [
+          0.04260651629072676,
+          0.30952380952380953
+        ],
+        "draws": 5000
+      }
+    }
+  },
+  "method": "Pre-advice confidence and interface condition only; training prevalence baseline; L2 C=1 logistic with fold-only scaling. Participant-held-out and crossed participant/task holdout, same 5 participant folds, 3 wrong-advice task types. 5000 participant-cluster resamples of fixed OOF predictions; 97.5% percentile intervals for two contrasts (Bonferroni family of two), approximate, not refitting uncertainty. Calibration summaries descriptive only. Conditional sample eligibility uses ground truth and wrong advice, unavailable in ordinary prospective deployment.",
+  "source": {
+    "repository": "https://github.com/delftcrowd/IUI2025_ConvXAI",
+    "commit": "a3be833cb6d39639cc66a5f37ed59493b0563419",
+    "csv_blob": "56889470f59a756634184dca00e3a85030bd6167",
+    "tasks_blob": "f4bbc8291302aa1967331eafe2bcf6dbcf655f2f",
+    "date": "2026-12-11"
+  }
+}
