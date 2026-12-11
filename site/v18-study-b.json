@@ -1,0 +1,99 @@
+{
+  "version": "18.0",
+  "source": "https://github.com/delftcrowd/IUI2025_ConvXAI",
+  "commit": "a3be833cb6d39639cc66a5f37ed59493b0563419",
+  "blob": "56889470f59a756634184dca00e3a85030bd6167",
+  "task_blob": "f4bbc8291302aa1967331eafe2bcf6dbcf655f2f",
+  "retrieved": "2026-12-11",
+  "source_rows": 8763,
+  "selected_condition_users": 123,
+  "duplicate_pages": 0,
+  "excluded": {
+    "attention": 0,
+    "incomplete": 0,
+    "invalid": 0
+  },
+  "participants": 123,
+  "trials": 1230,
+  "wrong_ai_trials": 369,
+  "eligible": 102,
+  "eligible_participants": 70,
+  "harmful": 57,
+  "task_counts": {
+    "task5": 46,
+    "task6": 21,
+    "task7": 35
+  },
+  "fold_sizes": [
+    21,
+    21,
+    20,
+    20,
+    20
+  ],
+  "metrics": [
+    {
+      "name": "Time",
+      "auc": 0.5356725146198831,
+      "brier": 0.2516972661262588
+    },
+    {
+      "name": "Time + explanation activity",
+      "auc": 0.4881091617933723,
+      "brier": 0.26826809662663365
+    },
+    {
+      "name": "Context + time",
+      "auc": 0.5083820662768032,
+      "brier": 0.2585100136127827
+    },
+    {
+      "name": "Context + time + explanation activity",
+      "auc": 0.47992202729044836,
+      "brier": 0.2733674084873872
+    },
+    {
+      "name": "Context + time + initial confidence",
+      "auc": 0.6167641325536063,
+      "brier": 0.2447463059016163
+    }
+  ],
+  "contrasts": [
+    {
+      "model": "Time + explanation activity",
+      "reference": "Time",
+      "difference": -0.04756335282651075,
+      "ci": [
+        -0.16355932203389834,
+        0.06653846153846155
+      ],
+      "draws": 3000
+    },
+    {
+      "model": "Context + time + explanation activity",
+      "reference": "Context + time",
+      "difference": -0.028460038986354796,
+      "ci": [
+        -0.10748349229640497,
+        0.05102040816326525
+      ],
+      "draws": 3000
+    },
+    {
+      "model": "Context + time + initial confidence",
+      "reference": "Context + time",
+      "difference": 0.10838206627680314,
+      "ci": [
+        0.012499999999999956,
+        0.20560058953574062
+      ],
+      "draws": 3000
+    }
+  ],
+  "method": "Strict four attention checks, unique complete paired task pages, valid timestamps, nonnegative integer explanation metadata, finite initial confidence. Elapsed=post minus pre page timestamp. Group-held-out greedy 5-fold allocation by decreasing eligible rows then descending lexical ID. Training-only population standardization, logistic regression L2 C=1, unpenalized intercept, Newton solver. Fixed out-of-fold predictions participant-cluster bootstrap 3000 draws seed 1801. Exploratory confidence model; no retraining uncertainty or multiplicity correction.",
+  "limitations": [
+    "Secondary retrospective analysis, task-level outcomes, no prospective prediction or causal interpretation.",
+    "Complete-case inclusion differs from authors' full validity criteria. No participant-level outputs redistributed.",
+    "Review elapsed includes potential idle time. Task/condition context may not transfer to unseen tasks."
+  ]
+}
