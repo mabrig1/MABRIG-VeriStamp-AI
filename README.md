@@ -33,3 +33,9 @@ Research results require independent author review before journal submission.
 ## V14 research interface
 
 The static dashboard now includes six fictional staged decision exercises, in-browser synthetic session CSV export, an illustrative severity-weighted calculator, and four runnable baseline forecasts with optional held-out evaluation and CSV export. The manuscript remains V13. The browser does not execute TimesFM, send participant inputs to a server, or validate AVII/ESVI as operational instruments. Deployment uses the existing `site` directory. The V14 calculation functions were checked with synthetic unit examples; end-to-end browser and live deployment verification remain pending.
+
+## V15 configurable research studio (11 December 2026)
+
+The static site adds seeded fictional scenario generation (6, 12 or 24 trials), intended simulated recommendation accuracy (50/70/90/100%), a no-advice control condition, simulated-advice condition, and simulated-advice-plus-optional-rule-agents condition. Conditions are user-selected, not randomized assignments. The policy, evidence and consistency agents are deterministic rule checkers, not LLM services. Actual displayed advice accuracy is reported separately from the intended probability.
+
+Completed synthetic sessions can be exported as JSON or explicitly stored locally (maximum 30 per browser profile). No server storage, accounts, identity fields or telemetry. The session manager supports individual export/deletion and export/delete all. Data remain educational illustrations, not validated participant research. Preserve all V14 features. The V13 manuscript and outstanding TimesFM inference/construct validation status remain unchanged. Seed reproducibility, ground truth, recommendation-accuracy extremes, outcome denominators, contradiction checks, unique HTML IDs and control references were checked before push. Live deployment and end-to-end browser testing are separate verification steps.
