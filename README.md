@@ -29,3 +29,7 @@ To reproduce temporal forecasts with an authorized local event-count CSV, instal
 Third-party raw data are deliberately excluded. Source-specific licences apply. The CHI 2026 Overreliance Dataset is noncommercial research-only; do not incorporate it into commercial services. Verify permissions before redistribution. The public repository contains the research manuscript text, study-level summaries, and original project code, not participant-level records.
 
 Research results require independent author review before journal submission.
+
+## V14 research interface
+
+The static dashboard now includes six fictional staged decision exercises, in-browser synthetic session CSV export, an illustrative severity-weighted calculator, and four runnable baseline forecasts with optional held-out evaluation and CSV export. The manuscript remains V13. The browser does not execute TimesFM, send participant inputs to a server, or validate AVII/ESVI as operational instruments. Deployment uses the existing `site` directory. The V14 calculation functions were checked with synthetic unit examples; end-to-end browser and live deployment verification remain pending.
