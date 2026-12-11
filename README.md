@@ -12,6 +12,7 @@ Research prototype and reconstructed V13 manuscript (11 December 2026). Not peer
 - [Evidence and provenance register](research/evidence.md)
 - [Research dashboard](site/index.html)
 - [Decision-outcome analysis](analysis/reliance.py)
+- [Recovered V10 TimesFM forecasting benchmark](analysis/timesfm_v10.py)
 
 ## Scientific scope
 
@@ -20,6 +21,8 @@ Harmful and beneficial switching are measured against ground-truth decision outc
 ## Reproduction
 
 Use Python 3.10+ to run `python analysis/reliance.py` (downloads the pinned public source or accepts a locally supplied original CSV). The dashboard is a dependency-free static prototype; serve `site/` with a local HTTP server or use that directory as the static output on Cloudflare Pages. No live service, telemetry or deployment is configured.
+
+To reproduce temporal forecasts with an authorized local event-count CSV, install numpy, pandas and scikit-learn; for optional TimesFM inference also install the compatible TimesFM PyTorch package and Hugging Face Hub. Run `python analysis/timesfm_v10.py --data /path/to/event_counts.csv --output outputs --timesfm`. Input columns: task, session, bin_index, start_second, end_second, event_count. TimesFM inference is optional and unverified; the script records failures rather than inventing results. The restricted event-count dataset is not included.
 
 ## Data use
 
