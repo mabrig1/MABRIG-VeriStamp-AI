@@ -42,7 +42,7 @@ const validation = loadJson("./v19-validation.json", d => d.version === "19.0" &
 }).catch(failed("v19-status"));
 
 /* V20 robustness */
-const robustness = loadJson("./v20-robustness.json", d => d.version === "20.0" && d.eligible === 102 && d.models?.length === 4).then(d => {
+const robustness = loadJson("./v20-robustness.json", d => d.version === "20.0" && d.eligible === 102 && d.models?.length === 4 && d.crossed && d.v18).then(d => {
   const raw = d.raw_confidence, c = d.contrast;
   $("v20-tiles").replaceChildren(
     tile(fixed(raw.auroc), "AUROC for low confidence alone, with no model fitted", `95% interval ${span(raw.ci95, fixed)}; permutation p = ${fixed(raw.permutation_p)}`),
@@ -54,7 +54,8 @@ const robustness = loadJson("./v20-robustness.json", d => d.version === "20.0" &
     { label: "V19 as published (97.5%)", marks: [{ value: p.contrast, ci: p.interval_97_5 }], text: `${signedFixed(p.contrast)} (${span(p.interval_97_5, signedFixed)})` },
     { label: "Pooled, models refitted", marks: [{ value: c.pooled.mean, ci: c.pooled.refit_ci95 }], text: `${signedFixed(c.pooled.mean)} (${span(c.pooled.refit_ci95, signedFixed)})` },
     { label: "Within folds, refitted", marks: [{ value: c.within_fold.mean, ci: c.within_fold.refit_ci95 }], text: `${signedFixed(c.within_fold.mean)} (${span(c.within_fold.refit_ci95, signedFixed)})` }] });
-  setText("v20-reading", "The link between low confidence and harmful switching holds up on its own. The size of the gain over the condition-only model does not: once the models are refitted and scored within folds, the interval includes zero.");
+  const also = g => `${signedFixed(g.mean)} (${span(g.refit_ci95, signedFixed)})`;
+  setText("v20-reading", "The link between low confidence and harmful switching holds up on its own. A gain over the condition-only model is not established: once the models are refitted and scored within folds, the interval includes zero. " + `The same is true when tasks are held out too, ${also(d.crossed.contrast.within_cell)}, and for the V18 confidence gain, ${also(d.v18.contrasts[2].within_fold)}.`);
   fillRows("v20-levels", raw.by_level.map(l => [`${l.confidence} of 5`, l.n, l.harmful, pct(l.harmful / l.n, 0)]));
   setText("v20-status", `${d.eligible} opportunities from ${d.participants} participants, the same sample as V19.`);
 }).catch(failed("v20-status"));

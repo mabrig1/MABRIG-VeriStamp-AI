@@ -30,3 +30,17 @@ test("headline figures match the published result files", () => {
   assert.ok(html.includes(`>${((100 * b.harmful) / b.eligible).toFixed(1)}%<`));
   assert.ok(html.includes(`${r.raw_confidence.auroc.toFixed(3)} (${r.raw_confidence.ci95.map(v => v.toFixed(3)).join(" to ")})`));
 });
+test("the V20 manuscript quotes the result files exactly", () => {
+  const text = fs.readFileSync(new URL("../research/manuscript-v20.md", import.meta.url), "utf8"), r = JSON.parse(read("v20-robustness.json")), b = JSON.parse(read("v18-study-b.json"));
+  const n = v => Math.abs(v).toFixed(3), s = v => (v < 0 ? "−" : "+") + n(v), gap = (m, ci) => `${s(m)} (${ci.map(s).join(" to ")})`, refit = g => gap(g.mean, g.refit_ci95);
+  const row = (...cells) => assert.ok(text.includes(`| ${cells.join(" | ")} |`), cells.join(" | "));
+  row("V20: pooled, refitted (95%)", refit(r.contrast.pooled), refit(r.crossed.contrast.pooled));
+  row("V20: within folds or cells, refitted (95%)", refit(r.contrast.within_fold), refit(r.crossed.contrast.within_cell));
+  r.models.forEach((m, i) => row(m.name, n(m.pooled.mean), n(m.within_fold.mean), n(r.crossed.models[i].pooled), n(r.crossed.models[i].within_cell)));
+  ["Activity, beyond time", "Activity, beyond context and time", "Initial confidence, beyond context and time"].forEach((name, i) => row(name, gap(b.contrasts[i].difference, b.contrasts[i].ci), refit(r.v18.contrasts[i].within_fold)));
+  b.metrics.forEach((m, i) => row(m.name.replace("explanation activity", "activity"), n(m.auc), n(m.brier), n(r.v18.models[i].within_fold)));
+  r.raw_confidence.by_level.forEach(l => row(l.confidence, l.n, `${l.harmful} (${((100 * l.harmful) / l.n).toFixed(0)}%)`));
+  const c = r.raw_confidence;
+  assert.ok(text.includes(`AUROC ${n(c.auroc)} (95% interval ${c.ci95.map(n).join(" to ")}; permutation p = ${n(c.permutation_p)})`));
+  for (const g of [r.contrast.within_fold, r.crossed.contrast.within_cell]) assert.ok(text.split("**Keywords")[0].includes(`${n(g.mean)} (${g === r.contrast.within_fold ? "95% interval " : ""}${g.refit_ci95.map(s).join(" to ")})`));
+});

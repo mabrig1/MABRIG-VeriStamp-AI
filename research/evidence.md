@@ -21,8 +21,9 @@ Study A: 616/3,197 harmful switches and 683/2,454 beneficial switches. Study B: 
 
 - The V17, V18 and V19 scripts were rerun from the pinned blobs above. All published values matched to 1e-9.
 - The V19 contrast (+0.231 AUROC over condition only) partly reflects a pooling artifact: a constant model scores 0.391 under the same metric. Within folds and with refitting, the contrast is +0.197 (95% interval −0.024 to +0.377).
+- The same check on the crossed participant/task contrast (+0.177) gives +0.191 (−0.063 to +0.372), and on the V18 confidence contrast (+0.108) gives +0.111 (−0.039 to +0.315).
 - Low pre-advice confidence alone gives AUROC 0.655 (0.548 to 0.757). Same 102 cases, so this is not confirmation.
-- Results: [v20-robustness.json](../site/v20-robustness.json). Code: [robustness_v20.mjs](../analysis/robustness_v20.mjs).
+- Results: [v20-robustness.json](../site/v20-robustness.json). Code: [robustness_v20.mjs](../analysis/robustness_v20.mjs). Reported in the [V20 manuscript draft](manuscript-v20.md), which supersedes V19.
 
 ## Publication gate
 

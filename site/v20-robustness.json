@@ -183,5 +183,130 @@
       "harmful": 26
     }
   ],
+  "v18": {
+    "models": [
+      {
+        "name": "Time",
+        "pooled": 0.5379820662768029,
+        "within_fold": 0.5897278628773192
+      },
+      {
+        "name": "Time + explanation activity",
+        "pooled": 0.5052966861598438,
+        "within_fold": 0.5400103037846836
+      },
+      {
+        "name": "Context + time",
+        "pooled": 0.5076873294346974,
+        "within_fold": 0.5421552977556987
+      },
+      {
+        "name": "Context + time + explanation activity",
+        "pooled": 0.4754035087719296,
+        "within_fold": 0.5044745982969726
+      },
+      {
+        "name": "Context + time + initial confidence",
+        "pooled": 0.6313294346978556,
+        "within_fold": 0.6531179152755122
+      }
+    ],
+    "contrasts": [
+      {
+        "model": "Time + explanation activity",
+        "reference": "Time",
+        "pooled": {
+          "mean": -0.032685380116959074,
+          "refit_ci95": [
+            -0.155195681511471,
+            0.23544973544973546
+          ]
+        },
+        "within_fold": {
+          "mean": -0.04971755909263468,
+          "refit_ci95": [
+            -0.2053217893217894,
+            0.21022875816993475
+          ]
+        }
+      },
+      {
+        "model": "Context + time + explanation activity",
+        "reference": "Context + time",
+        "pooled": {
+          "mean": -0.032283820662768054,
+          "refit_ci95": [
+            -0.11873840445269018,
+            0.14677419354838706
+          ]
+        },
+        "within_fold": {
+          "mean": -0.03768069945872676,
+          "refit_ci95": [
+            -0.15029681429681419,
+            0.14682633053221295
+          ]
+        }
+      },
+      {
+        "model": "Context + time + initial confidence",
+        "reference": "Context + time",
+        "pooled": {
+          "mean": 0.1236421052631578,
+          "refit_ci95": [
+            -0.020467836257309913,
+            0.33048433048433046
+          ]
+        },
+        "within_fold": {
+          "mean": 0.11096261751981291,
+          "refit_ci95": [
+            -0.03919191919191933,
+            0.31503663003663
+          ]
+        }
+      }
+    ]
+  },
+  "crossed": {
+    "models": [
+      {
+        "name": "Training prevalence",
+        "pooled": 0.43460194931773904,
+        "within_cell": 0.5
+      },
+      {
+        "name": "Condition only",
+        "pooled": 0.41958167641325506,
+        "within_cell": 0.4660784831013955
+      },
+      {
+        "name": "Confidence only",
+        "pooled": 0.5991376218323587,
+        "within_cell": 0.6383184871139859
+      },
+      {
+        "name": "Condition + confidence",
+        "pooled": 0.6196764132553606,
+        "within_cell": 0.6573118756187699
+      }
+    ],
+    "contrast": {
+      "pooled": {
+        "mean": 0.2000947368421052,
+        "refit_ci95": [
+          -0.0021337126600284306,
+          0.3721212121212121
+        ]
+      },
+      "within_cell": {
+        "mean": 0.1912333925173751,
+        "refit_ci95": [
+          -0.0625,
+          0.3717948717948718
+        ]
+      }
+    }
+  },
   "method": "Score for raw confidence is negative pre-advice confidence with no fitted model. Partitions are random participant-grouped five-fold splits. range95 describes variation across partitions, not sampling uncertainty; refit_ci95 resamples participants and refits every model. Exploratory reanalysis of the data that suggested the hypothesis; not independent confirmation."
 }

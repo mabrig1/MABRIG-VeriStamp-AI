@@ -4,16 +4,16 @@ V20 against V19 (commit 9df44bf), measured on 2026-12-23 with the same browser, 
 
 | Measure | V19 | V20 | Change |
 |---|---:|---:|---:|
-| First content visible, slow phone | 0.32 s | 0.27 s | −15% |
-| Main content visible, slow phone | 0.32 s | 0.27 s | −15% |
-| Everything loaded for the first screen | 0.80 s | 0.37 s | −53% |
+| First content visible, slow phone | 0.35 s | 0.28 s | −18% |
+| Main content visible, slow phone | 0.35 s | 0.28 s | −18% |
+| Everything loaded for the first screen | 0.82 s | 0.38 s | −54% |
 | Data for the first screen | 33.1 KB | 15.3 KB | −54% |
-| Evidence tables visible, slow phone | 0.83 s | 1.02 s | +24% |
+| Evidence tables visible, slow phone | 0.88 s | 1.06 s | +20% |
 | Requests for the first screen | 9 | 3 | −67% |
-| Data if every section is opened | 33.1 KB | 53.7 KB | +62% |
-| Browser work to load | 171 ms | 52 ms | −70% |
+| Data if every section is opened | 33.1 KB | 54.4 KB | +65% |
+| Browser work to load | 201 ms | 64 ms | −68% |
 | Landing page length on a phone | 27.1 screens | 2.5 screens | −91% |
-| Longest page on a phone | 27.1 screens | 10.4 screens | −62% |
+| Longest page on a phone | 27.1 screens | 10.5 screens | −61% |
 | Elements failing automated accessibility rules | 9 | 0 | −9 |
 | Existing tasks completed, of 10 | 9 | 10 | +1 |
 | New tasks: CSV audit, bad-file check, sample size | not available | 3 of 3 | new |
@@ -42,9 +42,9 @@ V20 against V19 (commit 9df44bf), measured on 2026-12-23 with the same browser, 
 ## Published results rerun from source
 
 - auditTool: {"rows":13980,"countsMatchPublished":true}
-- v20: {"differences":0}
 - v19: {"differences":0}
 - v17: {"differences":0}
+- v20: {"differences":0}
 - v18: {"differences":0}
 
 Loading was measured in Chromium 159.0.8154.112 with a 390-pixel screen, a CPU slowed four times and a simulated 1.6 Mbit/s connection with 150 ms delay. Automated accessibility rules catch only some barriers. V19 loads its evidence up front; V20 loads it when you open that section, which is why both timings are listed.

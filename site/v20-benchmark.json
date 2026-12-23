@@ -6,21 +6,21 @@
   "rows": [
     {
       "label": "First content visible, slow phone",
-      "v19": "0.32 s",
-      "v20": "0.27 s",
-      "change": "−15%"
+      "v19": "0.35 s",
+      "v20": "0.28 s",
+      "change": "−18%"
     },
     {
       "label": "Main content visible, slow phone",
-      "v19": "0.32 s",
-      "v20": "0.27 s",
-      "change": "−15%"
+      "v19": "0.35 s",
+      "v20": "0.28 s",
+      "change": "−18%"
     },
     {
       "label": "Everything loaded for the first screen",
-      "v19": "0.80 s",
-      "v20": "0.37 s",
-      "change": "−53%"
+      "v19": "0.82 s",
+      "v20": "0.38 s",
+      "change": "−54%"
     },
     {
       "label": "Data for the first screen",
@@ -30,9 +30,9 @@
     },
     {
       "label": "Evidence tables visible, slow phone",
-      "v19": "0.83 s",
-      "v20": "1.02 s",
-      "change": "+24%"
+      "v19": "0.88 s",
+      "v20": "1.06 s",
+      "change": "+20%"
     },
     {
       "label": "Requests for the first screen",
@@ -43,14 +43,14 @@
     {
       "label": "Data if every section is opened",
       "v19": "33.1 KB",
-      "v20": "53.7 KB",
-      "change": "+62%"
+      "v20": "54.4 KB",
+      "change": "+65%"
     },
     {
       "label": "Browser work to load",
-      "v19": "171 ms",
-      "v20": "52 ms",
-      "change": "−70%"
+      "v19": "201 ms",
+      "v20": "64 ms",
+      "change": "−68%"
     },
     {
       "label": "Landing page length on a phone",
@@ -61,8 +61,8 @@
     {
       "label": "Longest page on a phone",
       "v19": "27.1 screens",
-      "v20": "10.4 screens",
-      "change": "−62%"
+      "v20": "10.5 screens",
+      "change": "−61%"
     },
     {
       "label": "Elements failing automated accessibility rules",
@@ -105,31 +105,31 @@
     "loading": {
       "v19": {
         "fcp": {
-          "median": 316,
+          "median": 348,
           "iqr": [
-            288,
-            348
+            336,
+            356
           ]
         },
         "lcp": {
-          "median": 316,
+          "median": 348,
           "iqr": [
-            288,
-            348
+            336,
+            356
           ]
         },
         "loaded": {
-          "median": 797.4000000001397,
+          "median": 821,
           "iqr": [
-            790,
-            811.2000000001863
+            801.6999999999825,
+            872.1000000000058
           ]
         },
         "layoutAndScriptMs": {
-          "median": 171.42000000000002,
+          "median": 201.03700000000003,
           "iqr": [
-            165.72699999999998,
-            177.925
+            180.59699999999998,
+            232.383
           ]
         },
         "bytes": {
@@ -147,47 +147,47 @@
           ]
         },
         "evidence": {
-          "median": 825.5,
+          "median": 876.3999999999942,
           "iqr": [
-            820.8000000000466,
-            835.6000000000931
+            855.7999999999884,
+            910.6000000000058
           ]
         }
       },
       "v20": {
         "fcp": {
-          "median": 268,
+          "median": 284,
           "iqr": [
-            260,
-            280
+            272,
+            292
           ]
         },
         "lcp": {
-          "median": 268,
+          "median": 284,
           "iqr": [
-            260,
-            280
+            272,
+            292
           ]
         },
         "loaded": {
-          "median": 372,
+          "median": 381,
           "iqr": [
-            371,
-            380
+            380,
+            386
           ]
         },
         "layoutAndScriptMs": {
-          "median": 51.859,
+          "median": 64.46700000000001,
           "iqr": [
-            50.59299999999999,
-            58.855
+            59.986,
+            67.47900000000001
           ]
         },
         "bytes": {
-          "median": 15710,
+          "median": 15714,
           "iqr": [
-            15710,
-            15710
+            15714,
+            15714
           ]
         },
         "requests": {
@@ -198,10 +198,10 @@
           ]
         },
         "evidence": {
-          "median": 1020.6999999999534,
+          "median": 1055.3999999999942,
           "iqr": [
-            1013.3999999999069,
-            1029.3999999999069
+            1029.6000000000058,
+            1075.6000000000058
           ]
         }
       }
@@ -223,13 +223,13 @@
           "sessions": 2412,
           "audit": 1445,
           "plan": 2460,
-          "evidence": 8769,
+          "evidence": 8846,
           "tools": 2422,
-          "publication": 1903,
-          "benchmark": 2668
+          "publication": 2039,
+          "benchmark": 2623
         },
         "landingScreens": 2.5248815165876777,
-        "longestScreens": 10.389810426540285,
+        "longestScreens": 10.481042654028435,
         "medianScreens": 2.862559241706161,
         "horizontalOverflow": []
       }
@@ -263,7 +263,7 @@
     },
     "fullWeight": {
       "v19": 33858,
-      "v20": 54983
+      "v20": 55705
     },
     "consoleErrors": {
       "v19": [],
@@ -359,13 +359,13 @@
         "rows": 13980,
         "countsMatchPublished": true
       },
-      "v20": {
-        "differences": 0
-      },
       "v19": {
         "differences": 0
       },
       "v17": {
+        "differences": 0
+      },
+      "v20": {
         "differences": 0
       },
       "v18": {

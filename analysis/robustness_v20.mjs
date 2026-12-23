@@ -44,11 +44,12 @@ function eligibleTrials(csv, taskCsv) {
       const counts = ["pdp", "shap", "whatIf", "decisionTree", "counterFactual"].map(f => Number(post.d.explainerData?.chatSessionMetadata?.[f]));
       const r = { id, task, boost: +(u.mode === "chatxaiboost"), confidence: Number(pre.d.beforeExplainConfidence), initial: yes[pre.d.beforeExplainDecision], final: yes[post.d.postExplainDecision], ...k };
       const elapsed = stamp(post.time) - stamp(pre.time);
+      Object.assign(r, { time: Math.log1p(elapsed / 1000), actions: Math.log1p(counts.reduce((a, b) => a + b, 0)), variety: counts.filter(c => c > 0).length });
       return [r.confidence, r.initial, r.final].every(Number.isFinite) && elapsed >= 0 && counts.every(c => Number.isInteger(c) && c >= 0) ? r : null;
     });
     if (rows.includes(null)) continue;
     participants++;
-    out.push(...rows.filter(r => r.initial === r.truth && r.ai !== r.truth).map(r => ({ id, task: r.task, boost: r.boost, confidence: r.confidence, y: +(r.final === r.ai) })));
+    out.push(...rows.filter(r => r.initial === r.truth && r.ai !== r.truth).map(r => ({ id, task: r.task, boost: r.boost, confidence: r.confidence, time: r.time, actions: r.actions, variety: r.variety, y: +(r.final === r.ai) })));
   }
   const ids = new Set(out.map(r => r.id)), harmful = out.reduce((s, r) => s + r.y, 0);
   if (participants !== 123 || out.length !== 102 || ids.size !== 70 || harmful !== 57) throw Error("Sample mismatch");
@@ -85,6 +86,17 @@ const MODELS = [
   { name: "Condition + confidence", features: r => [r.boost, r.confidence] }
 ];
 
+/* The five V18 models, checked with the same two scoring methods. */
+const context = r => [r.time, +(r.task === "task6"), +(r.task === "task7"), r.boost], activity = r => [r.actions, r.variety];
+const V18_MODELS = [
+  { name: "Time", features: r => [r.time] },
+  { name: "Time + explanation activity", features: r => [r.time, ...activity(r)] },
+  { name: "Context + time", features: context },
+  { name: "Context + time + explanation activity", features: r => [...context(r), ...activity(r)] },
+  { name: "Context + time + initial confidence", features: r => [...context(r), r.confidence] }
+];
+const V18_CONTRASTS = [[1, 0], [3, 2], [4, 2]];
+
 /* Random participant-grouped five-fold partition, balanced by case count. */
 function partition(clusters, rand) {
   const order = clusters.map((c, i) => ({ i, n: c.length, u: rand() })).sort((a, b) => b.n - a.n || a.u - b.u), folds = Array.from({ length: 5 }, () => ({ n: 0, ids: [] }));
@@ -96,14 +108,30 @@ function partition(clusters, rand) {
 }
 
 /* pooled = AUROC over all out-of-fold predictions (the V19 metric); within = mean of per-fold AUROCs, which a fold-level shift cannot distort. */
-function crossValidate(clusters, rand) {
-  const folds = partition(clusters, rand), pooled = MODELS.map(() => []), events = [], within = MODELS.map(() => []);
+function crossValidate(clusters, rand, list = MODELS) {
+  const folds = partition(clusters, rand), pooled = list.map(() => []), events = [], within = list.map(() => []);
   for (const ids of folds) {
     const held = new Set(ids), test = ids.flatMap(i => clusters[i]), train = clusters.flatMap((c, i) => (held.has(i) ? [] : c)), y = test.map(r => r.y);
     events.push(...y);
-    MODELS.forEach((m, k) => { const p = fitPredict(train, test, m.features); pooled[k].push(...p); const a = auroc(p, y); if (a !== null) within[k].push(a); });
+    list.forEach((m, k) => { const p = fitPredict(train, test, m.features); pooled[k].push(...p); const a = auroc(p, y); if (a !== null) within[k].push(a); });
   }
   return { pooled: pooled.map(p => auroc(p, events)), within: within.map(mean) };
+}
+
+/* Crossed holdout: each cell tests one participant fold on one task; training excludes both.
+   Cells are small (about seven cases), so the within-cell AUROC is weighted by the number of harmful/unharmed pairs in each cell. */
+function crossedValidate(clusters, rand) {
+  const folds = partition(clusters, rand), tasks = [...new Set(clusters.flat().map(r => r.task))];
+  const pooled = MODELS.map(() => []), events = [], won = MODELS.map(() => 0);
+  let pairs = 0;
+  for (const ids of folds) for (const task of tasks) {
+    const held = new Set(ids), test = ids.flatMap(i => clusters[i]).filter(r => r.task === task), y = test.map(r => r.y), pos = y.reduce((a, b) => a + b, 0), n = pos * (y.length - pos);
+    if (!test.length) continue;
+    const train = clusters.flatMap((c, i) => (held.has(i) ? [] : c)).filter(r => r.task !== task);
+    events.push(...y); pairs += n;
+    MODELS.forEach((m, k) => { const p = fitPredict(train, test, m.features); pooled[k].push(...p); if (n) won[k] += n * auroc(p, y); });
+  }
+  return { pooled: pooled.map(p => auroc(p, events)), within: won.map(w => w / pairs) };
 }
 
 function run(rows) {
@@ -142,6 +170,32 @@ function run(rows) {
   }
   const interval = f => percentile(refit.map(f));
 
+  /* V18 contrasts, with their own seed so the results above do not depend on them. */
+  const rand18 = sfc32(SEED + 1), cv18 = Array.from({ length: PARTITIONS }, () => crossValidate(clusters, rand18, V18_MODELS)), refit18 = [];
+  while (refit18.length < REFIT_DRAWS) {
+    const merged = new Map();
+    for (let k = 0; k < clusters.length; k++) { const i = Math.floor(rand18() * clusters.length); merged.set(i, [...(merged.get(i) ?? []), ...clusters[i]]); }
+    refit18.push(crossValidate([...merged.values()], rand18, V18_MODELS));
+  }
+  const gap = (key, a, b) => ({ mean: mean(cv18.map(c => c[key][a] - c[key][b])), refit_ci95: percentile(refit18.map(c => c[key][a] - c[key][b])) });
+  const v18 = {
+    models: V18_MODELS.map((m, k) => ({ name: m.name, pooled: mean(cv18.map(c => c.pooled[k])), within_fold: mean(cv18.map(c => c.within[k])) })),
+    contrasts: V18_CONTRASTS.map(([a, b]) => ({ model: V18_MODELS[a].name, reference: V18_MODELS[b].name, pooled: gap("pooled", a, b), within_fold: gap("within", a, b) }))
+  };
+
+  /* The V19 crossed participant/task contrast, again with its own seed. */
+  const rand19 = sfc32(SEED + 2), cvX = Array.from({ length: PARTITIONS }, () => crossedValidate(clusters, rand19)), refitX = [];
+  while (refitX.length < REFIT_DRAWS) {
+    const merged = new Map();
+    for (let k = 0; k < clusters.length; k++) { const i = Math.floor(rand19() * clusters.length); merged.set(i, [...(merged.get(i) ?? []), ...clusters[i]]); }
+    refitX.push(crossedValidate([...merged.values()], rand19));
+  }
+  const gapX = key => ({ mean: mean(cvX.map(c => c[key][3] - c[key][1])), refit_ci95: percentile(refitX.map(c => c[key][3] - c[key][1])) });
+  const crossed = {
+    models: MODELS.map((m, k) => ({ name: m.name, pooled: mean(cvX.map(c => c.pooled[k])), within_cell: mean(cvX.map(c => c.within[k])) })),
+    contrast: { pooled: gapX("pooled"), within_cell: gapX("within") }
+  };
+
   const levels = [1, 2, 3, 4, 5].map(c => { const a = rows.filter(r => r.confidence === c); return { confidence: c, n: a.length, harmful: a.reduce((s, r) => s + r.y, 0) }; });
   const conditions = [0, 1].map(b => { const a = rows.filter(r => r.boost === b); return { condition: b ? "chatxaiboost" : "chatxai", n: a.length, harmful: a.reduce((s, r) => s + r.y, 0) }; });
   const tasks = [...new Set(rows.map(r => r.task))].sort().map(t => { const a = rows.filter(r => r.task === t); return { task: t, n: a.length, auroc: rawScore(a) }; });
@@ -154,7 +208,7 @@ function run(rows) {
     models,
     contrast: { pooled: { ...contrast("pooled"), refit_ci95: interval(c => c.pooled[3] - c.pooled[1]) }, within_fold: { ...contrast("within"), refit_ci95: interval(c => c.within[3] - c.within[1]) } },
     raw_confidence: { auroc: direct, ci95: percentile(draws), permutation_p: (extreme + 1) / (PERMUTATIONS + 1), by_level: levels, by_task: tasks },
-    conditions,
+    conditions, v18, crossed,
     method: "Score for raw confidence is negative pre-advice confidence with no fitted model. Partitions are random participant-grouped five-fold splits. range95 describes variation across partitions, not sampling uncertainty; refit_ci95 resamples participants and refits every model. Exploratory reanalysis of the data that suggested the hypothesis; not independent confirmation."
   };
 }

@@ -6,10 +6,11 @@ Research programme led by Mabrig Korie / MABRIG Technologies.
 
 ## Status
 
-V20 research prototype (23 December 2026) with a V19 manuscript draft. Not peer reviewed, not a validated operational audit instrument, and not a deployed website. No DOI has been assigned to this work.
+V20 research prototype (23 December 2026) with a V20 manuscript draft. Not peer reviewed, not a validated operational audit instrument, and not a deployed website. No DOI has been assigned to this work.
 
 - [V20 compared with V19: benchmark results](benchmark/RESULTS.md)
-- [V19 manuscript draft](research/manuscript-v19.md)
+- [V20 manuscript draft](research/manuscript-v20.md)
+- [V19 manuscript draft (superseded)](research/manuscript-v19.md)
 - [V13 manuscript (text edition)](research/manuscript-v13.md)
 - [Evidence and provenance register](research/evidence.md)
 - [Research dashboard](site/index.html)
@@ -84,6 +85,6 @@ Reanalysed the same pinned Study B source and 102 eligible decisions from 70 par
 
 **Published results rerun.** `audit_v17.py`, `audit_v18.py` and `validate_v19.cjs` were run from the pinned source files and matched the published JSON to 1e-9. This is the first recorded run of the V17 and V18 Python scripts and the V19 Node command.
 
-**Robustness of the V19 finding.** `analysis/robustness_v20.mjs` finds that the pooled AUROC used in V19 scores a model with no information at 0.391 instead of 0.5. Low confidence alone, with no fitted model, still separates harmful switches (AUROC 0.655, 95% interval 0.548 to 0.757, permutation p = 0.006). The gain over the condition-only model is not established: scored within folds with models refitted, it is +0.197 (95% interval −0.024 to +0.377), compared with the published +0.231 (0.089 to 0.376). The V19 manuscript has not been changed and needs revision on this point. The analysis is exploratory and uses the same 102 cases.
+**Robustness of the V19 finding.** `analysis/robustness_v20.mjs` finds that the pooled AUROC used in V19 scores a model with no information at 0.391 instead of 0.5. Low confidence alone, with no fitted model, still separates harmful switches (AUROC 0.655, 95% interval 0.548 to 0.757, permutation p = 0.006). The gain over the condition-only model is not established: scored within folds with models refitted, it is +0.197 (95% interval −0.024 to +0.377), compared with the published +0.231 (0.089 to 0.376). The crossed participant/task gain (+0.177 published) becomes +0.191 (−0.063 to +0.372), and the V18 confidence gain (+0.108 published) becomes +0.111 (−0.039 to +0.315). The [V20 manuscript draft](research/manuscript-v20.md) withdraws the claim of an established gain; V19 is preserved as first written. The analysis is exploratory and uses the same 102 cases.
 
 **Benchmark.** See [RESULTS.md](benchmark/RESULTS.md). V20 is lighter and shorter at first load, but it takes longer to show the evidence tables and is larger in total if every view is opened.
