@@ -4,16 +4,16 @@ V20 against V19 (commit 9df44bf), measured on 2026-12-23 with the same browser, 
 
 | Measure | V19 | V20 | Change |
 |---|---:|---:|---:|
-| First content visible, slow phone | 0.35 s | 0.28 s | −18% |
-| Main content visible, slow phone | 0.35 s | 0.28 s | −18% |
-| Everything loaded for the first screen | 0.82 s | 0.38 s | −54% |
-| Data for the first screen | 33.1 KB | 15.3 KB | −54% |
-| Evidence tables visible, slow phone | 0.88 s | 1.06 s | +20% |
+| First content visible, slow phone | 0.36 s | 0.29 s | −20% |
+| Main content visible, slow phone | 0.36 s | 0.30 s | −18% |
+| Everything loaded for the first screen | 0.88 s | 0.38 s | −56% |
+| Data for the first screen | 33.1 KB | 17.0 KB | −48% |
+| Evidence tables visible, slow phone | 0.91 s | 1.09 s | +20% |
 | Requests for the first screen | 9 | 3 | −67% |
-| Data if every section is opened | 33.1 KB | 54.4 KB | +65% |
-| Browser work to load | 201 ms | 64 ms | −68% |
-| Landing page length on a phone | 27.1 screens | 2.5 screens | −91% |
-| Longest page on a phone | 27.1 screens | 10.5 screens | −61% |
+| Data if every section is opened | 33.1 KB | 82.5 KB | +149% |
+| Browser work to load | 221 ms | 65 ms | −71% |
+| Landing page length on a phone | 27.1 screens | 2.9 screens | −89% |
+| Longest page on a phone | 27.1 screens | 12.3 screens | −55% |
 | Elements failing automated accessibility rules | 9 | 0 | −9 |
 | Existing tasks completed, of 10 | 9 | 10 | +1 |
 | New tasks: CSV audit, bad-file check, sample size | not available | 3 of 3 | new |
@@ -42,6 +42,7 @@ V20 against V19 (commit 9df44bf), measured on 2026-12-23 with the same browser, 
 ## Published results rerun from source
 
 - auditTool: {"rows":13980,"countsMatchPublished":true}
+- reliance: {"differences":0}
 - v19: {"differences":0}
 - v17: {"differences":0}
 - v20: {"differences":0}

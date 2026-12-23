@@ -3,6 +3,7 @@ import { $ } from "./dom.js";
 /* Each view's code loads the first time the view opens. */
 const modules = {
   practice: () => import("./practice.js"), sessions: () => import("./practice.js").then(() => import("./sessions.js")),
+  swarm: () => import("./swarm/console.js"),
   audit: () => import("./audit.js"), plan: () => import("./plan.js"), evidence: () => import("./evidence.js"),
   tools: () => import("./tools.js"), publication: () => import("./publication.js"), benchmark: () => import("./benchmark.js")
 };

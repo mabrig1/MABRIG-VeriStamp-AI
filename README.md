@@ -34,10 +34,11 @@ The site needs no build step. Node.js 20.11 or later is needed for the commands 
 ```bash
 npm start
 npm test
+npm run test:browser
 npm run benchmark
 ```
 
-`npm start` serves the site at http://127.0.0.1:8080. Tests need no packages. The benchmark needs `npm install`; see [benchmark/README.md](benchmark/README.md). After editing the `<style>` block in `site/index.html`, run `npm test`: it prints the new hash for the content security policy.
+`npm start` serves the site at http://127.0.0.1:8080. `npm test` needs no packages. The browser test and the benchmark need `npm install`; see [benchmark/README.md](benchmark/README.md). After editing the `<style>` block in `site/index.html`, run `npm test`: it prints the new hash for the content security policy.
 
 ## Data use
 
@@ -77,7 +78,7 @@ Reanalysed the same pinned Study B source and 102 eligible decisions from 70 par
 
 ## V20 task-focused app, dataset audit and benchmark (23 December 2026)
 
-**App.** The single long page is now nine views that load their code when opened. V14–V19 tools, control IDs, section links and saved sessions still work. New: an audit of your own decision CSV (runs in a browser worker, no upload), a sample size planner for harmful switching, interval charts, and a strict content security policy. Code is in `site/js/`; `core.js` is shared by the page, tests, benchmark and robustness script.
+**App.** The single long page is now ten views that load their code when opened. V14–V19 tools, control IDs, section links and saved sessions still work. New: an audit of your own decision CSV (runs in a browser worker, no upload), a sample size planner for harmful switching, interval charts, and a strict content security policy. Code is in `site/js/`; `core.js` is shared by the page, tests, benchmark and robustness script.
 
 **Neutral decision buttons.** Approve was highlighted and Reject was not, which could push people toward approval in an exercise about over-approval. Both now look the same. Do not pool V19 and V20 practice sessions without noting this change.
 
@@ -88,3 +89,9 @@ Reanalysed the same pinned Study B source and 102 eligible decisions from 70 par
 **Robustness of the V19 finding.** `analysis/robustness_v20.mjs` finds that the pooled AUROC used in V19 scores a model with no information at 0.391 instead of 0.5. Low confidence alone, with no fitted model, still separates harmful switches (AUROC 0.655, 95% interval 0.548 to 0.757, permutation p = 0.006). The gain over the condition-only model is not established: scored within folds with models refitted, it is +0.197 (95% interval −0.024 to +0.377), compared with the published +0.231 (0.089 to 0.376). The crossed participant/task gain (+0.177 published) becomes +0.191 (−0.063 to +0.372), and the V18 confidence gain (+0.108 published) becomes +0.111 (−0.039 to +0.315). The [V20 manuscript draft](research/manuscript-v20.md) withdraws the claim of an established gain; V19 is preserved as first written. The analysis is exploratory and uses the same 102 cases.
 
 **Benchmark.** See [RESULTS.md](benchmark/RESULTS.md). V20 is lighter and shorter at first load, but it takes longer to show the evidence tables and is larger in total if every view is opened.
+
+**Swarm console and receipts.** Brought in from a second V20 written in parallel (branch `claude/gifted-brahmagupta-juq57e`, commit `121bda1`). You decide a fictional case, see an AI recommendation, then a set of small agents checks it against the documents and shows its sources. The agents are fixed rules unless you connect a model. A finished case can be saved as a hash-chained receipt that shows later changes. The rest of that version (its page shell, older scripts and any-address model connection) was not brought over.
+
+**Connecting a model.** Off by default. The app's own security policy still blocks requests to other services. The connector is a separate frame, `site/connector.html`, which can reach only the Claude API or a model server on the same computer. It keeps the API key in memory and never passes it to the app. The Claude option uses a bundled copy of the official SDK (1.25.0, 485 KB), loaded only when you choose it. A rebuild from the npm package gave the same file.
+
+**Reliance measures.** `analysis/reliance_v20.py` adds one finding: in Study B, people with AI finished 4.1 points below the AI working alone (95% interval 2.4 to 5.9 below), although advice helped them by 4.6 points. Results are in `site/v20-reliance.json`. It is exploratory and not yet in the manuscript.

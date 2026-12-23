@@ -7,7 +7,9 @@
   "scripts": {
     "start": "node benchmark/server.mjs site 8080",
     "test": "node --test tests/*.test.mjs",
-    "benchmark": "node benchmark/run.mjs"
+    "benchmark": "node benchmark/run.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "bench:cases": "node benchmark/swarm/run.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",

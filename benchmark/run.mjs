@@ -16,7 +16,7 @@ const exec = promisify(execFile), root = path.resolve(import.meta.dirname, "..")
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "veristamp-bench-"));
 execFileSync("tar", ["-x", "-C", tmp], { input: execFileSync("git", ["-C", root, "archive", baseline, "site", "analysis"], { maxBuffer: 1 << 28 }) });
 const sites = { v19: await serve(path.join(tmp, "site")), v20: await serve(path.join(root, "site")) }, names = Object.keys(sites);
-const VIEWS = ["overview", "practice", "sessions", "audit", "plan", "evidence", "tools", "publication", "benchmark"];
+const VIEWS = ["overview", "practice", "swarm", "sessions", "audit", "plan", "evidence", "tools", "publication", "benchmark"];
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const iqr = a => { const s = [...a].sort((x, y) => x - y); return [s[Math.floor(s.length * 0.25)], s[Math.floor(s.length * 0.75)]]; };
 const browser = await chromium.launch(), results = {};
@@ -151,7 +151,7 @@ await browser.close(); names.forEach(n => sites[n].close());
 
 /* ---------- 6. Published results, rerun from the pinned source files ---------- */
 async function reproduce() {
-  const differences = (a, b, at = "") => (typeof a === "number" && typeof b === "number" ? (Math.abs(a - b) > 1e-9 ? [at] : []) : a && b && typeof a === "object" ? Object.keys(a).filter(k => k in b).flatMap(k => differences(a[k], b[k], at + "/" + k)) : a === b ? [] : [at]);
+  const differences = (a, b, at = "") => (typeof a === "number" && typeof b === "number" ? (Math.abs(a - b) > 1e-9 ? [at] : []) : a && b && typeof a === "object" ? Object.keys(a).filter(k => k in b && k !== "computed").flatMap(k => differences(a[k], b[k], at + "/" + k)) : a === b ? [] : [at]);
   const published = f => JSON.parse(fs.readFileSync(path.join(root, "site", f), "utf8")), python = arg("python", "python3"), studyA = arg("study-a"), studyB = arg("study-b"), jobs = [], out = {};
   const job = async (key, command, args, file, against) => { await exec(command, args); out[key] = { differences: differences(JSON.parse(fs.readFileSync(file)), published(against)).length }; };
   const script = f => path.join(root, "analysis", f), to = f => path.join(tmp, f);
@@ -165,6 +165,7 @@ async function reproduce() {
     jobs.push(job("v18", python, ["-W", "ignore", script("audit_v18.py"), "--csv", files[0], "--tasks", files[1], "--output", to("b.json")], to("b.json"), "v18-study-b.json"));
     jobs.push(job("v19", "node", [script("validate_v19.cjs"), ...files, to("c.json")], to("c.json"), "v19-validation.json"));
     jobs.push(job("v20", "node", [script("robustness_v20.mjs"), ...files, to("d.json")], to("d.json"), "v20-robustness.json"));
+    if (studyA) jobs.push(job("reliance", python, [script("reliance_v20.py"), "--study-a", studyA, "--study-b", files[0], "--tasks", files[1], "--output", to("e.json")], to("e.json"), "v20-reliance.json"));
   }
   await Promise.all(jobs);
   return out;

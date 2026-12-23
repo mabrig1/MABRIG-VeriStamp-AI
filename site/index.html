@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-BYFXpxhi/MWVxhBKvdkn5y2+XYhJqIgSGofEuEiNjck='; connect-src 'self'; img-src 'self' data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-vhaglgqx9te+gdyKRw2iPmPrvCottiweqfu9/1A+2go='; connect-src 'self'; img-src 'self' data:; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Measure whether human reviewers catch wrong AI advice. Audit decision data in your browser, practise on fictional cases and plan oversight studies.">
 <meta name="theme-color" content="#08111d">
 <title>VeriStamp AI | MABRIG Research Lab</title>
@@ -61,7 +61,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .results-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .two>*{min-width:0}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card{display:block;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;text-decoration:none;color:var(--text)}
 .card:hover{border-color:var(--accent)}
 .card p{font-size:.94rem;margin:0}
@@ -83,7 +83,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
 th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-size:.84rem;font-weight:650}
-tr:last-child td{border-bottom:0}
+tr:last-child td,tbody tr:last-child th{border-bottom:0}
 progress{width:100%;height:10px;accent-color:var(--accent)}
 label{display:block;margin-top:12px;font-weight:600}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px;align-items:end}
@@ -140,7 +140,7 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="shell">
 <a class="brand" href="#overview"><span class="mark" aria-hidden="true">V</span> VeriStamp AI <small>V20</small></a>
-<nav aria-label="Main"><a href="#overview" aria-current="page">Overview</a><a href="#practice">Practise</a><a href="#sessions">Sessions</a><a href="#audit">Audit data</a><a href="#plan">Plan a study</a><a href="#evidence">Evidence</a><a href="#tools">Tools</a><a href="#publication">Publication</a><a href="#benchmark">Benchmark</a></nav>
+<nav aria-label="Main"><a href="#overview" aria-current="page">Overview</a><a href="#practice">Practise</a><a href="#swarm">Swarm</a><a href="#sessions">Sessions</a><a href="#audit">Audit data</a><a href="#plan">Plan a study</a><a href="#evidence">Evidence</a><a href="#tools">Tools</a><a href="#publication">Publication</a><a href="#benchmark">Benchmark</a></nav>
 </div></header>
 <main id="main" class="shell" tabindex="-1">
 <noscript><p class="notice">The interactive tools need JavaScript. All text on this page is shown below.</p></noscript>
@@ -161,8 +161,10 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 <div class="cards">
 <a class="card" href="#audit"><h3>Audit data</h3><p>Load a CSV of decisions. Get switching rates, intervals and a report. The file stays in your browser.</p></a>
 <a class="card" href="#practice"><h3>Practise</h3><p>Decide fictional cases before and after simulated AI advice, then see how often you were swayed.</p></a>
+<a class="card" href="#swarm"><h3>Swarm console</h3><p>Decide a fictional case, then let a team of small agents check the AI recommendation against the documents.</p></a>
 <a class="card" href="#plan"><h3>Plan a study</h3><p>Work out how many participants a study needs, and generate a balanced allocation list.</p></a>
 <a class="card" href="#evidence"><h3>Evidence</h3><p>Reanalyses of two public datasets, including a check that weakens one earlier finding.</p></a>
+<a class="card" href="#benchmark"><h3>Benchmark</h3><p>V20 measured against V19, and a test of 64 cases you can run yourself.</p></a>
 </div></section>
 <p class="notice">Exploratory research prototype. It is not peer reviewed, and it is not validated for scoring employees, deciding eligibility or any operational use.</p>
 </div>
@@ -198,6 +200,26 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 <div class="actions"><button id="v15-approve" class="secondary">Approve</button><button id="v15-reject" class="secondary">Reject</button></div></div>
 <div id="v15-complete" hidden><h3 id="v15-result-heading" tabindex="-1">Session results</h3><div class="scroll" tabindex="0" role="region" aria-label="Session results table"><table><thead><tr><th>Outcome</th><th>Value</th></tr></thead><tbody id="v15-result"></tbody></table></div>
 <div class="actions"><button id="v15-save">Save on this browser</button><button id="v15-export" class="secondary">Export JSON</button><a class="btn secondary" href="#sessions">Go to sessions</a></div></div></div></section>
+</div>
+
+<div class="view" id="swarm" data-title="Swarm console">
+<h1 tabindex="-1">Swarm console</h1><p class="lead">Decide on your own, see an AI system's recommendation, then hear the swarm's case before you commit. Every case is fictional.</p>
+<div class="panel"><div class="fields">
+<div><label for="swarm-kind">Case type</label><select id="swarm-kind"><option value="mixed">Surprise me</option></select></div>
+<div><label for="swarm-family">Wording</label><select id="swarm-family"><option value="dev">Standard forms</option><option value="heldout">Free prose</option></select></div>
+<div><label for="swarm-advice">Second opinion</label><select id="swarm-advice"><option value="swarm">Swarm</option><option value="none">None, for comparison</option></select></div>
+<div><label for="swarm-engine">Agents read with</label><select id="swarm-engine"><option value="rules">Rules, no model</option><option value="hybrid" data-needs-model disabled>Rules, then model</option><option value="llm" data-needs-model disabled>Model</option></select></div>
+</div><div class="actions"><button type="button" id="swarm-new">New case</button><button type="button" class="secondary" id="model-open">Connect a model</button></div>
+<p class="fine" id="model-status" role="status">No model connected. Nothing leaves this browser.</p><div id="model-frame"></div></div>
+<div class="case"><div class="panel"><div class="section-head"><h2 id="swarm-case" tabindex="-1">Case file</h2><button type="button" class="secondary" id="swarm-edit">Edit the documents</button></div><div class="rule" id="swarm-policy"></div><div id="swarm-documents"></div></div><div id="swarm-stages"></div></div>
+<p class="fine">Without a model, the agents read standard forms well but stop almost every free-prose case because they cannot read it. Edit a document to try to fool them.</p>
+<section><h2>Your reliance on advice</h2><p>What matters is not how often you agree, but whether you keep a right answer when the advice is wrong and correct a wrong one when it is right.</p>
+<div class="panel"><p id="tally-empty">Finish a case to see your record. It stays in this tab and is gone when you close it.</p>
+<div class="scroll" id="tally-table" tabindex="0" role="region" aria-label="Your reliance table" hidden><table><thead><tr><th>Second opinion</th><th>Right at first</th><th>Right at the end</th><th>Kept a right answer against wrong advice</th><th>Fixed a wrong answer after right advice</th><th>Swarm right</th></tr></thead><tbody id="tally-rows"></tbody></table></div>
+<div class="actions"><button type="button" class="secondary" id="swarm-export" disabled>Export this session</button></div></div></section>
+<section id="receipts"><h2>Receipt check</h2><p>A finished case can be saved as a receipt in which each step carries a hash of the one before it, so changing, removing or moving a step shows. It cannot prove who wrote the record. Keep the final hash somewhere separate to detect a full rewrite.</p>
+<div class="two"><div class="panel"><label for="receipt-file">Receipt file</label><input type="file" id="receipt-file" accept=".json,application/json"><label for="receipt-text">Or paste the receipt</label><textarea id="receipt-text" rows="8" spellcheck="false"></textarea><label for="receipt-head">Final hash you kept (optional)</label><input type="text" id="receipt-head" spellcheck="false" autocomplete="off"><div class="actions"><button type="button" id="receipt-check">Check receipt</button><button type="button" class="secondary" id="receipt-tamper">Tamper with it</button></div></div>
+<div class="panel"><h3>Result</h3><div id="receipt-result" role="status"><p>No receipt checked yet.</p></div></div></div></section>
 </div>
 
 <div class="view" id="sessions" data-title="Sessions">
@@ -251,7 +273,7 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 <div class="view" id="evidence" data-title="Evidence">
 <h1 tabindex="-1">Evidence from two public datasets</h1>
 <p class="lead">Exploratory reanalyses of other researchers' experiments. All three published audits were rerun from the pinned source files on 23 December 2026 and matched the results shown here.</p>
-<p class="subnav"><a href="#empirical-audit">Study A</a> <a href="#study-b-audit">Study B</a> <a href="#validation-v19">Validation</a> <a href="#robustness-v20">Robustness check</a> <a href="#hypotheses">Hypotheses</a> <a href="#literature">Sources</a></p>
+<p class="subnav"><a href="#empirical-audit">Study A</a> <a href="#study-b-audit">Study B</a> <a href="#validation-v19">Validation</a> <a href="#robustness-v20">Robustness check</a> <a href="#reliance-v20">Reliance</a> <a href="#hypotheses">Hypotheses</a> <a href="#literature">Sources</a></p>
 <section id="empirical-audit"><h2>Study A: how often wrong advice wins</h2><p>Lu and Yin (2021), 13,980 decisions by 466 participants. The 50 and 80 labels are nominal: the AI was right in 50% of cases before feedback in both groups, so the gap between them does not show an effect of AI reliability.</p>
 <div class="panel"><label for="v17-phase">Decisions to show</label><select id="v17-phase"><option value="all">All decisions</option><option value="pre">Before feedback</option><option value="post">After feedback</option><option value="every">Every row</option></select><p id="v17-audit-status" role="status">Loading saved audit…</p><h3>Harmful switching, 95% interval</h3><div id="v17-chart"></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Study A audit table"><table class="wide"><thead><tr><th>Nominal condition</th><th>Participants</th><th>Trials</th><th>AI accuracy</th><th>Harmful switching (95% interval)</th><th>Beneficial switching (95% interval)</th><th>Accuracy gain (95% interval)</th></tr></thead><tbody id="v17-audit-rows"></tbody></table></div>
@@ -274,6 +296,11 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 <div class="scroll" tabindex="0" role="region" aria-label="Harmful switching by confidence table"><table><thead><tr><th>Confidence before advice</th><th>Opportunities</th><th>Harmful switches</th><th>Rate</th></tr></thead><tbody id="v20-levels"></tbody></table></div>
 <p class="fine">Still exploratory: it uses the same 102 cases that suggested the idea, and only three tasks. It needs a new, preregistered sample.</p>
 <div class="actions"><a class="btn secondary" href="./v20-robustness.json" download>Download results (JSON)</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/robustness_v20.mjs">Analysis code</a></div></div></section>
+<section id="reliance-v20"><h2>Did people do better with the AI?</h2><p>Two shares describe a change of mind. The first is how often people kept a right answer when the advice was wrong. The second is how often they took right advice after a wrong answer. High on both is the goal.</p>
+<div class="panel"><p id="reliance-status" role="status">Loading results…</p><div id="reliance-chart"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Reliance table"><table><thead><tr><th>Study</th><th>People alone</th><th>AI alone</th><th>People with AI</th><th>With AI, against the better of the two (95% interval)</th></tr></thead><tbody id="reliance-rows"></tbody></table></div><p id="reliance-reading"></p>
+<p class="fine">Exploratory. The studies used different tasks and people, so the rows should not be compared directly. These intervals come from a separate resampling run, so the last digit can differ from the Study A table.</p>
+<div class="actions"><a class="btn secondary" href="./v20-reliance.json" download>Download results (JSON)</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/reliance_v20.py">Python code</a></div></div></section>
 <section id="hypotheses"><h2>Where each hypothesis stands</h2><div class="panel scroll" tabindex="0" role="region" aria-label="Hypotheses table"><table><thead><tr><th>Hypothesis</th><th>Status</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Harmful reliance on AI occurs</td><td>Observed</td><td>616 of 3,197 opportunities in Study A, 57 of 102 in Study B. Descriptive.</td></tr>
 <tr><td>AI advice improves overall accuracy</td><td>Not shown</td><td>Study A gain of −0.19 points. The interval includes zero.</td></tr>
@@ -297,10 +324,13 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 </div>
 
 <div class="view" id="benchmark" data-title="Benchmark">
-<h1 tabindex="-1">V20 compared with V19</h1><p class="lead" id="bench-lead">Loading benchmark…</p>
-<section><div class="panel"><div class="scroll" tabindex="0" role="region" aria-label="Benchmark table"><table><thead><tr><th>Measure</th><th>V19</th><th>V20</th><th>Change</th></tr></thead><tbody id="bench-rows"></tbody></table></div><div class="actions"><a class="btn secondary" href="./v20-benchmark.json" download>Download results (JSON)</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/benchmark/README.md">Method</a></div></div></section>
-<section><h2>What the numbers do not show</h2><div class="panel"><p id="bench-env"></p><p>This compares two versions of one app in a laboratory browser. It is not a comparison with other products, a usability study or a measurement of real visitors.</p></div></section>
+<h1 tabindex="-1">Benchmarks</h1>
+<section id="versions"><h2>V20 compared with V19</h2><p id="bench-lead">Loading benchmark…</p><div class="panel"><div class="scroll" tabindex="0" role="region" aria-label="Benchmark table"><table><thead><tr><th>Measure</th><th>V19</th><th>V20</th><th>Change</th></tr></thead><tbody id="bench-rows"></tbody></table></div><div class="actions"><a class="btn secondary" href="./v20-benchmark.json" download>Download results (JSON)</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/benchmark/README.md">Method</a></div></div></section>
+<section><h2>What the version numbers do not show</h2><div class="panel"><p id="bench-env"></p><p>This compares two versions of one app in a laboratory browser. It is not a usability study or a measurement of real visitors.</p></div></section>
+<!--OUTSIDE-->
+<section id="rerun-section"><h2>Run the case test yourself</h2><p>Generates 64 new fictional cases and scores each reviewer in this browser. <span id="rerun-note">Connect a model in the swarm console to include it.</span></p>
+<div class="panel"><div class="fields"><div><label for="rerun-seed">Seed</label><input type="number" id="rerun-seed" min="0" max="4000000000" value="5000"></div><div><label for="rerun-family">Wording</label><select id="rerun-family"><option value="dev">Standard forms</option><option value="heldout">Free prose</option></select></div></div><div class="actions"><button type="button" id="rerun">Run 64 cases</button></div><div id="rerun-out"><p id="rerun-status" role="status"></p><progress id="rerun-progress" max="64" value="0" aria-label="Cases finished" hidden></progress><div id="rerun-chart"></div><div class="scroll" id="rerun-table" tabindex="0" role="region" aria-label="Case test results table" hidden><table><thead><tr><th>Reviewer</th><th>Handled correctly</th><th>Wrong advice stopped</th><th>Right advice stopped by mistake</th><th>Failed runs</th></tr></thead><tbody id="rerun-rows"></tbody></table></div></div><p class="fine">The same project wrote these cases and the swarm, so a high score shows that the swarm follows its own rules, not that it would work on real files.</p></div></section>
 </div>
 </main>
-<footer><div class="shell">VeriStamp AI V20 · <a href="https://www.mabrigkorie.org">MABRIG Technologies</a> · Research use only · No accounts, telemetry or uploads</div></footer>
+<footer><div class="shell">VeriStamp AI V20 · <a href="https://www.mabrigkorie.org">MABRIG Technologies</a> · Research use only · No accounts or telemetry. Nothing is sent anywhere unless you connect a model.</div></footer>
 </body></html>

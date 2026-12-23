@@ -24,6 +24,8 @@ Study A: 616/3,197 harmful switches and 683/2,454 beneficial switches. Study B: 
 - The same check on the crossed participant/task contrast (+0.177) gives +0.191 (−0.063 to +0.372), and on the V18 confidence contrast (+0.108) gives +0.111 (−0.039 to +0.315).
 - Low pre-advice confidence alone gives AUROC 0.655 (0.548 to 0.757). Same 102 cases, so this is not confirmation.
 - Results: [v20-robustness.json](../site/v20-robustness.json). Code: [robustness_v20.mjs](../analysis/robustness_v20.mjs). Reported in the [V20 manuscript draft](manuscript-v20.md), which supersedes V19.
+- Reliance measures: Study A people with AI −0.2 points against the better of people alone and AI alone (95% interval −0.7 to +0.3); Study B −4.1 (−5.9 to −2.4). Results: [v20-reliance.json](../site/v20-reliance.json). Code: [reliance_v20.py](../analysis/reliance_v20.py). Not yet in the manuscript.
+- The swarm console uses generated, fictional cases. It is not evidence about people.
 
 ## Publication gate
 

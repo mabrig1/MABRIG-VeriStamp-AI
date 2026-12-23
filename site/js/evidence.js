@@ -60,5 +60,14 @@ const robustness = loadJson("./v20-robustness.json", d => d.version === "20.0" &
   setText("v20-status", `${d.eligible} opportunities from ${d.participants} participants, the same sample as V19.`);
 }).catch(failed("v20-status"));
 
+/* Reliance */
+const reliance = loadJson("./v20-reliance.json", d => d.version === "20.0" && d.studies?.length === 2).then(d => {
+  intervalChart("reliance-chart", { domain: [0, 1], ticks: [0, 0.25, 0.5, 0.75, 1], format: t => `${100 * t}%`, rows: d.studies.flatMap(s => [["Kept a right answer", s.rsr], ["Took right advice", s.rair]].map(([name, x]) => ({ label: `${s.name}: ${name.toLowerCase()}`, marks: [{ value: x.value, ci: x.ci }], text: `${pct(x.value)} (${span(x.ci, pct)})` }))) });
+  fillRows("reliance-rows", d.studies.map(s => [s.name, pct(s.initial_accuracy), pct(s.ai_accuracy), pct(s.final_accuracy), `${points(s.complementary_gain.value, 1)} (${span(s.complementary_gain.ci, v => points(v, 1))})`]));
+  const b = d.studies[1];
+  setText("reliance-reading", `In Study B, advice helped people (${points(b.gain.value, 1)}, ${span(b.gain.ci, v => points(v, 1))}), but they still finished below the AI working alone. In Study A, people with advice did about as well as people without it.`);
+  setText("reliance-status", "Shares with 95% intervals that resample participants. Study B includes only the two chat conditions.");
+}).catch(failed("reliance-status"));
+
 /* Lets the router scroll to a linked section once the content above it has its final height. */
-export const ready = Promise.all([studyA, studyB, validation, robustness]);
+export const ready = Promise.all([studyA, studyB, validation, robustness, reliance]);

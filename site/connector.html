@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.anthropic.com http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<title>Connect a model | VeriStamp AI</title>
+<link rel="stylesheet" href="./connector.css">
+<script type="module" src="./js/swarm/connector.js"></script>
+</head>
+<body><main>
+<h1>Connect a model</h1>
+<label for="kind">Service</label><select id="kind"><option value="local">A model on this computer (OpenAI-style server)</option><option value="claude">Claude API</option></select>
+<div id="address-row"><label for="address">Address</label><input type="url" id="address" value="http://localhost:11434/v1"></div>
+<label for="key" id="key-label">API key</label><input type="password" id="key" autocomplete="off" spellcheck="false">
+<p id="note"></p>
+<p>The key stays in this frame's memory. It is never stored, written to a receipt or passed to the rest of the app.</p>
+<button id="connect">Connect</button>
+<p id="status" role="status"></p>
+<div id="models" hidden><label for="model">Model</label><select id="model"></select><button id="use">Use this model</button></div>
+</main></body></html>

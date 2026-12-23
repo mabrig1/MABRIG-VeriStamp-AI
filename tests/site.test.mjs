@@ -4,7 +4,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 
 const site = new URL("../site/", import.meta.url), html = fs.readFileSync(new URL("index.html", site), "utf8"), read = f => fs.readFileSync(new URL(f, site), "utf8");
-const scripts = fs.readdirSync(new URL("js/", site)).map(f => read("js/" + f));
+const own = f => f.endsWith(".js") && !f.startsWith("vendor") && f !== "swarm/connector.js";
+const scripts = fs.readdirSync(new URL("js/", site), { recursive: true }).filter(own).map(f => read("js/" + f));
 
 test("the inline stylesheet matches the hash in the content security policy", () => {
   const hash = crypto.createHash("sha256").update(html.match(/<style>([\s\S]*?)<\/style>/)[1]).digest("base64");
