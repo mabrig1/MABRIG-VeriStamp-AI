@@ -1,0 +1,185 @@
+{
+  "version": "20.0",
+  "computed": "2026-12-23",
+  "method": "Pooled trial rates; 5000 participant-cluster percentile bootstrap draws, seed 2020.",
+  "studies": [
+    {
+      "name": "Study A",
+      "source": "Lu & Yin 2021, Experiment 2",
+      "doi": "10.1145/3411764.3445562",
+      "computed_here": true,
+      "participants": 466,
+      "decisions": 13980,
+      "ai_accuracy": 0.5666666666666667,
+      "initial_accuracy": 0.6198140200286123,
+      "final_accuracy": 0.6179542203147353,
+      "rsr": {
+        "value": 0.8073193619017829,
+        "ci": [
+          0.7846227717956638,
+          0.8288429795294047
+        ],
+        "n": 2581,
+        "N": 3197
+      },
+      "rair": {
+        "value": 0.278321108394458,
+        "ci": [
+          0.2501016306708578,
+          0.30593359975098644
+        ],
+        "n": 683,
+        "N": 2454
+      },
+      "gain": {
+        "value": -0.0018597997138769529,
+        "ci": [
+          -0.0072246065808297955,
+          0.0032904148783977627
+        ]
+      },
+      "complementary_gain": {
+        "value": -0.0018597997138769529,
+        "ci": [
+          -0.0072246065808297955,
+          0.0032904148783977627
+        ]
+      }
+    },
+    {
+      "name": "Study B",
+      "source": "He et al. 2025, conversational XAI",
+      "doi": "10.4121/73c9cf9c-abbe-4efb-8dee-f35a1051e168",
+      "computed_here": true,
+      "participants": 123,
+      "decisions": 1230,
+      "ai_accuracy": 0.7,
+      "initial_accuracy": 0.6121951219512195,
+      "final_accuracy": 0.6585365853658537,
+      "rsr": {
+        "value": 0.4411764705882353,
+        "ci": [
+          0.3333333333333333,
+          0.5471747765640516
+        ],
+        "n": 45,
+        "N": 102
+      },
+      "rair": {
+        "value": 0.6238095238095238,
+        "ci": [
+          0.5491049544817928,
+          0.701925505050505
+        ],
+        "n": 131,
+        "N": 210
+      },
+      "gain": {
+        "value": 0.04634146341463419,
+        "ci": [
+          0.02764227642276429,
+          0.06585365853658531
+        ]
+      },
+      "complementary_gain": {
+        "value": -0.04146341463414627,
+        "ci": [
+          -0.0585365853658536,
+          -0.024390243902438935
+        ]
+      }
+    },
+    {
+      "name": "Schemmer: no explanation",
+      "source": "Schemmer et al. 2023, Table 3",
+      "doi": "10.1145/3581641.3584066",
+      "computed_here": false,
+      "rsr": {
+        "value": 0.7187
+      },
+      "rair": {
+        "value": 0.2959
+      },
+      "initial_accuracy": 0.555,
+      "final_accuracy": 0.5394,
+      "ai_accuracy": 0.5
+    },
+    {
+      "name": "Schemmer: with explanation",
+      "source": "Schemmer et al. 2023, Table 3",
+      "doi": "10.1145/3581641.3584066",
+      "computed_here": false,
+      "rsr": {
+        "value": 0.6945
+      },
+      "rair": {
+        "value": 0.3887
+      },
+      "initial_accuracy": 0.5385,
+      "final_accuracy": 0.563,
+      "ai_accuracy": 0.5
+    }
+  ],
+  "confidence": {
+    "cases": 102,
+    "participants": 70,
+    "switches": 57,
+    "model_free_auc": {
+      "value": 0.654775828460039,
+      "ci": [
+        0.5477765151515152,
+        0.757296592775041
+      ]
+    },
+    "repeated_cv": {
+      "partitions": 500,
+      "median": 0.6163742690058478,
+      "range_95": [
+        0.5599366471734893,
+        0.6411598440545808
+      ],
+      "published_v19": 0.6155945419103314
+    },
+    "by_task": {
+      "task5": {
+        "n": 46,
+        "auc": 0.5906432748538011
+      },
+      "task6": {
+        "n": 21,
+        "auc": 0.8703703703703703
+      },
+      "task7": {
+        "n": 35,
+        "auc": 0.6326530612244898
+      }
+    },
+    "by_confidence": [
+      {
+        "confidence": 1,
+        "n": 2,
+        "switched": 2
+      },
+      {
+        "confidence": 2,
+        "n": 15,
+        "switched": 10
+      },
+      {
+        "confidence": 3,
+        "n": 23,
+        "switched": 16
+      },
+      {
+        "confidence": 4,
+        "n": 40,
+        "switched": 22
+      },
+      {
+        "confidence": 5,
+        "n": 22,
+        "switched": 7
+      }
+    ]
+  }
+}

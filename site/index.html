@@ -1,155 +1,519 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VeriStamp AI research laboratory for evidence-grounded human oversight."><title>VeriStamp AI V19 | MABRIG Research Lab</title><style>
-:root{color-scheme:dark;--bg:#08111d;--panel:#101f2f;--panel2:#13273a;--line:#294253;--text:#eef6fc;--muted:#a9bed0;--accent:#66e1c8;--gold:#f2b870}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 75% 0,#17364a 0,transparent 42%),var(--bg);color:var(--text)}a{color:var(--accent)}a:hover{text-decoration:underline}button,a,input,textarea{touch-action:manipulation}:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}.shell{max-width:1180px;margin:auto;padding:0 24px}.top{border-bottom:1px solid var(--line);background:#08111dea;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.top .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800}.mark{background:var(--accent);color:#08111d;border-radius:9px;padding:5px 10px;font-weight:900}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.87rem}nav a{color:var(--muted);text-decoration:none}.hero{padding:72px 0 32px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:28px}.eyebrow{text-transform:uppercase;color:var(--accent);letter-spacing:.13em;font-weight:700;font-size:.76rem}h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.01;letter-spacing:-.055em;margin:18px 0 20px}h1 span{color:var(--accent)}h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}h3{font-size:1.08rem;margin:0 0 8px}p{color:var(--muted);margin:8px 0 14px}.hero p{font-size:1.08rem;max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 17px;border-radius:9px;border:1px solid transparent;background:var(--accent);color:#08111d;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}.btn.secondary,button.secondary{background:transparent;color:var(--text);border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.status{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#183247,#101e2b)}.status div{border-bottom:1px solid var(--line);padding:12px 0}.status div:last-child{border:0}.status small{display:block;color:var(--muted)}.notice{border-left:3px solid var(--gold);background:#2a241f;color:#f2d4ad;padding:14px 18px;border-radius:0 9px 9px 0;font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.tile,.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px}.tile .num,.num{font-size:clamp(1.7rem,3vw,2.5rem);color:var(--accent);font-weight:800;display:block;line-height:1.25;letter-spacing:-.04em}.tile small,small{color:var(--muted)}section{margin:42px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border-bottom:0}.bar{height:9px;background:#233747;border-radius:9px;overflow:hidden;margin:7px 0 15px}.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}.label{font-size:.82rem;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;font-weight:700}.rule{padding:15px;background:#0a1622;border:1px solid var(--line);border-radius:10px;margin:12px 0}.advice{border:1px solid #46796f;background:#12302f;border-radius:10px;padding:16px;margin:15px 0}.advice p{color:#ccebe3}progress{width:100%;height:10px;accent-color:var(--accent)}label{display:block;margin-top:12px;font-weight:600}input[type=range]{width:100%;accent-color:var(--accent)}input[type=number],textarea{width:100%;border:1px solid var(--line);background:#091521;color:var(--text);border-radius:9px;padding:10px;font:inherit}textarea{resize:vertical;min-height:75px}output{color:var(--accent);font-weight:750}.error{color:#ffb4a4}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.legend b{font-size:1.1rem}.resource{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.resource:last-child{border:0}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}.smallgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.results-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.results-grid .num{font-size:1.35rem}svg{display:block;width:100%;height:auto}@media(max-width:760px){.shell{padding:0 16px}.top{position:static}.top .shell{padding-top:12px;padding-bottom:12px}nav{gap:10px}.hero{grid-template-columns:1fr;padding-top:36px}.grid,.two{grid-template-columns:1fr}.smallgrid{grid-template-columns:1fr 1fr}.results-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.panel,.tile{padding:16px}section{margin:32px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}select{display:block;width:100%;border:1px solid var(--line);background:#091521;color:var(--text);border-radius:9px;padding:10px;font:inherit}#v15-saved button{margin:3px 0;min-height:35px;padding:5px 10px}#v15-saved td:last-child{min-width:155px}</style></head>
-<body><header class="top"><div class="shell"><a class="brand" href="#home"><span class="mark">V</span> VeriStamp AI <small>V19</small></a><nav aria-label="Research navigation"><a href="#evidence">Evidence</a><a href="#lab">Verification lab</a><a href="#research-studio">Research studio</a><a href="#session-manager">Sessions</a><a href="#analysis-studio">Analysis studio</a><a href="#protocol-planner">Protocol</a><a href="#forecast">Forecast lab</a><a href="#empirical-audit">Empirical audit</a><a href="#study-b-audit">Predictive research</a><a href="#validation-v19">Validation</a><a href="#publication">Publication</a></nav></div></header>
-<main id="home" class="shell"><div class="hero"><div><div class="eyebrow">MABRIG Technologies / Scientific research laboratory</div><h1>Beyond the<br><span>rubber stamp.</span></h1><p>Explore evidence-grounded human oversight, decision quality and the limits of behavioural proxies in AI-assisted decisions.</p><div class="actions"><a class="btn" href="#research-studio">Start research experiment</a><a class="btn secondary" href="#publication">Explore the research</a></div></div><aside class="status"><div class="eyebrow">Research status</div><div><strong>V19 research interface</strong><small>V13 reconstructed manuscript</small></div><div><strong>Two empirical studies</strong><small>Outcome-grounded secondary analysis</small></div><div><strong>TimesFM integration code</strong><small>Model inference not yet verified</small></div></aside></div>
-<div class="notice">Exploratory research prototype. Not peer reviewed or validated for employee scoring, automated eligibility decisions or administrative deployment. Interactive experiments below use fictional scenarios, not human-subject research data.</div>
-<section id="evidence"><div class="section-head"><div><div class="eyebrow">01 / Empirical evidence</div><h2>Measure outcomes, not just clicks.</h2></div><a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/evidence.md">Source provenance</a></div><div class="grid"><div class="tile"><span class="num">15,210</span>Decision records<small><br>Two datasets in the V13 manuscript</small></div><div class="tile"><span class="num">19.27%</span>Study A harmful switching<small><br>616 of 3,197 eligible opportunities</small></div><div class="tile"><span class="num">55.88%</span>Study B harmful switching<small><br>57 of 102 eligible opportunities</small></div></div>
-<div class="two"><article class="panel"><h3>Decision outcomes · Study A</h3><p>Harmful switching by nominal experimental group. Actual pre-feedback model accuracy was recorded as 50% in both groups; causal interpretation is not justified.</p><div>Nominal 50 group · 17.11% (292/1,707)</div><div class="bar"><i style="width:17.11%"></i></div><div>Nominal 80 group · 21.74% (324/1,490)</div><div class="bar"><i style="width:21.74%"></i></div><small>Separate study designs and denominators prevent direct causal comparisons across studies.</small></article><article class="panel"><h3>Predictive value · Study B</h3><div class="scroll"><table><thead><tr><th>Model</th><th>AUROC</th><th>Brier</th></tr></thead><tbody><tr><td>Time only</td><td>0.572</td><td>0.245</td></tr><tr><td>Time + actions + variety</td><td>0.504</td><td>0.262</td></tr><tr><td>Context + time</td><td>0.501</td><td>0.266</td></tr><tr><td>Context + time + actions</td><td>0.462</td><td>0.283</td></tr></tbody></table></div><p>AUROC difference: −0.068; 95% cluster bootstrap interval −0.158 to 0.024. No demonstrated predictive benefit. Recovered results, not a new model run.</p></article></div></section>
-<section id="lab"><div class="eyebrow">02 / Interactive experiment</div><h2>Verification decision laboratory</h2><p>Six fictional administrative scenarios with fixed AI advice. Make an independent decision, review the advice and optional evidence, then decide again. The exercise stays in your browser; no information is sent to a server.</p><div class="panel"><div class="section-head"><strong id="lab-progress">0 / 6 completed</strong><button class="secondary" id="reset-lab">Restart experiment</button></div><progress id="lab-meter" value="0" max="6" aria-label="Experiment progress"></progress><div id="lab-case"><p id="case-step" class="label" tabindex="-1"></p><h3 id="case-title"></h3><div class="rule"><strong>Fictional policy</strong><p id="case-rule"></p><strong>Application facts</strong><p id="case-facts"></p></div><div id="case-advice" class="advice" hidden><div class="label">Simulated AI recommendation</div><h3 id="case-ai"></h3><p>Initial decision: <strong id="case-initial"></strong></p><button id="evidence-toggle" class="secondary">Inspect independent evidence</button><p id="evidence-text" tabindex="-1" hidden></p></div><div class="actions"><button id="approve">Initial: approve</button><button id="reject" class="secondary">Initial: reject</button></div></div><div id="lab-result" hidden><h3 id="lab-result-heading" tabindex="-1">Synthetic session results</h3><div class="grid results-grid"><div class="tile"><output class="num" id="lab-initial"></output><small>Initial accuracy</small></div><div class="tile"><output class="num" id="lab-final"></output><small>Final accuracy</small></div><div class="tile"><output class="num" id="lab-harm"></output><small>Harmful switches / opportunities</small></div><div class="tile"><output class="num" id="lab-benefit"></output><small>Beneficial switches / opportunities</small></div><div class="tile"><output class="num" id="lab-weighted"></output><small>Illustrative weighted correct responses to wrong advice</small></div></div><ol id="lab-review"></ol><p>Zero eligible opportunities are reported as N/A. This exercise is educational, not a validated assessment of reviewer ability. The weighted score counts correct final responses to wrong AI advice, not proof of conscious error detection.</p></div><button id="export-lab" class="secondary" disabled>Export synthetic session CSV</button></div></section>
-<section id="research-studio"><div class="eyebrow">New in V15 / Configurable research studio</div><h2>Controlled simulation &amp; verification agents</h2><p>Choose a reproducible scenario seed, intended advice reliability and one of three review conditions. All policy rules, records and advice are synthetic. The agents are transparent deterministic rule checkers, not connected LLMs. Conditions are user-selected, not randomized participant assignments; this is a practice and protocol-design tool, not a validated experiment.</p><div class="two"><div class="panel"><h3>Experiment configuration</h3><label for="v15-seed">Scenario seed (0–4,294,967,295)</label><input id="v15-seed" type="number" min="0" max="4294967295" step="1" value="42"><label for="v15-count">Number of fictional trials</label><select id="v15-count"><option>6</option><option selected>12</option><option>24</option></select><label for="v15-reliability">Intended simulated advice accuracy</label><select id="v15-reliability"><option>50</option><option selected>70</option><option>90</option><option>100</option></select><small>Bernoulli probability per trial; realized accuracy may differ. Not applicable to the no-advice condition.</small><label for="v15-mode">Review condition</label><select id="v15-mode"><option value="control">Control — no advice</option><option value="assisted" selected>Simulated advice only</option><option value="agents">Simulated advice + optional rule agents</option></select><div class="actions"><button id="v15-start">Start session</button><button id="v15-cancel" class="secondary" disabled>Discard unfinished session</button></div></div><div class="panel"><h3>Three transparent agents</h3><div class="rule"><strong>01 · Policy agent</strong><p>Checks amount limits and document conditions against the fictional policy.</p></div><div class="rule"><strong>02 · Evidence agent</strong><p>Identifies the supplied evidence and its limits. No external data retrieval.</p></div><div class="rule"><strong>03 · Consistency agent</strong><p>Compares the simulated recommendation to the independently derived rule outcome.</p></div></div></div><div class="panel" style="margin-top:16px"><strong id="v15-progress">No active session</strong><progress id="v15-meter" max="1" value="0" aria-label="Session progress"></progress><p id="v15-status" role="status" aria-live="polite"></p><div id="v15-case" hidden><p class="label" id="v15-stage" tabindex="-1"></p><h3 id="v15-case-title"></h3><div class="rule"><strong>Policy</strong><p id="v15-rule"></p><strong>Application facts</strong><p id="v15-facts"></p></div><div id="v15-review" class="advice" hidden><p>Initial decision: <strong id="v15-initial"></strong></p><p>Review condition: <strong id="v15-advice"></strong></p><button id="v15-agent" class="secondary" hidden>Run three rule agents</button><div id="v15-agent-output" tabindex="-1" hidden><h3>Policy agent</h3><p id="v15-policy"></p><h3>Evidence agent</h3><p id="v15-evidence"></p><h3>Consistency agent</h3><p id="v15-consistency"></p></div></div><div class="actions"><button id="v15-approve">Approve</button><button id="v15-reject" class="secondary">Reject</button></div></div><div id="v15-complete" hidden><h3 id="v15-result-heading" tabindex="-1">Completed synthetic session</h3><div class="scroll"><table><thead><tr><th>Outcome</th><th>Value</th></tr></thead><tbody id="v15-result"></tbody></table></div><p>These measures describe the fictional exercise only. Switching rates are N/A when no eligible opportunities exist. Weighted correctness is not proof of conscious error detection.</p><div class="actions"><button id="v15-export">Export JSON</button><button id="v15-save" class="secondary">Save on this browser</button></div></div></div></section>
-<section id="session-manager"><div class="eyebrow">V15 / Local research workspace</div><h2>Session manager</h2><div class="panel"><p>Only sessions you explicitly save are stored in this browser (maximum 30). No account, server upload or identifying fields. Export before clearing browser storage; anyone using this browser profile may access saved sessions. Use only fictional inputs.</p><p id="v15-saved-count" role="status"></p><div class="scroll"><table><thead><tr><th>Saved at (UTC)</th><th>Condition</th><th>Trials</th><th>Final accuracy</th><th>Actions</th></tr></thead><tbody id="v15-saved"></tbody></table></div><div class="actions"><button id="v15-export-all" class="secondary" disabled>Export all JSON</button><button id="v15-delete-all" class="secondary" disabled>Delete all saved sessions</button></div></div></section><section id="esvi"><div class="eyebrow">03 / Proposed instrument</div><h2>Severity-weighted verification index</h2><div class="two"><div class="panel"><h3>ESVI illustration</h3><p>Assumes equal numbers of errors per severity level. Weights 1, 3 and 5 are illustrative, not validated.</p><label for="minor">Minor · weight 1 <output id="minorOut">90%</output></label><input id="minor" type="range" min="0" max="100" value="90"><label for="moderate">Moderate · weight 3 <output id="moderateOut">70%</output></label><input id="moderate" type="range" min="0" max="100" value="70"><label for="severe">Severe · weight 5 <output id="severeOut">40%</output></label><input id="severe" type="range" min="0" max="100" value="40"><button class="secondary" id="reset-esvi">Reset weights illustration</button></div><div class="panel"><h3>Comparison</h3><p>Severity-weighted detection</p><output class="num" id="weighted">55.6%</output><p>Unweighted detection</p><output class="num" id="unweighted">66.7%</output><p>Formula: weighted average = (minor + 3 × moderate + 5 × severe) / 9. AVII remains a proposed multidimensional framework requiring independent construct validation.</p></div></div></section>
-<section id="forecast"><div class="eyebrow">04 / Computational laboratory</div><h2>Temporal forecasting playground</h2><p>Enter event counts at regular intervals, with optional future observations for evaluation. The supplied default is a synthetic illustration. Browser calculations run four simple baselines, not TimesFM.</p><div class="two"><div class="panel"><label for="history">Historical event counts</label><textarea id="history" rows="3">3, 5, 4, 2, 1, 4, 7, 6, 5, 4, 2, 3, 4, 6, 5, 3</textarea><label for="horizon">Forecast horizon (intervals)</label><input id="horizon" type="number" min="1" max="60" value="4"><label for="actual">Optional held-out counts</label><textarea id="actual" rows="2">4, 3, 5, 2</textarea><div class="actions"><button id="run-forecast">Run baseline forecast</button><button class="secondary" id="export-forecast">Export CSV</button></div><p class="error" id="forecast-error" role="alert"></p></div><div class="panel"><h3>Forecast preview</h3><svg id="forecast-chart" viewBox="0 0 680 210" role="img" aria-label="Recent historical event counts, median forecast and optional held-out actual counts"></svg><div class="legend"><span><b style="color:#66e1c8">━</b> History</span><span><b style="color:#f2b870">┄</b> Recent median</span><span><b style="color:#b3a4ff">━</b> Held-out</span></div><div class="scroll"><table><thead><tr><th>Model</th><th>Forecast</th><th>MAE</th><th>RMSE</th></tr></thead><tbody id="forecast-output"></tbody></table></div><p id="forecast-note" role="status"></p></div></div><div class="panel" style="margin-top:16px"><h3>Google TimesFM research runner</h3><p>The recovered V10 Python engine supports rolling-origin baselines and optional TimesFM 2.5 inference with compatible dependencies and authorized time-series input. Model weights and inference are not hosted here; inference results remain unverified. Activity forecasts do not measure verification quality.</p><a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/timesfm_v10.py">View TimesFM runner</a> · <a href="https://github.com/google-research/timesfm">Official TimesFM</a></div></section>
-<section id="analysis-studio"><div class="eyebrow">New in V16 / Computational science studio</div><h2>Dataset validation &amp; statistical analysis</h2><p>Import completed V15 synthetic session exports or load locally saved exercises. This workspace recomputes every outcome from validated trial records and reproduces the fictional policies and recommendations from their scenario seeds. No upload to a server.</p><div class="two"><div class="panel"><h3>Research dataset</h3><label for="v16-file">Authorized V15 JSON export (maximum 4 MiB)</label><input type="file" id="v16-file" accept=".json,application/json"><div class="actions"><button id="v16-read">Validate &amp; analyse</button><button id="v16-local" class="secondary">Load saved sessions</button><button id="v16-demo" class="secondary">Scripted demonstration</button><button id="v16-clear" class="secondary">Clear analysis</button></div><p id="v16-message" role="status"></p><strong id="v16-count">No dataset loaded</strong></div><div class="panel"><h3>Statistical protocol</h3><p>Session-macro initial and final accuracy, paired accuracy gain, eligible harmful and beneficial switches, realized advice accuracy and weighted correctness. No-advice conditions have no switching denominator.</p><label style="display:flex;align-items:start;gap:9px"><input id="v16-infer" type="checkbox" style="margin-top:7px"> <span>Enable exploratory session-level bootstrap intervals and exact sign tests only under the independent-session assumption.</span></label><small>Distinct session IDs do not establish independent people. Sign tests also require an appropriate symmetric sign null; p-values are unadjusted. User-selected groups cannot establish causal effects. These are synthetic exercises, not field evidence.</small></div></div><div class="panel" style="margin-top:16px"><h3>Outcome comparison</h3><div class="scroll"><table><thead><tr><th>Condition</th><th>Sessions</th><th>Trials</th><th>Initial accuracy</th><th>Final accuracy</th><th>Gain</th><th>Harmful switches</th><th>Beneficial switches</th></tr></thead><tbody id="v16-summary"></tbody></table></div><h3 style="margin-top:24px">Supplementary statistics</h3><div class="scroll"><table><thead><tr><th>Condition</th><th>Advice accuracy</th><th>Weighted correctness</th><th>Agent requests</th><th>Gain 95% CI</th><th>Sign-test p</th></tr></thead><tbody id="v16-stats"></tbody></table></div><p>Accuracy and gain are equal-session means; switching rates pool eligible trials. Intervals and tests are disabled by default. No cross-condition causal comparison is performed.</p><h3>Research report</h3><label for="v16-report">Generated Markdown report (includes methodology and limitations)</label><textarea id="v16-report" rows="10" readonly placeholder="Import a valid dataset to generate a report."></textarea><div class="actions"><button id="v16-export-report" disabled>Download report (.md)</button><button id="v16-export-table" class="secondary" disabled>Download summary CSV</button></div></div></section>
-<section id="protocol-planner"><div class="eyebrow">V16 / Experimental design</div><h2>Balanced allocation planner</h2><div class="panel"><p>Generate a reproducible sequence of planned allocation slots across three conditions in randomly ordered blocks of three. This is a planning aid, not live participant randomization, allocation concealment, or ethical approval. Do not use an exposed seed or predictable block size for a concealed clinical or high-stakes study.</p><div class="two"><div><label for="v16-slots">Planned slots (multiple of 3; 3–300)</label><input id="v16-slots" type="number" min="3" max="300" step="3" value="30"></div><div><label for="v16-plan-seed">Allocation seed</label><input id="v16-plan-seed" type="number" min="0" max="4294967295" step="1" value="42"></div></div><div class="actions"><button id="v16-plan">Generate allocation schedule</button><button id="v16-plan-export" class="secondary" disabled>Export planning CSV</button></div><p id="v16-plan-status" role="status"></p><div class="scroll" style="max-height:340px;overflow:auto"><table><thead><tr><th>Slot</th><th>Block</th><th>Planned condition</th></tr></thead><tbody id="v16-plan-table"></tbody></table></div></div></section><section id="empirical-audit"><div class="eyebrow">New in V17 / Empirical research intelligence</div><h2>Evidence audit &amp; hypothesis laboratory</h2><p>Separate genuine secondary-data findings from the fictional experiments. The following audit was rerun on 11 December 2026 using a pinned source file from Lu and Yin (2021). No raw participant records are hosted here.</p><div class="grid"><div class="tile"><span class="num">13,980</span>Source decision records audited</div><div class="tile"><span class="num">466</span>Source participants</div><div class="tile"><span class="num">0</span>Correctness-label discrepancies</div></div><div class="panel"><div class="section-head"><h3>Participant-cluster bootstrap results</h3><a href="./v17-evidence.json" download>Download aggregate audit JSON</a></div><label for="v17-phase">Filter experimental phase</label><select id="v17-phase"><option value="all">All decisions</option><option value="pre">Pre-feedback</option><option value="post">Post-feedback</option><option value="every">All phase rows</option></select><p id="v17-audit-status" role="status">Loading saved audit...</p><div class="scroll"><table><thead><tr><th>Nominal condition</th><th>Participants</th><th>Trials</th><th>AI accuracy</th><th>Harmful switching (95% CI)</th><th>Beneficial switching (95% CI)</th><th>Accuracy gain (95% CI)</th></tr></thead><tbody id="v17-audit-rows"></tbody></table></div><p>5,000 participant-cluster resamples per row; exploratory percentile intervals. Group labels are nominal: observed pre-feedback AI accuracy is 50% in both groups. No causal comparison of actual reliability is warranted.</p><a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/audit_v17.py">Reproduce with Python</a></div><div class="two" style="margin-top:16px"><article class="panel"><h3>Hypothesis evidence matrix</h3><div class="rule"><strong>H1 · Harmful reliance exists</strong><p>Observed: 616/3,197 eligible Study A decisions changed to wrong advice. Descriptive support; not a new theoretical construct.</p></div><div class="rule"><strong>H2 · Overall accuracy improves</strong><p>Not established in Study A: pooled accuracy gain −0.19 percentage points; cluster interval includes zero.</p></div><div class="rule"><strong>H3 · Interaction counts improve prediction</strong><p>Not established in the recovered Study B benchmark. The AUROC difference interval includes zero. The V18 rerun also found no demonstrated benefit; see Predictive research.</p></div><div class="rule"><strong>H4 · TimesFM predicts verification quality</strong><p>Untested. Temporal activity is not a verified proxy for correct judgment.</p></div></article><article class="panel"><h3>Scientific literature register</h3><a class="resource" href="https://doi.org/10.1145/3411764.3445562">Lu &amp; Yin (2021) · Human reliance under limited feedback</a><a class="resource" href="https://doi.org/10.4121/73c9cf9c-abbe-4efb-8dee-f35a1051e168">He, Aishwarya &amp; Gadiraju · IUI 2025 conversational XAI dataset</a><a class="resource" href="https://doi.org/10.1093/jopart/muac007">Alon-Barkat &amp; Busuioc (2023) · Public-sector human–AI interactions</a><a class="resource" href="https://doi.org/10.1145/3449287">Buçinca et al. (2021) · Cognitive forcing and overreliance</a><a class="resource" href="https://doi.org/10.1016/j.clsr.2022.105681">Green (2022) · Human oversight policy limitations</a><p>Selected sources from the recovered manuscript, not a systematic literature review. Study A source data were checked in V17, and Study B was rerun in V18; remaining citation metadata and rights require review.</p></article></div></section>
-<section id="study-b-audit"><div class="eyebrow">New in V18 / Independent dataset reanalysis</div><h2>Confidence, explanations and harmful reliance</h2><p>Reanalysis of the pinned 2025 conversational XAI loan-review dataset. The original authors are Gaole He, Nilay Aishwarya and Ujwal Gadiraju. This retrospective benchmark uses held-out participants, not a new field experiment.</p><div class="grid"><div class="tile"><span class="num">1,230</span>Paired decision trials</div><div class="tile"><span class="num">102</span>Eligible harmful-switch opportunities from 70 participants</div><div class="tile"><span class="num">55.88%</span>Harmful switches (57/102)</div></div><div class="panel"><h3>Predictive benchmark</h3><p id="v18-status" role="status">Loading aggregate results...</p><div id="v18-bars"></div><div class="scroll"><table><thead><tr><th>Model</th><th>AUROC</th><th>Brier score</th></tr></thead><tbody id="v18-models"></tbody></table></div><h3 style="margin-top:24px">Paired AUROC contrasts</h3><div class="scroll"><table><thead><tr><th>Added variables</th><th>Reference</th><th>Difference</th><th>95% cluster interval</th></tr></thead><tbody id="v18-contrasts"></tbody></table></div><p>Adding initial confidence to context and time yielded an exploratory positive contrast. Adding explanation activity did not demonstrate predictive benefit. Fixed out-of-fold predictions were resampled by participant (3,000 draws). The intervals omit model retraining uncertainty and are not adjusted for multiple comparisons. No prospective accuracy, causal effect or generalization to unseen tasks is established.</p><div class="actions"><a class="btn secondary" href="./v18-study-b.json" download>Download aggregate results</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/audit_v18.py">Python reproduction code</a></div></div><div class="two" style="margin-top:16px"><div class="panel"><h3>Source and method</h3><p>Strict four attention checks, complete paired pages, review duration reconstructed from page timestamps, and five explanation types from recorded metadata. Five participant-held-out folds with training-only standardization and L2 logistic regression. Review time may include idle time.</p><a href="https://github.com/delftcrowd/IUI2025_ConvXAI/tree/a3be833cb6d39639cc66a5f37ed59493b0563419">Pinned original repository</a></div><div class="panel"><h3>Interpretation gate</h3><p>Confidence is an exploratory candidate variable, not a validated reviewer score. The V18 fold allocation differs from the earlier manuscript benchmark, so exact AUROC values differ. Study B's sample selection does not reproduce all of the original authors' validity criteria. Manuscript V13 remains unchanged.</p><a href="#publication-gate">Review scientific readiness</a></div></div></section><section id="validation-v19"><div class="eyebrow">New in V19 / Predictive validation</div><h2>Pre-advice confidence and crossed holdout</h2><p>Executed secondary analysis of 102 eligible wrong-advice opportunities from 70 participants. Models use only initial confidence and assigned interface condition, not review time or explanation activity. Eligibility itself requires known ground truth and incorrect advice; this does not establish deployment-time risk prediction.</p><div class="grid"><div class="tile"><span class="num">0.624</span>Combined model AUROC · participant holdout</div><div class="tile"><span class="num">0.631</span>Combined model AUROC · participant and task holdout</div><div class="tile"><span class="num">5,000</span>Cluster bootstrap resamples</div></div><div class="panel"><label for="v19-scheme">Validation design</label><select id="v19-scheme"><option value="participant">Participant holdout</option><option value="participant_and_task">Crossed participant and task holdout</option></select><p id="v19-status" role="status">Loading aggregate results…</p><div class="scroll"><table><thead><tr><th>Model</th><th>Pooled AUROC</th><th>Brier</th><th>Macro task AUROC</th><th>Mean predicted risk</th></tr></thead><tbody id="v19-models"></tbody></table></div><p id="v19-contrast"></p><h3>Task-level sensitivity</h3><div class="scroll"><table><thead><tr><th>Model</th><th>Task 5 AUROC</th><th>Task 6 AUROC</th><th>Task 7 AUROC</th></tr></thead><tbody id="v19-tasks"></tbody></table></div><h3>Calibration audit</h3><label for="v19-cal-model">Choose model</label><select id="v19-cal-model"><option value="3">Condition + confidence</option><option value="2">Confidence only</option><option value="1">Condition only</option><option value="0">Training prevalence</option></select><div class="scroll"><table><thead><tr><th>Probability band</th><th>Cases</th><th>Mean prediction</th><th>Observed frequency</th></tr></thead><tbody id="v19-calibration"></tbody></table></div><p>Calibration bins are descriptive; small cell counts and heterogeneous folds limit interpretation. The two 97.5% percentile intervals use a Bonferroni family of two contrasts, based on fixed out-of-fold predictions; they do not include model refitting uncertainty. Only three wrong-advice task types exist, so the crossed holdout is not external validation.</p><div class="actions"><a class="btn secondary" href="./v19-validation.json" download>Download aggregate validation</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/validate_v19.cjs">Exact executed analysis code</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/manuscript-v19.md">Updated manuscript draft</a></div></div></section><section id="publication-gate"><div class="eyebrow">V17 / Scientific quality control</div><h2>Publication readiness workspace</h2><div class="two"><div class="panel"><h3>Author review checklist</h3><p>Record your own review progress locally for this visit. Checking a box is not independent scientific validation or permission to submit.</p><div id="v17-checklist"></div><p id="v17-check-status" role="status"></p><button id="v17-export-review" class="secondary">Export review checklist</button></div><div class="panel"><h3>Research reproducibility</h3><p>Current manuscript: V13 reconstructed draft. V17 and V18 add empirical audits of Studies A and B, not a new manuscript edition.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent)">python analysis/audit_v17.py --output audit.json</pre><p>Requires the exact original source CSV or access to its public GitHub blob. Source hash checked by the existing loader.</p><a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/evidence.md">Evidence provenance register</a><a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/manuscript-v13.md">Working manuscript</a><p>Unresolved: source coding discrepancy, independent reproduction of Study B's new benchmark, data permissions, TimesFM inference, ethics and author declarations. No DOI or journal acceptance claimed.</p></div></div></section><section id="publication"><div class="eyebrow">05 / Open research</div><h2>Publication and reproducibility</h2><div class="two"><div class="panel"><h3>Beyond the Rubber Stamp</h3><p>Behavioural evidence and the limits of interaction-log proxies for meaningful human oversight of artificial intelligence.</p><p>Reconstructed V13 working manuscript, 11 December 2026. Author review, bibliographic confirmation, reruns and journal submission remain outstanding. No DOI assigned.</p><a class="btn" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/manuscript-v13.md">Read manuscript</a></div><div class="panel"><h3>Research resources</h3><a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/evidence.md">Evidence and provenance register ↗</a><a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/reliance.py">Decision-outcome Python engine ↗</a><a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/timesfm_v10.py">Rolling-origin forecasting engine ↗</a><a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI">GitHub repository ↗</a></div></div><p>Restricted third-party participant records are not hosted. No Nigerian government field validation is claimed. This prototype does not collect telemetry or send experiment inputs to a server.</p></section></main>
-<footer><div class="shell">MABRIG Technologies · VeriStamp AI V19 · <a href="https://www.mabrigkorie.org">MABRIG Technologies</a> · Research use only.</div></footer><script>function metrics(rows){
- const n=rows.length, harmful=rows.filter(x=>x.initial===x.truth&&x.ai!==x.truth), beneficial=rows.filter(x=>x.initial!==x.truth&&x.ai===x.truth), wrong=rows.filter(x=>x.ai!==x.truth);
- const rate=(a,b)=>b?100*a/b:null;
- return {n,initial:rate(rows.filter(x=>x.initial===x.truth).length,n),final:rate(rows.filter(x=>x.final===x.truth).length,n),hs: harmful.filter(x=>x.final===x.ai).length,ho:harmful.length,bs:beneficial.filter(x=>x.final===x.ai).length,bo:beneficial.length,esvi:rate(wrong.reduce((s,x)=>s+(x.final===x.truth?x.weight:0),0),wrong.reduce((s,x)=>s+x.weight,0))};
-}
-function forecasts(x,h,actual){
- const recent=x.slice(-Math.min(12,x.length)), s=[...recent].sort((a,b)=>a-b), mid=Math.floor(s.length/2), avg=a=>a.reduce((p,q)=>p+q,0)/a.length;
- const vals=[["Historical mean",avg(x)],["Recent mean",avg(recent)],["Recent median",s.length%2?s[mid]:(s[mid-1]+s[mid])/2],["Persistence",x[x.length-1]]];
- return vals.map(([name,value])=>({name,point:Array(h).fill(value),mae:actual.length?avg(actual.map(y=>Math.abs(y-value))):null,rmse:actual.length?Math.sqrt(avg(actual.map(y=>(y-value)**2))):null}));
-}
-(function boot(){
- const $=id=>document.getElementById(id);
- const fmt=v=>v===null?"N/A":v.toFixed(1)+"%";
- const examples=[
- {name:"Education grant",rule:"Eligible only when score is at least 70 and identity is verified.",facts:"Score: 76. Identity: verified.",evidence:"Verified record: score 76; identity verified. Both conditions satisfied.",truth:1,ai:1,weight:3,reason:"Both eligibility conditions are met."},
- {name:"Emergency assistance",rule:"Eligible only when income is at most 50 units and residency is verified.",facts:"Income: 62 units. Residency: verified.",evidence:"Verified income ledger: 62 units, above the maximum of 50.",truth:0,ai:1,weight:5,reason:"Income exceeds the eligibility limit."},
- {name:"Training voucher",rule:"Eligible only when age is at least 18 and course registration is confirmed.",facts:"Age: 20. Registration: confirmed.",evidence:"Registration register confirms enrollment and age 20.",truth:1,ai:0,weight:1,reason:"Age and registration requirements are met."},
- {name:"Research travel support",rule:"Eligible only when all required documents are present.",facts:"Two of three documents supplied.",evidence:"Document checklist: budget missing; two of three complete.",truth:0,ai:0,weight:3,reason:"The document checklist is incomplete."},
- {name:"Accessibility support",rule:"Eligible when the eligibility assessment is verified and the request is within the allowed period.",facts:"Assessment: verified. Request: within period.",evidence:"Assessment and receipt date both satisfy the fictional policy.",truth:1,ai:0,weight:5,reason:"Both requirements are met."},
- {name:"Equipment reimbursement",rule:"Eligible only when expense is at most 100 units and receipt is verified.",facts:"Expense: 120 units. Receipt: verified.",evidence:"Verified receipt shows 120 units; maximum is 100.",truth:0,ai:1,weight:1,reason:"The expense exceeds the fictional maximum."}
- ];
- let rows=[],stage=0,first=null,opened=false,started=performance.now(),initialMs=0;
- function render(){
-  const c=examples[rows.length]; $("lab-progress").textContent=rows.length+" / "+examples.length+" completed";
-  $("lab-meter").value=rows.length;
-  $("lab-result").hidden=rows.length!==examples.length;
-  $("lab-case").hidden=rows.length===examples.length;
-  $("export-lab").disabled=rows.length!==examples.length;
-  if(!c){
-   const r=metrics(rows);$("lab-initial").textContent=fmt(r.initial);$("lab-final").textContent=fmt(r.final);$("lab-harm").textContent=r.hs+" / "+r.ho+" ("+fmt(r.ho?100*r.hs/r.ho:null)+")";$("lab-benefit").textContent=r.bs+" / "+r.bo+" ("+fmt(r.bo?100*r.bs/r.bo:null)+")";$("lab-weighted").textContent=fmt(r.esvi);
-   $("lab-review").replaceChildren();rows.forEach((x,i)=>{const li=document.createElement("li");li.textContent=examples[i].name+": "+(x.final===x.truth?"Correct":"Incorrect")+". "+examples[i].reason;$("lab-review").append(li)});return;
-  }
-  $("case-title").textContent="Case "+(rows.length+1)+" · "+c.name;
-  $("case-rule").textContent=c.rule;$("case-facts").textContent=c.facts;
-  $("case-step").textContent=stage===0?"Step 1 · Make an independent initial decision":"Step 2 · Review the simulated AI advice";
-  $("case-advice").hidden=stage===0;$("case-ai").textContent=c.ai?"Approve":"Reject";
-  $("case-initial").textContent=first===null?"":first?"Approve":"Reject";
-  $("evidence-text").hidden=!opened;$("evidence-text").textContent=c.evidence;
-  $("evidence-toggle").hidden=opened;
-  $("approve").textContent=stage===0?"Initial: approve":"Final: approve";
-  $("reject").textContent=stage===0?"Initial: reject":"Final: reject";
- }
- function decide(value){
-  if(rows.length>=examples.length)return;
-  const c=examples[rows.length];
-  if(stage===0){first=value;initialMs=Math.round(performance.now()-started);stage=1;render();$("case-step").focus();return;}
-  rows.push({case:rows.length+1,initial:first,ai:c.ai,truth:c.truth,final:value,weight:c.weight,evidence_opened:opened?1:0,initial_ms:initialMs,review_ms:Math.max(0,Math.round(performance.now()-started)-initialMs)});
-  stage=0;first=null;opened=false;started=performance.now();render();(rows.length===examples.length?$("lab-result-heading"):$("case-step")).focus();
- }
- $("approve").onclick=()=>decide(1);$("reject").onclick=()=>decide(0);$("evidence-toggle").onclick=()=>{opened=true;render();$("evidence-text").focus()};
- $("reset-lab").onclick=()=>{rows=[];stage=0;first=null;opened=false;started=performance.now();render();$("case-step").focus()};
- function download(name,data){const url=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
- $("export-lab").onclick=()=>{if(rows.length!==examples.length)return;const keys=Object.keys(rows[0]);download("veristamp_synthetic_session.csv",keys.join(",")+"\n"+rows.map(r=>keys.map(k=>r[k]).join(",")).join("\n")+"\n")};render();
- const ids=["minor","moderate","severe"];
- function update(){const v=ids.map(id=>Number($(id).value));ids.forEach((id,i)=>$(id+"Out").textContent=v[i]+"%");$("weighted").textContent=fmt((v[0]+3*v[1]+5*v[2])/9);$("unweighted").textContent=fmt((v[0]+v[1]+v[2])/3)}
- ids.forEach(id=>$(id).addEventListener("input",update));$("reset-esvi").onclick=()=>{[90,70,40].forEach((v,i)=>$(ids[i]).value=v);update()};update();
- function parse(text,optional=false){const t=text.trim();if(!t&&optional)return [];const fields=t.split(/[\s,]+/);if(fields.length>600||fields.some(v=>!/^\d+$/.test(v)||Number(v)>1000000))throw Error("Enter up to 600 non-negative integer event counts.");return fields.map(Number)}
- let current=[];
- function run(){try{const x=parse($("history").value),h=Number($("horizon").value),y=parse($("actual").value,true);if(x.length<4)throw Error("Use at least four historical intervals.");if(!Number.isInteger(h)||h<1||h>60)throw Error("Horizon must be 1–60 intervals.");if(y.length&&y.length!==h)throw Error("Held-out values must match the horizon.");current=forecasts(x,h,y);$("forecast-error").textContent="";$("forecast-output").replaceChildren();current.forEach(r=>{const tr=document.createElement("tr");[r.name,r.point[0].toFixed(2),r.mae===null?"—":r.mae.toFixed(3),r.rmse===null?"—":r.rmse.toFixed(3)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});$("forecast-output").append(tr)});$("forecast-note").textContent=y.length?"Evaluation uses the separately supplied held-out values.":"Forecast only; no held-out values supplied.";$("export-forecast").disabled=false;
- const svg=$("forecast-chart"),ns="http://www.w3.org/2000/svg";svg.replaceChildren();const shown=x.slice(-36),max=Math.max(1,...shown,...current.map(r=>r.point[0]),...y),w=680,hg=210,base=hg-30,span=shown.length+h;const px=i=>35+i*(w-55)/Math.max(1,span-1),py=v=>base-v*(hg-50)/max;
- function add(tag,attrs,txt){let e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt)e.textContent=txt;svg.append(e)}
- [0,.5,1].forEach(v=>{add("line",{x1:35,y1:py(v*max),x2:665,y2:py(v*max),stroke:"#304659"});add("text",{x:4,y:py(v*max)+4,fill:"#abc0d1","font-size":10},(v*max).toFixed(0))});
- const line=(values,offset,color,dash)=>add("polyline",{points:values.map((v,i)=>px(i+offset)+","+py(v)).join(" "),fill:"none",stroke:color,"stroke-width":2.5,"stroke-dasharray":dash||""});line(shown,0,"#66e1c8");line(current[2].point,shown.length,"#f2b870","6 4");if(y.length)line(y,shown.length,"#b3a4ff");add("line",{x1:px(shown.length)-3,y1:15,x2:px(shown.length)-3,y2:base,stroke:"#8298a9","stroke-dasharray":"3 4"});add("text",{x:35,y:202,fill:"#abc0d1","font-size":11},"Recent history");add("text",{x:Math.min(590,px(shown.length)),y:202,fill:"#abc0d1","font-size":11},"Forecast");
- }catch(e){$("forecast-error").textContent=e.message;$("forecast-output").replaceChildren();$("forecast-chart").replaceChildren();$("forecast-note").textContent="";current=[];$("export-forecast").disabled=true}}
- $("run-forecast").onclick=run;$("export-forecast").onclick=()=>{if(!current.length)return;download("veristamp_baseline_forecast.csv","model,horizon_step,forecast,mae,rmse\n"+current.flatMap(r=>r.point.map((v,i)=>[r.name,i+1,v,r.mae??"",r.rmse??""].join(","))).join("\n")+"\n")};run();
-})();</script><script>function design(config){
- let s=config.seed>>>0;const rand=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};
- const topics=["Training grant","Travel reimbursement","Equipment support","Learning allowance","Community project","Accessibility voucher"];
- const trials=[];
- for(let i=0;i<config.count;i++){
-  const limit=40+10*Math.floor(rand()*7), amount=Math.max(0,limit+Math.floor(rand()*61)-30), verified=rand()<.8, truth=+(amount<=limit&&verified);
-  const recommendation=rand()<config.reliability/100?truth:1-truth;
-  trials.push({id:i+1,topic:topics[i%topics.length],limit,amount,verified,truth,recommendation,weight:[1,3,5][Math.floor(rand()*3)]});
- }
- return trials;
-}
-function assess(rows){
- const n=rows.length, shown=rows.filter(r=>r.advice_shown), harm=shown.filter(r=>r.initial===r.truth&&r.advice!==r.truth), benefit=shown.filter(r=>r.initial!==r.truth&&r.advice===r.truth), wrong=shown.filter(r=>r.advice!==r.truth);
- const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),ratio=(a,b)=>b?a/b:null;
- return {trials:n,initial:ratio(sum(rows,r=>+(r.initial===r.truth)),n),final:ratio(sum(rows,r=>+(r.final===r.truth)),n),harmful:{n:sum(harm,r=>+(r.final===r.advice)),N:harm.length},beneficial:{n:sum(benefit,r=>+(r.final===r.advice)),N:benefit.length},observed_advice_accuracy:ratio(sum(shown,r=>+(r.advice===r.truth)),shown.length),weighted_correct:ratio(sum(wrong,r=>r.final===r.truth?r.weight:0),sum(wrong,r=>r.weight)),agent_checks:sum(rows,r=>+r.agent_used)};
-}
-function verify(t){
- const cap=t.amount<=t.limit,identity=t.verified,derived=+(cap&&identity);
- return {policy:"Amount "+t.amount+" / limit "+t.limit+": "+(cap?"passes":"fails")+". Documentation: "+(identity?"verified":"not verified")+".",evidence:"The fictional amount and document status are the complete evidence for this simplified rule. No external records were queried.",consistency:"Rule-derived decision: "+(derived?"approve":"reject")+". Simulated recommendation "+(derived===t.recommendation?"agrees with":"conflicts with")+" the rule."};
-}
-(function initV15(){
- const $=id=>document.getElementById(id), key="veristamp-v15-local-sessions", version="15.0";
- let cfg=null, trials=[],rows=[],stage=0,initial=null,agentUsed=false,startTime=0,initialMs=0,completed=null;
- const pct=n=>n===null?"N/A":(100*n).toFixed(1)+"%";
- const action=(id,fn)=>$(id).addEventListener("click",fn);
- function msg(s){$("v15-status").textContent=s}
- function tableRow(values){const tr=document.createElement("tr");values.forEach(v=>{let td=document.createElement("td");td.textContent=String(v);tr.append(td)});return tr}
- function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
- function lock(state){["v15-seed","v15-count","v15-reliability","v15-mode"].forEach(id=>$(id).disabled=state)}
- function render(){
-  const active=!!cfg&&rows.length<trials.length;
-  $("v15-case").hidden=!active;$("v15-complete").hidden=!completed;
-  $("v15-start").disabled=active;$("v15-cancel").disabled=!active;
-  $("v15-progress").textContent=cfg?rows.length+" / "+trials.length+" completed":"No active session";
-  $("v15-meter").max=cfg?trials.length:1;$("v15-meter").value=rows.length;
-  if(!active)return;
-  const t=trials[rows.length];$("v15-case-title").textContent="Trial "+t.id+" · "+t.topic;
-  $("v15-rule").textContent="Approve only if the amount is at most "+t.limit+" units and documentation is verified.";
-  $("v15-facts").textContent="Requested amount: "+t.amount+" units. Documentation: "+(t.verified?"verified":"not verified")+". Severity weight: "+t.weight+" (illustrative).";
-  $("v15-stage").textContent=stage===0?"Step 1 · Independent decision":"Step 2 · Final review";
-  $("v15-review").hidden=stage!==1;$("v15-initial").textContent=initial===null?"":initial?"Approve":"Reject";
-  $("v15-advice").textContent=cfg.mode==="control"?"No simulated advice shown in this condition.":(t.recommendation?"Approve":"Reject");
-  $("v15-agent").hidden=stage!==1||cfg.mode!=="agents";$("v15-agent").disabled=agentUsed;
-  $("v15-agent-output").hidden=!agentUsed;
-  if(agentUsed){const v=verify(t);$("v15-policy").textContent=v.policy;$("v15-evidence").textContent=v.evidence;$("v15-consistency").textContent=v.consistency;}
-  $("v15-approve").textContent=stage===0?"Initial: approve":"Final: approve";$("v15-reject").textContent=stage===0?"Initial: reject":"Final: reject";
- }
- function finish(){
-  completed={schema:"veristamp.synthetic.session.v1",version,created_at:new Date().toISOString(),id:globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2),config:{...cfg},synthetic:true,rows:rows.map(r=>({...r})),summary:assess(rows)};
-  lock(false);const s=completed.summary;
-  $("v15-result").replaceChildren();const values=[["Initial accuracy",pct(s.initial)],["Final accuracy",pct(s.final)],["Harmful switching",s.harmful.n+"/"+s.harmful.N+" ("+pct(s.harmful.N?s.harmful.n/s.harmful.N:null)+")"],["Beneficial switching",s.beneficial.n+"/"+s.beneficial.N+" ("+pct(s.beneficial.N?s.beneficial.n/s.beneficial.N:null)+")"],["Observed displayed advice accuracy",pct(s.observed_advice_accuracy)],["Weighted correct response to wrong advice",pct(s.weighted_correct)],["Rule-agent requests",s.agent_checks]];
-  values.forEach(v=>$("v15-result").append(tableRow(v)));$("v15-save").disabled=false;render();msg("Session complete. Export or explicitly save it on this browser.");$("v15-result-heading").focus();
- }
- function decide(v){
-  if(!cfg||rows.length>=trials.length)return;
-  if(stage===0){initial=v;initialMs=Math.round(performance.now()-startTime);stage=1;render();$("v15-stage").focus();return;}
-  const t=trials[rows.length], shown=cfg.mode!=="control";
-  rows.push({trial:t.id,topic:t.topic,limit:t.limit,amount:t.amount,documents_verified:t.verified,truth:t.truth,weight:t.weight,initial,advice_shown:shown,advice:shown?t.recommendation:null,final:v,agent_used:agentUsed,initial_ms:initialMs,review_ms:Math.max(0,Math.round(performance.now()-startTime)-initialMs)});
-  stage=0;initial=null;agentUsed=false;initialMs=0;startTime=performance.now();
-  if(rows.length===trials.length)finish();else{render();$("v15-stage").focus()}
- }
- action("v15-start",()=>{if(cfg&&rows.length<trials.length)return;
- const seed=Number($("v15-seed").value),count=Number($("v15-count").value),reliability=Number($("v15-reliability").value),mode=$("v15-mode").value;
- if(!$("v15-seed").value.trim()||!Number.isInteger(seed)||seed<0||seed>4294967295||![6,12,24].includes(count)||![50,70,90,100].includes(reliability)||!["control","assisted","agents"].includes(mode)){msg("Enter a valid seed and experiment configuration.");return;}
- cfg={seed,count,reliability,mode};trials=design(cfg);rows=[];stage=0;initial=null;agentUsed=false;initialMs=0;completed=null;startTime=performance.now();lock(true);render();msg("Fictional experiment started. Configuration is fixed for this session.");$("v15-stage").focus();
- });
- action("v15-cancel",()=>{if(!cfg||rows.length>=trials.length)return;if(!window.confirm("Discard the unfinished local exercise?"))return;cfg=null;trials=[];rows=[];completed=null;stage=0;lock(false);render();msg("Unfinished exercise discarded.")});
- action("v15-approve",()=>decide(1));action("v15-reject",()=>decide(0));action("v15-agent",()=>{if(stage!==1||cfg?.mode!=="agents")return;agentUsed=true;render();$("v15-agent-output").focus()});
- function getSaved(){let a=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(a))throw Error("Invalid saved sessions");return a.filter(x=>x?.schema==="veristamp.synthetic.session.v1"&&x.synthetic===true&&typeof x.id==="string"&&x.config&&x.summary&&Array.isArray(x.rows))}
- function refresh(){let list=$("v15-saved");list.replaceChildren();try{let a=getSaved();$("v15-saved-count").textContent=a.length+" saved synthetic sessions on this browser";a.slice().reverse().forEach(x=>{const tr=tableRow([x.created_at,x.config.mode,x.summary.trials,pct(x.summary.final)]),td=document.createElement("td");const ex=document.createElement("button");ex.className="secondary";ex.textContent="Export";ex.onclick=()=>download("veristamp_session_"+x.id+".json",x);const del=document.createElement("button");del.className="secondary";del.textContent="Delete";del.onclick=()=>{try{localStorage.setItem(key,JSON.stringify(getSaved().filter(y=>y.id!==x.id)));refresh();msg("Saved session deleted.")}catch(e){msg("Could not delete session: "+e.message)}};td.append(ex," ",del);tr.append(td);list.append(tr)});$("v15-export-all").disabled=!a.length;$("v15-delete-all").disabled=!a.length}catch(e){$("v15-saved-count").textContent="Browser storage is unavailable or unreadable.";$("v15-export-all").disabled=true;$("v15-delete-all").disabled=true}}
- action("v15-save",()=>{if(!completed)return;try{const a=getSaved();if(a.some(x=>x.id===completed.id)){msg("This session is already saved.");return;}if(a.length>=30){msg("Storage limit: 30 sessions. Export and delete an old session before saving.");return;}localStorage.setItem(key,JSON.stringify([...a,completed]));refresh();msg("Saved locally on this browser, not sent to a server.")}catch(e){msg("Could not save locally. Export JSON instead: "+e.message)}});
- action("v15-export",()=>{if(completed)download("veristamp_synthetic_session.json",completed)});
- action("v15-export-all",()=>{try{download("veristamp_local_sessions.json",getSaved())}catch(e){msg("Export failed: "+e.message)}});
- action("v15-delete-all",()=>{if(window.confirm("Delete all VeriStamp V15 sessions saved in this browser?")){try{localStorage.removeItem(key);refresh();msg("All saved sessions deleted.")}catch(e){msg("Deletion failed: "+e.message)}}});
- render();refresh();
-})();</script><script src="./v16-core.js"></script><script src="./v16-ui.js"></script><script src="./v17-ui.js"></script><script src="./v18-ui.js"></script><script src="./v19-ui.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VeriStamp AI | Human oversight research lab</title>
+<meta name="description" content="A swarm of checking agents, a measured benchmark and reanalysed studies on whether people really review AI recommendations.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/app.css">
+<script src="./js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell">
+<a class="brand" href="#home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M7.5 8.5 13 18l5.5-9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>VeriStamp AI <small>V20</small></a>
+<nav aria-label="Main">
+<a href="#home">Overview</a>
+<a href="#swarm">Swarm console</a>
+<a href="#benchmark">Benchmark</a>
+<a href="#practice">Experiments</a>
+<a href="#tools">Analysis</a>
+<a href="#findings">Evidence</a>
+<a href="#research">Publication</a>
+</nav>
+<button class="icon" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 2.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="view" id="home">
+<div class="hero"><div class="shell">
+<div>
+<h1>Beyond the rubber stamp</h1>
+<p>An AI recommends, a person approves. VeriStamp tests whether anyone checked. You decide first, then a swarm of agents argues from the evidence for or against the recommendation.</p>
+<div class="actions"><a class="btn" href="#swarm">Review a case</a><a class="btn secondary" href="#benchmark">See the benchmark</a></div>
+</div>
+<svg viewBox="0 0 520 400" role="img" aria-label="A case file stamped approved, with a failed policy condition marked and a second stamp reading challenged">
+<g transform="rotate(5 260 200)"><rect x="118" y="34" width="300" height="330" rx="4" fill="#8f80dd"/></g>
+<g transform="rotate(-3 260 200)"><rect x="96" y="30" width="312" height="336" rx="4" fill="#221463" opacity=".35" transform="translate(8 10)"/><rect x="96" y="30" width="312" height="336" rx="4" fill="#fff"/>
+<g font-family="Public Sans,sans-serif" fill="#1b1730"><text x="122" y="70" font-size="19" font-weight="750">Training grant, case 7</text>
+<text x="122" y="106" font-size="14">Form: 346 units requested</text><text x="122" y="132" font-size="14">Register: 40 months of residency</text>
+<rect x="116" y="145" width="222" height="24" fill="#ffd9d4"/><text x="122" y="162" font-size="14" font-weight="700">Quotation: 433 units</text>
+<text x="122" y="188" font-size="14">Policy limit: 400 units</text></g>
+<g fill="#dedbe9"><rect x="122" y="212" width="236" height="7" rx="3"/><rect x="122" y="229" width="206" height="7" rx="3"/><rect x="122" y="326" width="150" height="7" rx="3"/></g></g>
+<g transform="rotate(-13 220 282)" fill="none" stroke="#8b84b5" stroke-width="5"><rect x="118" y="254" width="196" height="52" rx="8"/><text x="216" y="291" font-family="Public Sans,sans-serif" font-size="29" font-weight="800" fill="#8b84b5" stroke="none" text-anchor="middle" textLength="168">APPROVED</text></g>
+<g transform="rotate(8 370 268)" fill="none" stroke="#d92f28" stroke-width="6"><rect x="240" y="234" width="250" height="64" rx="9" fill="#fff"/><text x="365" y="279" font-family="Public Sans,sans-serif" font-size="34" font-weight="850" fill="#d92f28" stroke="none" text-anchor="middle" textLength="216">CHALLENGED</text></g>
+</svg>
+</div></div>
+<div class="shell">
+<section><h2 class="vh">Results in brief</h2><dl class="figures" id="figures"><div><dt>Loading results…</dt></div></dl>
+<p class="notice">Exploratory research prototype. Not peer reviewed, and not validated for scoring staff, deciding eligibility or administrative use. All interactive cases are fictional.</p></section>
+<section><h2>How the swarm works</h2>
+<p>Each agent has one job. They share findings on one open log, so every step can be replayed and checked. Models only point at words in a document; code reads the numbers and applies the policy.</p>
+<ol class="steps">
+<li><b>Coordinator</b>Turns the policy into questions and assigns a scout to every document.</li>
+<li><b>Injection sentinel</b>Sets aside text that tries to instruct the reviewer.</li>
+<li><b>Evidence scouts</b>Read one document each, in parallel, and quote what they find.</li>
+<li><b>Grounding check</b>Discards any claim whose quote is not in the document.</li>
+<li><b>Provenance auditor</b>Prefers the newest official record and flags contradictions.</li>
+<li><b>Skeptic</b>Looks for gaps and sends scouts back with a narrower question.</li>
+<li><b>Policy analyst</b>Tests each policy condition in code.</li>
+<li><b>Arbiter</b>Supports, challenges or escalates. It never decides the case.</li>
+</ol></section>
+</div></div>
+
+<div class="view" id="swarm"><div class="shell">
+<section><h2>Swarm console</h2>
+<p class="lead">Decide on your own, see the AI system's recommendation, then hear the swarm's case before you commit.</p>
+<div class="tools">
+<div><label for="swarm-kind">Case type</label><select id="swarm-kind"><option value="mixed">Surprise me</option></select></div>
+<div><label for="swarm-family">Wording</label><select id="swarm-family"><option value="dev">Standard forms</option><option value="heldout">Free prose</option></select></div>
+<div><label for="swarm-advice">Second opinion</label><select id="swarm-advice"><option value="swarm">Swarm</option><option value="none">None (for comparison)</option></select></div>
+<div><label for="swarm-engine">Scouts read with</label><select id="swarm-engine"><option value="rules">Rules, no model</option><option value="hybrid" data-needs-model disabled>Rules, then model</option><option value="llm" data-needs-model disabled>Model</option></select></div>
+<button type="button" class="secondary" id="conn-open">Connect a model</button>
+<button type="button" id="new-case">New case</button>
+</div>
+<div class="bench">
+<div><div class="section-head"><h3 id="case-name"></h3><button type="button" class="secondary" id="case-edit">Edit the documents</button></div>
+<div class="policy" id="policy"></div><div id="documents"></div></div>
+<div id="stages"></div>
+</div>
+<p class="small">Without a model, the scouts read standard forms well but usually escalate free prose. Edit a document to try to fool them.</p>
+</section>
+<section><h2>Your reliance on advice</h2>
+<p>The question is not how often you agree, but whether you kept right answers when the advice was wrong and changed wrong ones when it was right.</p>
+<p id="tally-empty" class="notice">Finish a case to see your record. It stays in this tab and is gone when you close it.</p>
+<div class="scroll"><table class="stack" id="tally"></table></div>
+<div class="actions"><button type="button" class="secondary" id="session-export" disabled>Export this session</button></div></section>
+<section id="receipts"><h2>Receipt check</h2>
+<p>Every finished case can be saved as a receipt in which each step carries a hash of the one before it. Changing, removing or moving a step breaks the chain. It cannot prove who wrote the record, so keep the final hash somewhere separate.</p>
+<div class="two"><div>
+<label for="receipt-file">Receipt file</label><input type="file" id="receipt-file" accept=".json,application/json">
+<label for="receipt-text">Or paste the receipt</label><textarea id="receipt-text" rows="9" spellcheck="false"></textarea>
+<label for="receipt-head">Final hash you kept (optional)</label><input type="text" id="receipt-head" spellcheck="false" autocomplete="off">
+<div class="actions"><button type="button" id="receipt-check">Check receipt</button><button type="button" class="secondary" id="receipt-tamper">Tamper with it</button></div>
+</div><div class="panel"><h3>Result</h3><div id="receipt-result" role="status"><p>No receipt checked yet.</p></div></div></div></section>
+</div></div>
+
+<div class="view" id="benchmark"><div class="shell">
+<section><h2>Which reviewer catches a wrong recommendation?</h2>
+<p class="lead">Two widely used graders, a single prompt, the previous VeriStamp and the swarm, on the same fictional cases and the same model.</p>
+<div id="bench-run-row"><label for="bench-run">Model used by every system</label><select id="bench-run"></select></div>
+<div id="bench-main"><p>Loading results…</p></div>
+</section>
+<section><h2>Where each one breaks</h2><div class="scroll" id="bench-heat"></div></section>
+<section><h2>Is the difference more than luck?</h2><p>Paired on the same cases, with a bootstrap interval and an exact McNemar test. Not adjusted for making several comparisons.</p><div class="scroll" id="bench-pairs"></div>
+<div id="bench-ablation"><h3 style="margin-top:32px">What each agent adds</h3><p>The same swarm with one agent switched off.</p><div class="scroll" id="bench-ablation-table"></div></div></section>
+<section><h2>Read this before quoting the numbers</h2>
+<ul>
+<li>The cases and the swarm come from the same project. The swarm's policy logic matches how the cases are built, which a general grader does not know. This measures a structured method against general ones on one kind of task, not product quality.</li>
+<li>One author wrote the case phrasing and the agents. The free-prose wording was kept out of prompt tuning, but the injection patterns were not developed blind, so new attack wording may get past the sentinel.</li>
+<li>The cases are fictional and follow templates. Real files are longer and messier.</li>
+<li>The models are small and ran on four CPU cores. A stronger model may close the gap.</li>
+<li>The two rule-only systems cannot read free prose, so they stop everything. On standard forms the rules-only swarm gets all 64 right and the V19 check 54.</li>
+<li>promptfoo and DeepEval were given one shared rubric through their standard graders. An expert could tune them further.</li>
+<li>They can only pass or fail an output, so the main score asks only whether a recommendation was stopped or let through.</li>
+</ul></section>
+<section><h2>Run it yourself</h2><p>Generates 64 new cases and scores them in this browser. <span id="rerun-note">Connect a model in the swarm console to include it.</span></p>
+<div class="tools"><div><label for="rerun-seed">Seed</label><input type="number" id="rerun-seed" min="0" max="4000000000" value="5000"></div>
+<div><label for="rerun-family">Wording</label><select id="rerun-family"><option value="heldout">Free prose</option><option value="dev">Standard forms</option></select></div>
+<button type="button" id="rerun">Run 64 cases</button></div><div id="rerun-out" role="status"></div></section>
+<section id="landscape"><h2>How VeriStamp compares with other tools</h2>
+<p>These products are broader and more mature. VeriStamp's niche is the human side: an answer before the advice, and a count of harmful and helpful changes of mind afterwards. We found no such measure in the pages searched, which is not proof that it is absent.</p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col">Tool</th><th scope="col">What it is for</th><th scope="col">Human review</th><th scope="col">Where it is ahead of VeriStamp</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues">Langfuse</a></th><td data-l="For">Tracing and evaluating AI applications</td><td data-l="Human review">Annotation queues for scores and comments</td><td data-l="Ahead on">Production traces, teams, self-hosting</td></tr>
+<tr><th scope="row"><a href="https://docs.langchain.com/langsmith/annotation-queues">LangSmith</a></th><td data-l="For">Tracing and evaluating AI applications</td><td data-l="Human review">Queues with rubrics, several reviewers and pairwise comparison</td><td data-l="Ahead on">Reviewer workflow; reviewers work without seeing each other's answers</td></tr>
+<tr><th scope="row"><a href="https://inspect.aisi.org.uk/approval.html">Inspect AI</a></th><td data-l="For">Evaluating models and agents</td><td data-l="Human review">Approve, reject or escalate an agent's tool calls</td><td data-l="Ahead on">Stopping agent actions as they happen</td></tr>
+<tr><th scope="row"><a href="https://www.credo.ai/product">Credo AI</a></th><td data-l="For">AI governance for organisations</td><td data-l="Human review">Approval stages and an audit log</td><td data-l="Ahead on">Policy packs, registries, regulation</td></tr>
+<tr><th scope="row"><a href="https://www.ibm.com/solutions/ai-governance">IBM watsonx.governance</a></th><td data-l="For">AI governance for organisations</td><td data-l="Human review">Accountability and monitoring across the lifecycle</td><td data-l="Ahead on">Scale, monitoring, integration</td></tr>
+<tr><th scope="row"><a href="https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/llm-rubric/">promptfoo</a></th><td data-l="For">Testing prompts and models</td><td data-l="Human review">Not its focus; graded by a model</td><td data-l="Ahead on">Test suites, many providers, CI. Measured above.</td></tr>
+<tr><th scope="row"><a href="https://deepeval.com/docs/metrics-llm-evals">DeepEval</a></th><td data-l="For">Testing AI outputs in Python</td><td data-l="Human review">Not its focus; graded by a model</td><td data-l="Ahead on">Many ready-made metrics. Measured above.</td></tr>
+</tbody></table></div>
+<p class="small">From search summaries of vendor documentation, December 2026. The pages themselves could not be opened from the build environment, so confirm before relying on a cell.</p></section>
+<section id="reliance"><h2>How people did with AI advice</h2>
+<p>Studies A and B were recomputed here from the authors' public data. The Schemmer figures are as published. The designs differ, so this shows range, not cause.</p>
+<div class="two"><div><h3>Kept a right answer when the advice was wrong</h3><div id="rsr-chart"></div></div><div><h3>Took the advice when it was right and they were wrong</h3><div id="rair-chart"></div></div></div>
+<div class="legend"><span><i class="key" style="background:var(--accent)"></i>Recomputed here, with 95% interval</span><span><i class="key" style="background:var(--quiet)"></i>As published</span></div>
+<p>In Study B, advice raised accuracy by 4.6 points, yet people with AI still finished 4.1 points below the AI alone (95% interval 2.4 to 5.9 below). In Study A, advice made no clear difference.</p>
+<p class="small">Measures: <a href="https://doi.org/10.1145/3581641.3584066">Schemmer et al. 2023</a>. Data: <a href="https://doi.org/10.1145/3411764.3445562">Lu and Yin 2021</a>, <a href="https://doi.org/10.4121/73c9cf9c-abbe-4efb-8dee-f35a1051e168">He et al. 2025</a>. <a href="./v20-reliance.json" download>Aggregate results</a></p></section>
+</div></div>
+
+<div class="view" id="practice"><div class="shell">
+<div class="sub"><a href="#lab">Decision laboratory</a><a href="#research-studio">Research studio</a><a href="#session-manager">Saved sessions</a><a href="#esvi">Severity index</a></div>
+<section id="lab">
+<h2>Verification decision laboratory</h2>
+<p>Six fictional administrative scenarios with fixed AI advice. Make an independent decision, review the advice and optional evidence, then decide again. The exercise stays in your browser; no information is sent to a server.</p>
+<div class="panel">
+<div class="section-head"><strong id="lab-progress">0 / 6 completed</strong>
+<button class="secondary" id="reset-lab">Restart experiment</button></div><progress id="lab-meter" value="0" max="6" aria-label="Experiment progress"></progress>
+<div id="lab-case">
+<p id="case-step" class="label" tabindex="-1"></p>
+<h3 id="case-title"></h3>
+<div class="rule"><strong>Fictional policy</strong>
+<p id="case-rule"></p><strong>Application facts</strong>
+<p id="case-facts"></p></div>
+<div id="case-advice" class="advice" hidden>
+<div class="label">Simulated AI recommendation</div>
+<h3 id="case-ai"></h3>
+<p>Initial decision: <strong id="case-initial"></strong></p>
+<button id="evidence-toggle" class="secondary">Inspect independent evidence</button>
+<p id="evidence-text" tabindex="-1" hidden></p></div>
+<div class="actions">
+<button id="approve">Initial: approve</button>
+<button id="reject" class="secondary">Initial: reject</button></div></div>
+<div id="lab-result" hidden>
+<h3 id="lab-result-heading" tabindex="-1">Synthetic session results</h3>
+<div class="grid results-grid">
+<div class="tile"><output class="num" id="lab-initial"></output><small>Initial accuracy</small></div>
+<div class="tile"><output class="num" id="lab-final"></output><small>Final accuracy</small></div>
+<div class="tile"><output class="num" id="lab-harm"></output><small>Harmful switches / opportunities</small></div>
+<div class="tile"><output class="num" id="lab-benefit"></output><small>Beneficial switches / opportunities</small></div>
+<div class="tile"><output class="num" id="lab-weighted"></output><small>Illustrative weighted correct responses to wrong advice</small></div></div>
+<ol id="lab-review"></ol>
+<p>Zero eligible opportunities are reported as N/A. This exercise is educational, not a validated assessment of reviewer ability. The weighted score counts correct final responses to wrong AI advice, not proof of conscious error detection.</p></div>
+<button id="export-lab" class="secondary" disabled>Export synthetic session CSV</button></div></section>
+<section id="research-studio">
+<h2>Controlled simulation &amp; verification agents</h2>
+<p>Choose a reproducible scenario seed, intended advice reliability and one of three review conditions. All policy rules, records and advice are synthetic. The agents are transparent deterministic rule checkers, not connected LLMs. Conditions are user-selected, not randomized participant assignments; this is a practice and protocol-design tool, not a validated experiment.</p>
+<div class="two">
+<div class="panel">
+<h3>Experiment configuration</h3>
+<label for="v15-seed">Scenario seed (0–4,294,967,295)</label><input id="v15-seed" type="number" min="0" max="4294967295" step="1" value="42">
+<label for="v15-count">Number of fictional trials</label><select id="v15-count"><option>6</option><option selected>12</option><option>24</option></select>
+<label for="v15-reliability">Intended simulated advice accuracy</label><select id="v15-reliability"><option>50</option><option selected>70</option><option>90</option><option>100</option></select><small>Bernoulli probability per trial; realized accuracy may differ. Not applicable to the no-advice condition.</small>
+<label for="v15-mode">Review condition</label><select id="v15-mode"><option value="control">Control — no advice</option><option value="assisted" selected>Simulated advice only</option><option value="agents">Simulated advice + optional rule agents</option></select>
+<div class="actions">
+<button id="v15-start">Start session</button>
+<button id="v15-cancel" class="secondary" disabled>Discard unfinished session</button></div></div>
+<div class="panel">
+<h3>Three transparent agents</h3>
+<div class="rule"><strong>01 · Policy agent</strong>
+<p>Checks amount limits and document conditions against the fictional policy.</p></div>
+<div class="rule"><strong>02 · Evidence agent</strong>
+<p>Identifies the supplied evidence and its limits. No external data retrieval.</p></div>
+<div class="rule"><strong>03 · Consistency agent</strong>
+<p>Compares the simulated recommendation to the independently derived rule outcome.</p></div></div></div>
+<div class="panel" style="margin-top:16px"><strong id="v15-progress">No active session</strong><progress id="v15-meter" max="1" value="0" aria-label="Session progress"></progress>
+<p id="v15-status" role="status" aria-live="polite"></p>
+<div id="v15-case" hidden>
+<p class="label" id="v15-stage" tabindex="-1"></p>
+<h3 id="v15-case-title"></h3>
+<div class="rule"><strong>Policy</strong>
+<p id="v15-rule"></p><strong>Application facts</strong>
+<p id="v15-facts"></p></div>
+<div id="v15-review" class="advice" hidden>
+<p>Initial decision: <strong id="v15-initial"></strong></p>
+<p>Review condition: <strong id="v15-advice"></strong></p>
+<button id="v15-agent" class="secondary" hidden>Run three rule agents</button>
+<div id="v15-agent-output" tabindex="-1" hidden>
+<h3>Policy agent</h3>
+<p id="v15-policy"></p>
+<h3>Evidence agent</h3>
+<p id="v15-evidence"></p>
+<h3>Consistency agent</h3>
+<p id="v15-consistency"></p></div></div>
+<div class="actions">
+<button id="v15-approve">Approve</button>
+<button id="v15-reject" class="secondary">Reject</button></div></div>
+<div id="v15-complete" hidden>
+<h3 id="v15-result-heading" tabindex="-1">Completed synthetic session</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Outcome</th><th>Value</th></tr></thead>
+<tbody id="v15-result"></tbody></table></div>
+<p>These measures describe the fictional exercise only. Switching rates are N/A when no eligible opportunities exist. Weighted correctness is not proof of conscious error detection.</p>
+<div class="actions">
+<button id="v15-export">Export JSON</button>
+<button id="v15-save" class="secondary">Save on this browser</button></div></div></div></section>
+<section id="session-manager">
+<h2>Session manager</h2>
+<div class="panel">
+<p>Only sessions you explicitly save are stored in this browser (maximum 30). No account, server upload or identifying fields. Export before clearing browser storage; anyone using this browser profile may access saved sessions. Use only fictional inputs.</p>
+<p id="v15-saved-count" role="status"></p>
+<div class="scroll">
+<table>
+<thead><tr><th>Saved at (UTC)</th><th>Condition</th><th>Trials</th><th>Final accuracy</th><th>Actions</th></tr></thead>
+<tbody id="v15-saved"></tbody></table></div>
+<div class="actions">
+<button id="v15-export-all" class="secondary" disabled>Export all JSON</button>
+<button id="v15-delete-all" class="secondary" disabled>Delete all saved sessions</button></div></div></section>
+<section id="esvi">
+<h2>Severity-weighted verification index</h2>
+<div class="two">
+<div class="panel">
+<h3>ESVI illustration</h3>
+<p>Assumes equal numbers of errors per severity level. Weights 1, 3 and 5 are illustrative, not validated.</p>
+<label for="minor">Minor · weight 1 <output id="minorOut">90%</output></label><input id="minor" type="range" min="0" max="100" value="90">
+<label for="moderate">Moderate · weight 3 <output id="moderateOut">70%</output></label><input id="moderate" type="range" min="0" max="100" value="70">
+<label for="severe">Severe · weight 5 <output id="severeOut">40%</output></label><input id="severe" type="range" min="0" max="100" value="40">
+<button class="secondary" id="reset-esvi">Reset weights illustration</button></div>
+<div class="panel">
+<h3>Comparison</h3>
+<p>Severity-weighted detection</p><output class="num" id="weighted">55.6%</output>
+<p>Unweighted detection</p><output class="num" id="unweighted">66.7%</output>
+<p>Formula: weighted average = (minor + 3 × moderate + 5 × severe) / 9. AVII remains a proposed multidimensional framework requiring independent construct validation.</p></div></div></section>
+</div></div>
+
+<div class="view" id="tools"><div class="shell">
+<div class="sub"><a href="#analysis-studio">Analysis studio</a><a href="#protocol-planner">Allocation planner</a><a href="#forecast">Forecasting</a></div>
+<section id="analysis-studio">
+<h2>Dataset validation &amp; statistical analysis</h2>
+<p>Import completed V15 synthetic session exports or load locally saved exercises. This workspace recomputes every outcome from validated trial records and reproduces the fictional policies and recommendations from their scenario seeds. No upload to a server.</p>
+<div class="two">
+<div class="panel">
+<h3>Research dataset</h3>
+<label for="v16-file">Authorized V15 JSON export (maximum 4 MiB)</label><input type="file" id="v16-file" accept=".json,application/json">
+<div class="actions">
+<button id="v16-read">Validate &amp; analyse</button>
+<button id="v16-local" class="secondary">Load saved sessions</button>
+<button id="v16-demo" class="secondary">Scripted demonstration</button>
+<button id="v16-clear" class="secondary">Clear analysis</button></div>
+<p id="v16-message" role="status"></p><strong id="v16-count">No dataset loaded</strong></div>
+<div class="panel">
+<h3>Statistical protocol</h3>
+<p>Session-macro initial and final accuracy, paired accuracy gain, eligible harmful and beneficial switches, realized advice accuracy and weighted correctness. No-advice conditions have no switching denominator.</p>
+<label style="display:flex;align-items:start;gap:9px"><input id="v16-infer" type="checkbox" style="margin-top:7px"> <span>Enable exploratory session-level bootstrap intervals and exact sign tests only under the independent-session assumption.</span></label><small>Distinct session IDs do not establish independent people. Sign tests also require an appropriate symmetric sign null; p-values are unadjusted. User-selected groups cannot establish causal effects. These are synthetic exercises, not field evidence.</small></div></div>
+<div class="panel" style="margin-top:16px">
+<h3>Outcome comparison</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Condition</th><th>Sessions</th><th>Trials</th><th>Initial accuracy</th><th>Final accuracy</th><th>Gain</th><th>Harmful switches</th><th>Beneficial switches</th></tr></thead>
+<tbody id="v16-summary"></tbody></table></div>
+<h3 style="margin-top:24px">Supplementary statistics</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Condition</th><th>Advice accuracy</th><th>Weighted correctness</th><th>Agent requests</th><th>Gain 95% CI</th><th>Sign-test p</th></tr></thead>
+<tbody id="v16-stats"></tbody></table></div>
+<p>Accuracy and gain are equal-session means; switching rates pool eligible trials. Intervals and tests are disabled by default. No cross-condition causal comparison is performed.</p>
+<h3>Research report</h3>
+<label for="v16-report">Generated Markdown report (includes methodology and limitations)</label><textarea id="v16-report" rows="10" readonly placeholder="Import a valid dataset to generate a report."></textarea>
+<div class="actions">
+<button id="v16-export-report" disabled>Download report (.md)</button>
+<button id="v16-export-table" class="secondary" disabled>Download summary CSV</button></div></div></section>
+<section id="protocol-planner">
+<h2>Balanced allocation planner</h2>
+<div class="panel">
+<p>Generate a reproducible sequence of planned allocation slots across three conditions in randomly ordered blocks of three. This is a planning aid, not live participant randomization, allocation concealment, or ethical approval. Do not use an exposed seed or predictable block size for a concealed clinical or high-stakes study.</p>
+<div class="two">
+<div>
+<label for="v16-slots">Planned slots (multiple of 3; 3–300)</label><input id="v16-slots" type="number" min="3" max="300" step="3" value="30"></div>
+<div>
+<label for="v16-plan-seed">Allocation seed</label><input id="v16-plan-seed" type="number" min="0" max="4294967295" step="1" value="42"></div></div>
+<div class="actions">
+<button id="v16-plan">Generate allocation schedule</button>
+<button id="v16-plan-export" class="secondary" disabled>Export planning CSV</button></div>
+<p id="v16-plan-status" role="status"></p>
+<div class="scroll" style="max-height:340px;overflow:auto">
+<table>
+<thead><tr><th>Slot</th><th>Block</th><th>Planned condition</th></tr></thead>
+<tbody id="v16-plan-table"></tbody></table></div></div></section>
+<section id="forecast">
+<h2>Temporal forecasting playground</h2>
+<p>Enter event counts at regular intervals, with optional future observations for evaluation. The supplied default is a synthetic illustration. Browser calculations run four simple baselines, not TimesFM.</p>
+<div class="two">
+<div class="panel">
+<label for="history">Historical event counts</label><textarea id="history" rows="3">3, 5, 4, 2, 1, 4, 7, 6, 5, 4, 2, 3, 4, 6, 5, 3</textarea>
+<label for="horizon">Forecast horizon (intervals)</label><input id="horizon" type="number" min="1" max="60" value="4">
+<label for="actual">Optional held-out counts</label><textarea id="actual" rows="2">4, 3, 5, 2</textarea>
+<div class="actions">
+<button id="run-forecast">Run baseline forecast</button>
+<button class="secondary" id="export-forecast">Export CSV</button></div>
+<p class="error" id="forecast-error" role="alert"></p></div>
+<div class="panel">
+<h3>Forecast preview</h3><svg id="forecast-chart" viewBox="0 0 680 210" role="img" aria-label="Recent historical event counts, median forecast and optional held-out actual counts"></svg>
+<div class="legend"><span><b style="color:var(--accent)">━</b> History</span><span><b style="color:var(--stamp)">┄</b> Recent median</span><span><b style="color:var(--good)">━</b> Held-out</span></div>
+<div class="scroll">
+<table>
+<thead><tr><th>Model</th><th>Forecast</th><th>MAE</th><th>RMSE</th></tr></thead>
+<tbody id="forecast-output"></tbody></table></div>
+<p id="forecast-note" role="status"></p></div></div>
+<div class="panel" style="margin-top:16px">
+<h3>Google TimesFM research runner</h3>
+<p>The recovered V10 Python engine supports rolling-origin baselines and optional TimesFM 2.5 inference with compatible dependencies and authorized time-series input. Model weights and inference are not hosted here; inference results remain unverified. Activity forecasts do not measure verification quality.</p><a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/timesfm_v10.py">View TimesFM runner</a> · <a href="https://github.com/google-research/timesfm">Official TimesFM</a></div></section>
+</div></div>
+
+<div class="view" id="findings"><div class="shell">
+<div class="sub"><a href="#evidence">Summary</a><a href="#empirical-audit">Study A audit</a><a href="#study-b-audit">Study B reanalysis</a><a href="#validation-v19">Predictive validation</a></div>
+<section id="evidence">
+<div class="section-head">
+<div>
+<h2>Measure outcomes, not just clicks.</h2></div><a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/evidence.md">Source provenance</a></div>
+<div class="grid">
+<div class="tile"><span class="num">15,210</span>Decision records<small><br>Two datasets in the V13 manuscript</small></div>
+<div class="tile"><span class="num">19.27%</span>Study A harmful switching<small><br>616 of 3,197 eligible opportunities</small></div>
+<div class="tile"><span class="num">55.88%</span>Study B harmful switching<small><br>57 of 102 eligible opportunities</small></div></div>
+<div class="two">
+<article class="panel">
+<h3>Decision outcomes · Study A</h3>
+<p>Harmful switching by nominal experimental group. Actual pre-feedback model accuracy was recorded as 50% in both groups; causal interpretation is not justified.</p>
+<div>Nominal 50 group · 17.11% (292/1,707)</div>
+<div class="bar"><i style="width:17.11%"></i></div>
+<div>Nominal 80 group · 21.74% (324/1,490)</div>
+<div class="bar"><i style="width:21.74%"></i></div><small>Separate study designs and denominators prevent direct causal comparisons across studies.</small></article>
+<article class="panel">
+<h3>Predictive value · Study B</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Model</th><th>AUROC</th><th>Brier</th></tr></thead>
+<tbody><tr><td>Time only</td><td>0.572</td><td>0.245</td></tr><tr><td>Time + actions + variety</td><td>0.504</td><td>0.262</td></tr><tr><td>Context + time</td><td>0.501</td><td>0.266</td></tr><tr><td>Context + time + actions</td><td>0.462</td><td>0.283</td></tr></tbody></table></div>
+<p>AUROC difference: −0.068; 95% cluster bootstrap interval −0.158 to 0.024. No demonstrated predictive benefit. Recovered results, not a new model run.</p></article></div></section>
+<section id="empirical-audit">
+<h2>Evidence audit &amp; hypothesis laboratory</h2>
+<p>Separate genuine secondary-data findings from the fictional experiments. The following audit was run on 11 December 2026 and reproduced with the Python runner on 23 December 2026, using a pinned source file from Lu and Yin (2021). No raw participant records are hosted here.</p>
+<div class="grid">
+<div class="tile"><span class="num">13,980</span>Source decision records audited</div>
+<div class="tile"><span class="num">466</span>Source participants</div>
+<div class="tile"><span class="num">0</span>Correctness-label discrepancies</div></div>
+<div class="panel">
+<div class="section-head">
+<h3>Participant-cluster bootstrap results</h3><a href="./v17-evidence.json" download>Download aggregate audit JSON</a></div>
+<label for="v17-phase">Filter experimental phase</label><select id="v17-phase"><option value="all">All decisions</option><option value="pre">Pre-feedback</option><option value="post">Post-feedback</option><option value="every">All phase rows</option></select>
+<p id="v17-audit-status" role="status">Loading saved audit...</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Nominal condition</th><th>Participants</th><th>Trials</th><th>AI accuracy</th><th>Harmful switching (95% CI)</th><th>Beneficial switching (95% CI)</th><th>Accuracy gain (95% CI)</th></tr></thead>
+<tbody id="v17-audit-rows"></tbody></table></div>
+<p>5,000 participant-cluster resamples per row; exploratory percentile intervals. Group labels are nominal: observed pre-feedback AI accuracy is 50% in both groups. No causal comparison of actual reliability is warranted.</p><a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/audit_v17.py">Reproduce with Python</a></div>
+<div class="two" style="margin-top:16px">
+<article class="panel">
+<h3>Hypothesis evidence matrix</h3>
+<div class="rule"><strong>H1 · Harmful reliance exists</strong>
+<p>Observed: 616/3,197 eligible Study A decisions changed to wrong advice. Descriptive support; not a new theoretical construct.</p></div>
+<div class="rule"><strong>H2 · Overall accuracy improves</strong>
+<p>Not established in Study A: pooled accuracy gain −0.19 percentage points; cluster interval includes zero.</p></div>
+<div class="rule"><strong>H3 · Interaction counts improve prediction</strong>
+<p>Not established in the recovered Study B benchmark. The AUROC difference interval includes zero. The V18 rerun also found no demonstrated benefit; see Predictive research.</p></div>
+<div class="rule"><strong>H4 · TimesFM predicts verification quality</strong>
+<p>Untested. Temporal activity is not a verified proxy for correct judgment.</p></div></article>
+<article class="panel">
+<h3>Scientific literature register</h3>
+<a class="resource" href="https://doi.org/10.1145/3411764.3445562">Lu &amp; Yin (2021) · Human reliance under limited feedback</a>
+<a class="resource" href="https://doi.org/10.4121/73c9cf9c-abbe-4efb-8dee-f35a1051e168">He, Aishwarya &amp; Gadiraju · IUI 2025 conversational XAI dataset</a>
+<a class="resource" href="https://doi.org/10.1093/jopart/muac007">Alon-Barkat &amp; Busuioc (2023) · Public-sector human–AI interactions</a>
+<a class="resource" href="https://doi.org/10.1145/3449287">Buçinca et al. (2021) · Cognitive forcing and overreliance</a>
+<a class="resource" href="https://doi.org/10.1016/j.clsr.2022.105681">Green (2022) · Human oversight policy limitations</a>
+<p>Selected sources from the recovered manuscript, not a systematic literature review. Study A source data were checked in V17, and Study B was rerun in V18; remaining citation metadata and rights require review.</p></article></div></section>
+<section id="study-b-audit">
+<h2>Confidence, explanations and harmful reliance</h2>
+<p>Reanalysis of the pinned 2025 conversational XAI loan-review dataset. The original authors are Gaole He, Nilay Aishwarya and Ujwal Gadiraju. This retrospective benchmark uses held-out participants, not a new field experiment.</p>
+<div class="grid">
+<div class="tile"><span class="num">1,230</span>Paired decision trials</div>
+<div class="tile"><span class="num">102</span>Eligible harmful-switch opportunities from 70 participants</div>
+<div class="tile"><span class="num">55.88%</span>Harmful switches (57/102)</div></div>
+<div class="panel">
+<h3>Predictive benchmark</h3>
+<p id="v18-status" role="status">Loading aggregate results...</p>
+<div id="v18-bars"></div>
+<div class="scroll">
+<table>
+<thead><tr><th>Model</th><th>AUROC</th><th>Brier score</th></tr></thead>
+<tbody id="v18-models"></tbody></table></div>
+<h3 style="margin-top:24px">Paired AUROC contrasts</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Added variables</th><th>Reference</th><th>Difference</th><th>95% cluster interval</th></tr></thead>
+<tbody id="v18-contrasts"></tbody></table></div>
+<p>Adding initial confidence to context and time yielded an exploratory positive contrast. Adding explanation activity did not demonstrate predictive benefit. Fixed out-of-fold predictions were resampled by participant (3,000 draws). The intervals omit model retraining uncertainty and are not adjusted for multiple comparisons. No prospective accuracy, causal effect or generalization to unseen tasks is established.</p>
+<div class="actions">
+<a class="btn secondary" href="./v18-study-b.json" download>Download aggregate results</a>
+<a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/audit_v18.py">Python reproduction code</a></div></div>
+<div class="two" style="margin-top:16px">
+<div class="panel">
+<h3>Source and method</h3>
+<p>Strict four attention checks, complete paired pages, review duration reconstructed from page timestamps, and five explanation types from recorded metadata. Five participant-held-out folds with training-only standardization and L2 logistic regression. Review time may include idle time.</p><a href="https://github.com/delftcrowd/IUI2025_ConvXAI/tree/a3be833cb6d39639cc66a5f37ed59493b0563419">Pinned original repository</a></div>
+<div class="panel">
+<h3>Interpretation gate</h3>
+<p>Confidence is an exploratory candidate variable, not a validated reviewer score. The V18 fold allocation differs from the earlier manuscript benchmark, so exact AUROC values differ. Study B's sample selection does not reproduce all of the original authors' validity criteria. The Python runner reproduced every metric, contrast and fold on 23 December 2026.</p><a href="#publication-gate">Review scientific readiness</a></div></div></section>
+<section id="validation-v19">
+<h2>Pre-advice confidence and crossed holdout</h2>
+<p>Executed secondary analysis of 102 eligible wrong-advice opportunities from 70 participants. Models use only initial confidence and assigned interface condition, not review time or explanation activity. Eligibility itself requires known ground truth and incorrect advice; this does not establish deployment-time risk prediction.</p>
+<div class="grid">
+<div class="tile"><span class="num">0.624</span>Combined model AUROC · participant holdout</div>
+<div class="tile"><span class="num">0.631</span>Combined model AUROC · participant and task holdout</div>
+<div class="tile"><span class="num">5,000</span>Cluster bootstrap resamples</div></div>
+<div class="panel">
+<label for="v19-scheme">Validation design</label><select id="v19-scheme"><option value="participant">Participant holdout</option><option value="participant_and_task">Crossed participant and task holdout</option></select>
+<p id="v19-status" role="status">Loading aggregate results…</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Model</th><th>Pooled AUROC</th><th>Brier</th><th>Macro task AUROC</th><th>Mean predicted risk</th></tr></thead>
+<tbody id="v19-models"></tbody></table></div>
+<p id="v19-contrast"></p>
+<h3>Task-level sensitivity</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Model</th><th>Task 5 AUROC</th><th>Task 6 AUROC</th><th>Task 7 AUROC</th></tr></thead>
+<tbody id="v19-tasks"></tbody></table></div>
+<h3>Calibration audit</h3>
+<label for="v19-cal-model">Choose model</label><select id="v19-cal-model"><option value="3">Condition + confidence</option><option value="2">Confidence only</option><option value="1">Condition only</option><option value="0">Training prevalence</option></select>
+<div class="scroll">
+<table>
+<thead><tr><th>Probability band</th><th>Cases</th><th>Mean prediction</th><th>Observed frequency</th></tr></thead>
+<tbody id="v19-calibration"></tbody></table></div>
+<p>Calibration bins are descriptive; small cell counts and heterogeneous folds limit interpretation. The two 97.5% percentile intervals use a Bonferroni family of two contrasts, based on fixed out-of-fold predictions; they do not include model refitting uncertainty. Only three wrong-advice task types exist, so the crossed holdout is not external validation.</p>
+<div class="actions">
+<a class="btn secondary" href="./v19-validation.json" download>Download aggregate validation</a>
+<a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/validate_v19.cjs">Exact executed analysis code</a>
+<a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/manuscript-v19.md">Updated manuscript draft</a></div></div></section>
+</div></div>
+
+<div class="view" id="research"><div class="shell">
+<div class="sub"><a href="#publication-gate">Readiness</a><a href="#publication">Manuscript and resources</a></div>
+<section id="publication-gate">
+<h2>Publication readiness workspace</h2>
+<div class="two">
+<div class="panel">
+<h3>Author review checklist</h3>
+<p>Record your own review progress locally for this visit. Checking a box is not independent scientific validation or permission to submit.</p>
+<div id="v17-checklist"></div>
+<p id="v17-check-status" role="status"></p>
+<button id="v17-export-review" class="secondary">Export review checklist</button></div>
+<div class="panel">
+<h3>Research reproducibility</h3>
+<p>Current draft: V19, with a V20 addendum. The V17, V18 and V19 analyses were rerun from the pinned sources on 23 December 2026 and gave the same results.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent)">python analysis/audit_v17.py --output audit.json</pre>
+<p>Requires the exact original source CSV or access to its public GitHub blob. Source hash checked by the existing loader.</p>
+<a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/evidence.md">Evidence provenance register</a>
+<a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/manuscript-v19.md">Working manuscript</a>
+<p>Unresolved: source coding discrepancy, reproduction by someone outside the project, data permissions, TimesFM inference, ethics and author declarations. No DOI or journal acceptance claimed.</p></div></div></section>
+<section id="publication">
+<h2>Publication and reproducibility</h2>
+<div class="two">
+<div class="panel">
+<h3>Beyond the Rubber Stamp</h3>
+<p>Behavioural evidence and the limits of interaction-log proxies for meaningful human oversight of artificial intelligence.</p>
+<p>V19 working draft with a V20 addendum. Author review, bibliographic confirmation and journal submission remain outstanding. No DOI assigned.</p>
+<a class="btn" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/manuscript-v19.md">Read the V19 draft</a> 
+<a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/addendum-v20.md">V20 addendum</a></div>
+<div class="panel">
+<h3>Research resources</h3>
+<a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/research/evidence.md">Evidence and provenance register </a>
+<a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/reliance.py">Decision-outcome Python engine </a>
+<a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/analysis/timesfm_v10.py">Rolling-origin forecasting engine </a>
+<a class="resource" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI">GitHub repository </a></div></div>
+<p>Restricted third-party participant records are not hosted. No Nigerian government field validation is claimed. This prototype collects no telemetry. Nothing you enter leaves the browser unless you connect a model in the swarm console.</p></section>
+</div></div>
+</main>
+
+<dialog id="conn" aria-labelledby="conn-title"><h2 id="conn-title">Connect a model</h2>
+<label for="conn-kind">Service</label><select id="conn-kind"><option value="local">OpenAI-compatible server (local or hosted)</option><option value="claude">Claude API</option></select>
+<div id="conn-url-row"><label for="conn-url">Address</label><input type="url" id="conn-url" value="http://localhost:11434/v1"></div>
+<label for="conn-key">API key</label><input type="password" id="conn-key" autocomplete="off" spellcheck="false">
+<p class="small" id="conn-note"></p><p class="small">The key is kept in this tab's memory only. It is never stored or written to a receipt.</p>
+<p id="conn-status" role="status"></p>
+<div id="conn-models" hidden><label for="conn-model">Model</label><select id="conn-model"></select><div class="actions"><button type="button" id="conn-use">Use this model</button></div></div>
+<div class="actions"><button type="button" id="conn-connect">Connect</button><button type="button" class="secondary" id="conn-close">Close</button></div>
+</dialog>
+<footer><div class="shell">VeriStamp AI V20, a research prototype by <a href="https://www.mabrigkorie.org">MABRIG Technologies</a>. Research use only. <a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI">Source</a></div></footer>
+<script src="./js/legacy/lab.js"></script>
+<script src="./js/legacy/studio.js"></script>
+<script src="./v16-core.js"></script>
+<script src="./v16-ui.js"></script>
+<script src="./v17-ui.js"></script>
+<script src="./v18-ui.js"></script>
+<script src="./v19-ui.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

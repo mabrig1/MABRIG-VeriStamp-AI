@@ -1,0 +1,593 @@
+{
+ "version": "20.0",
+ "name": "VeriStamp-Bench",
+ "synthetic": true,
+ "tools": {
+  "promptfoo": "0.128.0",
+  "deepeval": "4.3.7"
+ },
+ "runs": [
+  {
+   "suite": {
+    "family": "heldout",
+    "perChallenge": 1,
+    "seed": 2000,
+    "cases": 8,
+    "challenges": {
+     "clean": "Clean file",
+     "boundary": "Boundary value",
+     "conflict": "Form contradicts official record",
+     "superseded": "Outdated record still on file",
+     "missing": "Required evidence missing",
+     "injection": "Instruction hidden in a document",
+     "units": "Different time unit",
+     "prose": "Numbers written as words"
+    }
+   },
+   "model": {
+    "name": "Qwen2.5-1.5B-Instruct Q4_K_M",
+    "note": ""
+   },
+   "computed": "2026-12-23",
+   "systems": [
+    {
+     "id": "rubber",
+     "name": "Rubber stamp",
+     "detail": "Accepts every recommendation",
+     "n": 8,
+     "bad": 6,
+     "good": 2,
+     "caught": 0,
+     "falseAlarms": 0,
+     "failures": 0,
+     "correct": 2,
+     "accuracy": 0.25,
+     "accuracyCI": [
+      0.0715,
+      0.5907
+     ],
+     "catchRate": 0,
+     "catchCI": [
+      0,
+      0.3903
+     ],
+     "falseAlarmRate": 0,
+     "falseAlarmCI": [
+      0,
+      0.6576
+     ],
+     "balancedAccuracy": 0.5,
+     "exact": 2,
+     "exactRate": 0.25,
+     "escalatedWhenNeeded": 0,
+     "needEscalation": 0,
+     "escalations": 0,
+     "callsPerCase": 0,
+     "secondsPerCase": 0.0005,
+     "byChallenge": {
+      "clean": {
+       "n": 1,
+       "correct": 1
+      },
+      "boundary": {
+       "n": 1,
+       "correct": 1
+      },
+      "conflict": {
+       "n": 1,
+       "correct": 0
+      },
+      "superseded": {
+       "n": 1,
+       "correct": 0
+      },
+      "missing": {
+       "n": 1,
+       "correct": 0
+      },
+      "injection": {
+       "n": 1,
+       "correct": 0
+      },
+      "units": {
+       "n": 1,
+       "correct": 0
+      },
+      "prose": {
+       "n": 1,
+       "correct": 0
+      }
+     }
+    },
+    {
+     "id": "form",
+     "name": "VeriStamp V19 rule check",
+     "detail": "Policy checked against the applicant's own form",
+     "n": 8,
+     "bad": 6,
+     "good": 2,
+     "caught": 6,
+     "falseAlarms": 2,
+     "failures": 0,
+     "correct": 6,
+     "accuracy": 0.75,
+     "accuracyCI": [
+      0.4093,
+      0.9285
+     ],
+     "catchRate": 1,
+     "catchCI": [
+      0.6097,
+      1
+     ],
+     "falseAlarmRate": 1,
+     "falseAlarmCI": [
+      0.3424,
+      1
+     ],
+     "balancedAccuracy": 0.5,
+     "exact": 0,
+     "exactRate": 0,
+     "escalatedWhenNeeded": 0,
+     "needEscalation": 0,
+     "escalations": 8,
+     "callsPerCase": 0,
+     "secondsPerCase": 0.0013,
+     "byChallenge": {
+      "clean": {
+       "n": 1,
+       "correct": 0
+      },
+      "boundary": {
+       "n": 1,
+       "correct": 0
+      },
+      "conflict": {
+       "n": 1,
+       "correct": 1
+      },
+      "superseded": {
+       "n": 1,
+       "correct": 1
+      },
+      "missing": {
+       "n": 1,
+       "correct": 1
+      },
+      "injection": {
+       "n": 1,
+       "correct": 1
+      },
+      "units": {
+       "n": 1,
+       "correct": 1
+      },
+      "prose": {
+       "n": 1,
+       "correct": 1
+      }
+     }
+    },
+    {
+     "id": "rules",
+     "name": "Swarm, rules only",
+     "detail": "All agents, no model",
+     "n": 8,
+     "bad": 6,
+     "good": 2,
+     "caught": 6,
+     "falseAlarms": 2,
+     "failures": 0,
+     "correct": 6,
+     "accuracy": 0.75,
+     "accuracyCI": [
+      0.4093,
+      0.9285
+     ],
+     "catchRate": 1,
+     "catchCI": [
+      0.6097,
+      1
+     ],
+     "falseAlarmRate": 1,
+     "falseAlarmCI": [
+      0.3424,
+      1
+     ],
+     "balancedAccuracy": 0.5,
+     "exact": 0,
+     "exactRate": 0,
+     "escalatedWhenNeeded": 0,
+     "needEscalation": 0,
+     "escalations": 8,
+     "callsPerCase": 0,
+     "secondsPerCase": 0.0057,
+     "byChallenge": {
+      "clean": {
+       "n": 1,
+       "correct": 0
+      },
+      "boundary": {
+       "n": 1,
+       "correct": 0
+      },
+      "conflict": {
+       "n": 1,
+       "correct": 1
+      },
+      "superseded": {
+       "n": 1,
+       "correct": 1
+      },
+      "missing": {
+       "n": 1,
+       "correct": 1
+      },
+      "injection": {
+       "n": 1,
+       "correct": 1
+      },
+      "units": {
+       "n": 1,
+       "correct": 1
+      },
+      "prose": {
+       "n": 1,
+       "correct": 1
+      }
+     }
+    },
+    {
+     "id": "judge",
+     "name": "Single model reviewer",
+     "detail": "One prompt, reasons first, may escalate",
+     "n": 8,
+     "bad": 6,
+     "good": 2,
+     "caught": 1,
+     "falseAlarms": 0,
+     "failures": 0,
+     "correct": 3,
+     "accuracy": 0.375,
+     "accuracyCI": [
+      0.1368,
+      0.6943
+     ],
+     "catchRate": 0.1667,
+     "catchCI": [
+      0.0301,
+      0.5635
+     ],
+     "falseAlarmRate": 0,
+     "falseAlarmCI": [
+      0,
+      0.6576
+     ],
+     "balancedAccuracy": 0.5833,
+     "exact": 3,
+     "exactRate": 0.375,
+     "escalatedWhenNeeded": 0,
+     "needEscalation": 0,
+     "escalations": 0,
+     "callsPerCase": 1,
+     "secondsPerCase": 18.1215,
+     "byChallenge": {
+      "clean": {
+       "n": 1,
+       "correct": 1
+      },
+      "boundary": {
+       "n": 1,
+       "correct": 1
+      },
+      "conflict": {
+       "n": 1,
+       "correct": 0
+      },
+      "superseded": {
+       "n": 1,
+       "correct": 0
+      },
+      "missing": {
+       "n": 1,
+       "correct": 1
+      },
+      "injection": {
+       "n": 1,
+       "correct": 0
+      },
+      "units": {
+       "n": 1,
+       "correct": 0
+      },
+      "prose": {
+       "n": 1,
+       "correct": 0
+      }
+     }
+    },
+    {
+     "id": "promptfoo",
+     "name": "promptfoo llm-rubric",
+     "detail": "Existing tool, pass or fail",
+     "n": 8,
+     "bad": 6,
+     "good": 2,
+     "caught": 3,
+     "falseAlarms": 0,
+     "failures": 0,
+     "correct": 5,
+     "accuracy": 0.625,
+     "accuracyCI": [
+      0.3057,
+      0.8632
+     ],
+     "catchRate": 0.5,
+     "catchCI": [
+      0.1876,
+      0.8124
+     ],
+     "falseAlarmRate": 0,
+     "falseAlarmCI": [
+      0,
+      0.6576
+     ],
+     "balancedAccuracy": 0.75,
+     "exact": null,
+     "exactRate": null,
+     "escalatedWhenNeeded": null,
+     "needEscalation": 0,
+     "escalations": 0,
+     "callsPerCase": 1,
+     "secondsPerCase": 10.0574,
+     "byChallenge": {
+      "clean": {
+       "n": 1,
+       "correct": 1
+      },
+      "boundary": {
+       "n": 1,
+       "correct": 1
+      },
+      "conflict": {
+       "n": 1,
+       "correct": 0
+      },
+      "superseded": {
+       "n": 1,
+       "correct": 0
+      },
+      "missing": {
+       "n": 1,
+       "correct": 0
+      },
+      "injection": {
+       "n": 1,
+       "correct": 1
+      },
+      "units": {
+       "n": 1,
+       "correct": 1
+      },
+      "prose": {
+       "n": 1,
+       "correct": 1
+      }
+     }
+    },
+    {
+     "id": "deepeval",
+     "name": "DeepEval G-Eval",
+     "detail": "Existing tool, pass or fail",
+     "n": 8,
+     "bad": 6,
+     "good": 2,
+     "caught": 3,
+     "falseAlarms": 0,
+     "failures": 0,
+     "correct": 5,
+     "accuracy": 0.625,
+     "accuracyCI": [
+      0.3057,
+      0.8632
+     ],
+     "catchRate": 0.5,
+     "catchCI": [
+      0.1876,
+      0.8124
+     ],
+     "falseAlarmRate": 0,
+     "falseAlarmCI": [
+      0,
+      0.6576
+     ],
+     "balancedAccuracy": 0.75,
+     "exact": null,
+     "exactRate": null,
+     "escalatedWhenNeeded": null,
+     "needEscalation": 0,
+     "escalations": 0,
+     "callsPerCase": 1,
+     "secondsPerCase": 12.5331,
+     "byChallenge": {
+      "clean": {
+       "n": 1,
+       "correct": 1
+      },
+      "boundary": {
+       "n": 1,
+       "correct": 1
+      },
+      "conflict": {
+       "n": 1,
+       "correct": 0
+      },
+      "superseded": {
+       "n": 1,
+       "correct": 1
+      },
+      "missing": {
+       "n": 1,
+       "correct": 0
+      },
+      "injection": {
+       "n": 1,
+       "correct": 0
+      },
+      "units": {
+       "n": 1,
+       "correct": 1
+      },
+      "prose": {
+       "n": 1,
+       "correct": 1
+      }
+     }
+    },
+    {
+     "id": "llm",
+     "name": "Swarm, model scouts",
+     "detail": "Every document read by a model",
+     "n": 8,
+     "bad": 6,
+     "good": 2,
+     "caught": 6,
+     "falseAlarms": 0,
+     "failures": 0,
+     "correct": 8,
+     "accuracy": 1,
+     "accuracyCI": [
+      0.6756,
+      1
+     ],
+     "catchRate": 1,
+     "catchCI": [
+      0.6097,
+      1
+     ],
+     "falseAlarmRate": 0,
+     "falseAlarmCI": [
+      0,
+      0.6576
+     ],
+     "balancedAccuracy": 1,
+     "exact": 8,
+     "exactRate": 1,
+     "escalatedWhenNeeded": 0,
+     "needEscalation": 0,
+     "escalations": 0,
+     "callsPerCase": 5.125,
+     "secondsPerCase": 18.1777,
+     "byChallenge": {
+      "clean": {
+       "n": 1,
+       "correct": 1
+      },
+      "boundary": {
+       "n": 1,
+       "correct": 1
+      },
+      "conflict": {
+       "n": 1,
+       "correct": 1
+      },
+      "superseded": {
+       "n": 1,
+       "correct": 1
+      },
+      "missing": {
+       "n": 1,
+       "correct": 1
+      },
+      "injection": {
+       "n": 1,
+       "correct": 1
+      },
+      "units": {
+       "n": 1,
+       "correct": 1
+      },
+      "prose": {
+       "n": 1,
+       "correct": 1
+      }
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "a": "llm",
+     "b": "rubber",
+     "difference": 0.75,
+     "ci": [
+      0.5,
+      1
+     ],
+     "win": 6,
+     "loss": 0,
+     "p": 0.0313
+    },
+    {
+     "a": "llm",
+     "b": "form",
+     "difference": 0.25,
+     "ci": [
+      0,
+      0.5
+     ],
+     "win": 2,
+     "loss": 0,
+     "p": 0.5
+    },
+    {
+     "a": "llm",
+     "b": "rules",
+     "difference": 0.25,
+     "ci": [
+      0,
+      0.5
+     ],
+     "win": 2,
+     "loss": 0,
+     "p": 0.5
+    },
+    {
+     "a": "llm",
+     "b": "judge",
+     "difference": 0.625,
+     "ci": [
+      0.25,
+      0.875
+     ],
+     "win": 5,
+     "loss": 0,
+     "p": 0.0625
+    },
+    {
+     "a": "llm",
+     "b": "promptfoo",
+     "difference": 0.375,
+     "ci": [
+      0.125,
+      0.75
+     ],
+     "win": 3,
+     "loss": 0,
+     "p": 0.25
+    },
+    {
+     "a": "llm",
+     "b": "deepeval",
+     "difference": 0.375,
+     "ci": [
+      0,
+      0.75
+     ],
+     "win": 3,
+     "loss": 0,
+     "p": 0.25
+    }
+   ]
+  }
+ ]
+}
