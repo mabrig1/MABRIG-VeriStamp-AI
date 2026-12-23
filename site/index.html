@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-vhaglgqx9te+gdyKRw2iPmPrvCottiweqfu9/1A+2go='; connect-src 'self'; img-src 'self' data:; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-NU+8u8Ex/gKP8Qr05ZKgTglXz1wZ7gjCXRd6PXEI57s='; connect-src 'self'; img-src 'self' data:; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Measure whether human reviewers catch wrong AI advice. Audit decision data in your browser, practise on fictional cases and plan oversight studies.">
 <meta name="theme-color" content="#08111d">
 <title>VeriStamp AI | MABRIG Research Lab</title>
@@ -97,6 +97,7 @@ output{color:var(--accent);font-weight:750}
 .error{color:#ffb4a4}.error:empty{display:none}
 .resource{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
 .resource:last-of-type{border:0}
+.limits{margin:0;padding-left:20px;color:var(--muted)}.limits li{margin:6px 0;max-width:75ch}
 .subnav{display:flex;flex-wrap:wrap;gap:6px 18px}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}
 svg{display:block;width:100%;height:auto}
@@ -328,6 +329,13 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 <section id="versions"><h2>V20 compared with V19</h2><p id="bench-lead">Loading benchmark…</p><div class="panel"><div class="scroll" tabindex="0" role="region" aria-label="Benchmark table"><table><thead><tr><th>Measure</th><th>V19</th><th>V20</th><th>Change</th></tr></thead><tbody id="bench-rows"></tbody></table></div><div class="actions"><a class="btn secondary" href="./v20-benchmark.json" download>Download results (JSON)</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/benchmark/README.md">Method</a></div></div></section>
 <section><h2>What the version numbers do not show</h2><div class="panel"><p id="bench-env"></p><p>This compares two versions of one app in a laboratory browser. It is not a usability study or a measurement of real visitors.</p></div></section>
 <!--OUTSIDE-->
+<section id="outside-tools" hidden><h2>The swarm compared with outside tools</h2><p id="cases-lead">Loading results…</p>
+<div class="panel"><p>Share of cases handled correctly, with 95% intervals: right advice let through, wrong or unprovable advice stopped.</p><div id="cases-chart"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Case benchmark table"><table><thead><tr><th>Reviewer</th><th>Handled correctly</th><th>Wrong advice stopped</th><th>Right advice stopped by mistake</th><th>Failed runs</th></tr></thead><tbody id="cases-rows"></tbody></table></div>
+<h3>Paired difference from the swarm with a model</h3><div class="scroll" tabindex="0" role="region" aria-label="Paired comparison table"><table><thead><tr><th>Compared with</th><th>Swarm ahead by (95% interval)</th><th>Only the swarm right</th><th>Only the other right</th><th>Exact p</th></tr></thead><tbody id="cases-pairs"></tbody></table></div>
+<details><summary>Results by what makes a case hard</summary><div class="scroll" tabindex="0" role="region" aria-label="Results by difficulty table"><table><thead><tr id="cases-kinds-head"></tr></thead><tbody id="cases-kinds"></tbody></table></div></details>
+<div class="actions"><a class="btn secondary" href="./v20-swarm-benchmark.json" download>Download results (JSON)</a><a class="btn secondary" href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/benchmark/swarm/README.md">Method</a></div></div>
+<div class="panel stack"><h3>Why this is not a product ranking</h3><ul class="limits"><li>The same project wrote the cases and the swarm. The swarm's policy logic matches how the cases are built, and a general grader has no such help.</li><li>The cases are fictional and follow templates. Real files are longer and messier.</li><li>The model is small and ran on four CPU cores. A stronger one may close the gap.</li><li>promptfoo and DeepEval used their standard graders with the best of three rubrics from a small trial. An expert could tune them further.</li><li>Several comparisons were made, and the p values are not adjusted for that.</li></ul></div></section>
 <section id="rerun-section"><h2>Run the case test yourself</h2><p>Generates 64 new fictional cases and scores each reviewer in this browser. <span id="rerun-note">Connect a model in the swarm console to include it.</span></p>
 <div class="panel"><div class="fields"><div><label for="rerun-seed">Seed</label><input type="number" id="rerun-seed" min="0" max="4000000000" value="5000"></div><div><label for="rerun-family">Wording</label><select id="rerun-family"><option value="dev">Standard forms</option><option value="heldout">Free prose</option></select></div></div><div class="actions"><button type="button" id="rerun">Run 64 cases</button></div><div id="rerun-out"><p id="rerun-status" role="status"></p><progress id="rerun-progress" max="64" value="0" aria-label="Cases finished" hidden></progress><div id="rerun-chart"></div><div class="scroll" id="rerun-table" tabindex="0" role="region" aria-label="Case test results table" hidden><table><thead><tr><th>Reviewer</th><th>Handled correctly</th><th>Wrong advice stopped</th><th>Right advice stopped by mistake</th><th>Failed runs</th></tr></thead><tbody id="rerun-rows"></tbody></table></div></div><p class="fine">The same project wrote these cases and the swarm, so a high score shows that the swarm follows its own rules, not that it would work on real files.</p></div></section>
 </div>
