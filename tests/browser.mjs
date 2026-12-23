@@ -65,7 +65,7 @@ for (const width of [1280, 390]) {
   assert.ok(!(await page.evaluate(() => document.documentElement.outerHTML + document.getElementById("receipt-text").value + JSON.stringify({ ...localStorage, ...sessionStorage }))).includes("SECRET-KEY"), "the key left the frame");
   await page.click("#model-open"); assert.equal(await page.inputValue("#swarm-engine"), "rules");
 
-  await page.goto(site.url + "#benchmark"); await page.waitForSelector("#benchmark[data-ready]"); await page.click("#rerun"); await text("rerun-status", "Share of 64 cases");
+  await page.goto(site.url + "#benchmark"); await page.waitForSelector("#benchmark[data-ready]"); await text("cases-lead", "same 64 fictional"); await text("cases-controls", "0 of 12"); await page.click("#rerun"); await text("rerun-status", "Share of 64 cases");
   await text("rerun-rows", "Swarm, rules only64 of 64"); await accessible("benchmark");
   await page.goto(site.url + "#evidence"); await page.waitForSelector("#evidence[data-ready]"); await accessible("evidence");
   await page.goto(site.url + "connector.html"); await accessible("connector");

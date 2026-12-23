@@ -6,33 +6,33 @@
   "rows": [
     {
       "label": "First content visible, slow phone",
-      "v19": "0.36 s",
-      "v20": "0.29 s",
-      "change": "−20%"
+      "v19": "0.28 s",
+      "v20": "0.25 s",
+      "change": "−9%"
     },
     {
       "label": "Main content visible, slow phone",
-      "v19": "0.36 s",
-      "v20": "0.30 s",
-      "change": "−18%"
+      "v19": "0.28 s",
+      "v20": "0.26 s",
+      "change": "−6%"
     },
     {
       "label": "Everything loaded for the first screen",
-      "v19": "0.88 s",
-      "v20": "0.38 s",
-      "change": "−56%"
+      "v19": "0.77 s",
+      "v20": "0.37 s",
+      "change": "−53%"
     },
     {
       "label": "Data for the first screen",
       "v19": "33.1 KB",
-      "v20": "17.0 KB",
-      "change": "−48%"
+      "v20": "17.8 KB",
+      "change": "−46%"
     },
     {
       "label": "Evidence tables visible, slow phone",
-      "v19": "0.91 s",
-      "v20": "1.09 s",
-      "change": "+20%"
+      "v19": "0.79 s",
+      "v20": "1.01 s",
+      "change": "+28%"
     },
     {
       "label": "Requests for the first screen",
@@ -43,14 +43,14 @@
     {
       "label": "Data if every section is opened",
       "v19": "33.1 KB",
-      "v20": "82.5 KB",
-      "change": "+149%"
+      "v20": "86.3 KB",
+      "change": "+161%"
     },
     {
       "label": "Browser work to load",
-      "v19": "221 ms",
-      "v20": "65 ms",
-      "change": "−71%"
+      "v19": "151 ms",
+      "v20": "48 ms",
+      "change": "−68%"
     },
     {
       "label": "Landing page length on a phone",
@@ -105,31 +105,31 @@
     "loading": {
       "v19": {
         "fcp": {
-          "median": 360,
+          "median": 276,
           "iqr": [
-            348,
-            380
+            264,
+            284
           ]
         },
         "lcp": {
-          "median": 360,
+          "median": 276,
           "iqr": [
-            348,
-            380
+            264,
+            284
           ]
         },
         "loaded": {
-          "median": 879.5,
+          "median": 773.8000000000466,
           "iqr": [
-            857.3000000000466,
-            894.1000000000931
+            760.7000000000698,
+            776.5
           ]
         },
         "layoutAndScriptMs": {
-          "median": 221.459,
+          "median": 150.732,
           "iqr": [
-            215.26700000000002,
-            244.804
+            147.04,
+            154.947
           ]
         },
         "bytes": {
@@ -147,47 +147,47 @@
           ]
         },
         "evidence": {
-          "median": 907.8999999999069,
+          "median": 794,
           "iqr": [
-            867,
-            954.2000000001863
+            778.9000000000233,
+            806.6999999999534
           ]
         }
       },
       "v20": {
         "fcp": {
-          "median": 288,
+          "median": 252,
           "iqr": [
-            276,
-            304
+            244,
+            272
           ]
         },
         "lcp": {
-          "median": 296,
+          "median": 260,
           "iqr": [
-            276,
-            304
+            248,
+            272
           ]
         },
         "loaded": {
-          "median": 383,
+          "median": 366,
           "iqr": [
-            379,
-            392
+            364,
+            371
           ]
         },
         "layoutAndScriptMs": {
-          "median": 65.068,
+          "median": 47.63399999999999,
           "iqr": [
-            58.24699999999999,
-            72.17099999999999
+            44.712,
+            50.649
           ]
         },
         "bytes": {
-          "median": 17439,
+          "median": 18248,
           "iqr": [
-            17439,
-            17439
+            18248,
+            18248
           ]
         },
         "requests": {
@@ -198,10 +198,10 @@
           ]
         },
         "evidence": {
-          "median": 1092.2000000001863,
+          "median": 1012.5999999999767,
           "iqr": [
-            1049.5,
-            1129
+            997.6000000000931,
+            1024.9000000000233
           ]
         }
       }
@@ -218,20 +218,20 @@
       },
       "v20": {
         "phoneHeights": {
-          "overview": 2456,
+          "overview": 2481,
           "practice": 2438,
-          "swarm": 3722,
+          "swarm": 3870,
           "sessions": 2434,
-          "audit": 1467,
+          "audit": 2106,
           "plan": 2483,
           "evidence": 10375,
           "tools": 2444,
           "publication": 2062,
-          "benchmark": 3169
+          "benchmark": 7528
         },
-        "landingScreens": 2.909952606635071,
+        "landingScreens": 2.93957345971564,
         "longestScreens": 12.292654028436019,
-        "medianScreens": 2.9028436018957344,
+        "medianScreens": 2.917654028436019,
         "horizontalOverflow": []
       }
     },
@@ -240,20 +240,20 @@
         "failingElements": 9,
         "violations": [
           {
-            "width": 390,
-            "view": "whole page",
-            "id": "scrollable-region-focusable",
-            "impact": "serious",
-            "elements": 8,
-            "first": "<div class=\"scroll\"><table><thead><tr><th>Saved at (UTC)</th><th>Condition</th><th>Trials</th><th>Final accuracy</th><th>Actions</th></tr></thead><tbody id=\"v15"
-          },
-          {
             "width": 1280,
             "view": "whole page",
             "id": "scrollable-region-focusable",
             "impact": "serious",
             "elements": 1,
             "first": "<div class=\"scroll\" style=\"max-height:340px;overflow:auto\">"
+          },
+          {
+            "width": 390,
+            "view": "whole page",
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "elements": 8,
+            "first": "<div class=\"scroll\"><table><thead><tr><th>Saved at (UTC)</th><th>Condition</th><th>Trials</th><th>Final accuracy</th><th>Actions</th></tr></thead><tbody id=\"v15"
           }
         ]
       },
@@ -264,7 +264,7 @@
     },
     "fullWeight": {
       "v19": 33858,
-      "v20": 84433
+      "v20": 88415
     },
     "consoleErrors": {
       "v19": [],
