@@ -100,7 +100,7 @@
 
 <div class="view" id="benchmark"><div class="shell">
 <section><h2>Which reviewer catches a wrong recommendation?</h2>
-<p class="lead">Two widely used graders, a single prompt, the previous VeriStamp and the swarm, on the same fictional cases and the same model.</p>
+<p class="lead">Two widely used graders, two single prompts, the previous VeriStamp and the swarm, on the same fictional cases and the same model.</p>
 <div id="bench-run-row"><label for="bench-run">Model used by every system</label><select id="bench-run"></select></div>
 <div id="bench-main"><p>Loading results…</p></div>
 </section>
@@ -114,7 +114,7 @@
 <li>The cases are fictional and follow templates. Real files are longer and messier.</li>
 <li>The models are small and ran on four CPU cores. A stronger model may close the gap.</li>
 <li>The two rule-only systems cannot read free prose, so they stop everything. On standard forms the rules-only swarm gets all 64 right and the V19 check 54.</li>
-<li>promptfoo and DeepEval were given one shared rubric through their standard graders. An expert could tune them further.</li>
+<li>promptfoo and DeepEval ran through their standard graders. Our first wording misled them, so we discarded that run and picked the best of three rubrics on development cases. An expert could tune them further. <a href="https://github.com/mabrig1/MABRIG-VeriStamp-AI/blob/main/bench/README.md">Full method</a></li>
 <li>They can only pass or fail an output, so the main score asks only whether a recommendation was stopped or let through.</li>
 </ul></section>
 <section><h2>Run it yourself</h2><p>Generates 64 new cases and scores them in this browser. <span id="rerun-note">Connect a model in the swarm console to include it.</span></p>

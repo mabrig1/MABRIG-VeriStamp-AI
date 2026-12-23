@@ -36,7 +36,7 @@ Promise.all([bench, reliance]).then(([b, r]) => {
   const by = Object.fromEntries(b.runs[0].systems.map((s) => [s.id, s])), B = r.studies[1];
   const fig = (label, num, text) => h("div", {}, h("dt", {}, label), h("dd", {}, h("span", { class: "num" }, num), h("span", {}, text)));
   $("figures").replaceChildren(
-    fig("Swarm, right call on fictional cases", pct(by.llm.accuracy), ` ${by.llm.correct} of ${by.llm.n}, on phrasing it was not tuned for. One prompt to the same small model got ${by.judge.correct}.`),
+    fig("Swarm, right call on fictional cases", pct(by.llm.accuracy), ` ${by.llm.correct} of ${by.llm.n}, on phrasing it was not tuned for. The best single prompt to the same model got ${Math.max(by.judge.correct, by.blind.correct)}.`),
     fig("Existing graders, same model", [...new Set([by.promptfoo.accuracy, by.deepeval.accuracy].sort().map((x) => pct(x)))].join("–"), " promptfoo and DeepEval on the same cases. Accepting everything scores " + pct(by.rubber.accuracy) + "."),
     fig("People given AI advice", pct(1 - B.rsr.value), ` In Study B, reviewers dropped a correct answer for wrong advice in ${B.rsr.N - B.rsr.n} of ${B.rsr.N} chances.`),
   );
