@@ -1,0 +1,16 @@
+{
+  "name": "veristamp-ai",
+  "version": "20.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VeriStamp AI research laboratory: static site, analysis scripts, tests and version benchmark",
+  "scripts": {
+    "start": "node benchmark/server.mjs site 8080",
+    "test": "node --test tests/*.test.mjs",
+    "benchmark": "node benchmark/run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}

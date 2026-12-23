@@ -17,6 +17,13 @@ Study A: 616/3,197 harmful switches and 683/2,454 beneficial switches. Study B: 
 - CHI 2026 Overreliance Dataset: https://github.com/CJunette/behavior_indicator_of_overreliance ; research-only, noncommercial licence effective 26 April 2026. No raw logs or derived participant-level features included here.
 - TimesFM: https://github.com/google-research/timesfm ; earlier activity-count forecast benchmarks do not predict verification effectiveness. Actual TimesFM inference pending.
 
+## V20 rerun and robustness check (23 December 2026)
+
+- The V17, V18 and V19 scripts were rerun from the pinned blobs above. All published values matched to 1e-9.
+- The V19 contrast (+0.231 AUROC over condition only) partly reflects a pooling artifact: a constant model scores 0.391 under the same metric. Within folds and with refitting, the contrast is +0.197 (95% interval −0.024 to +0.377).
+- Low pre-advice confidence alone gives AUROC 0.655 (0.548 to 0.757). Same 102 cases, so this is not confirmation.
+- Results: [v20-robustness.json](../site/v20-robustness.json). Code: [robustness_v20.mjs](../analysis/robustness_v20.mjs).
+
 ## Publication gate
 
 Resolve source coding discrepancies, independently rerun scripts, reconcile earlier datasets and overlapping samples, verify citation metadata and reuse permissions, complete ethics/funding/disclosure statements, and validate any proposed index before operational use. No DOI or journal acceptance claimed. No Nigerian public-sector field validation claimed.

@@ -1,0 +1,376 @@
+{
+  "version": "20.0",
+  "baseline": "9df44bf",
+  "lead": "V20 against V19 (commit 9df44bf), measured on 2026-12-23 with the same browser, server and tasks. Timings are medians of 11 loads each.",
+  "environment": "Loading was measured in Chromium 159.0.8154.112 with a 390-pixel screen, a CPU slowed four times and a simulated 1.6 Mbit/s connection with 150 ms delay. Automated accessibility rules catch only some barriers. V19 loads its evidence up front; V20 loads it when you open that section, which is why both timings are listed.",
+  "rows": [
+    {
+      "label": "First content visible, slow phone",
+      "v19": "0.32 s",
+      "v20": "0.27 s",
+      "change": "−15%"
+    },
+    {
+      "label": "Main content visible, slow phone",
+      "v19": "0.32 s",
+      "v20": "0.27 s",
+      "change": "−15%"
+    },
+    {
+      "label": "Everything loaded for the first screen",
+      "v19": "0.80 s",
+      "v20": "0.37 s",
+      "change": "−53%"
+    },
+    {
+      "label": "Data for the first screen",
+      "v19": "33.1 KB",
+      "v20": "15.3 KB",
+      "change": "−54%"
+    },
+    {
+      "label": "Evidence tables visible, slow phone",
+      "v19": "0.83 s",
+      "v20": "1.02 s",
+      "change": "+24%"
+    },
+    {
+      "label": "Requests for the first screen",
+      "v19": 9,
+      "v20": 3,
+      "change": "−67%"
+    },
+    {
+      "label": "Data if every section is opened",
+      "v19": "33.1 KB",
+      "v20": "53.7 KB",
+      "change": "+62%"
+    },
+    {
+      "label": "Browser work to load",
+      "v19": "171 ms",
+      "v20": "52 ms",
+      "change": "−70%"
+    },
+    {
+      "label": "Landing page length on a phone",
+      "v19": "27.1 screens",
+      "v20": "2.5 screens",
+      "change": "−91%"
+    },
+    {
+      "label": "Longest page on a phone",
+      "v19": "27.1 screens",
+      "v20": "10.4 screens",
+      "change": "−62%"
+    },
+    {
+      "label": "Elements failing automated accessibility rules",
+      "v19": 9,
+      "v20": 0,
+      "change": "−9"
+    },
+    {
+      "label": "Existing tasks completed, of 10",
+      "v19": 9,
+      "v20": 10,
+      "change": "+1"
+    },
+    {
+      "label": "New tasks: CSV audit, bad-file check, sample size",
+      "v19": "not available",
+      "v20": "3 of 3",
+      "change": "new"
+    },
+    {
+      "label": "Different first blocks from allocation seeds 0–99 (6 possible)",
+      "v19": 2,
+      "v20": 6,
+      "change": "better"
+    },
+    {
+      "label": "Different first-case limits from seeds 0–99 (7 possible)",
+      "v19": 1,
+      "v20": 7,
+      "change": "better"
+    },
+    {
+      "label": "Session statistics on the same 60 sessions",
+      "v19": "reference",
+      "v20": "identical",
+      "change": "same"
+    }
+  ],
+  "details": {
+    "loading": {
+      "v19": {
+        "fcp": {
+          "median": 316,
+          "iqr": [
+            288,
+            348
+          ]
+        },
+        "lcp": {
+          "median": 316,
+          "iqr": [
+            288,
+            348
+          ]
+        },
+        "loaded": {
+          "median": 797.4000000001397,
+          "iqr": [
+            790,
+            811.2000000001863
+          ]
+        },
+        "layoutAndScriptMs": {
+          "median": 171.42000000000002,
+          "iqr": [
+            165.72699999999998,
+            177.925
+          ]
+        },
+        "bytes": {
+          "median": 33858,
+          "iqr": [
+            33858,
+            33858
+          ]
+        },
+        "requests": {
+          "median": 9,
+          "iqr": [
+            9,
+            9
+          ]
+        },
+        "evidence": {
+          "median": 825.5,
+          "iqr": [
+            820.8000000000466,
+            835.6000000000931
+          ]
+        }
+      },
+      "v20": {
+        "fcp": {
+          "median": 268,
+          "iqr": [
+            260,
+            280
+          ]
+        },
+        "lcp": {
+          "median": 268,
+          "iqr": [
+            260,
+            280
+          ]
+        },
+        "loaded": {
+          "median": 372,
+          "iqr": [
+            371,
+            380
+          ]
+        },
+        "layoutAndScriptMs": {
+          "median": 51.859,
+          "iqr": [
+            50.59299999999999,
+            58.855
+          ]
+        },
+        "bytes": {
+          "median": 15710,
+          "iqr": [
+            15710,
+            15710
+          ]
+        },
+        "requests": {
+          "median": 3,
+          "iqr": [
+            3,
+            3
+          ]
+        },
+        "evidence": {
+          "median": 1020.6999999999534,
+          "iqr": [
+            1013.3999999999069,
+            1029.3999999999069
+          ]
+        }
+      }
+    },
+    "layout": {
+      "v19": {
+        "phoneHeights": {
+          "whole page": 22852
+        },
+        "landingScreens": 27.075829383886255,
+        "longestScreens": 27.075829383886255,
+        "medianScreens": 27.075829383886255,
+        "horizontalOverflow": []
+      },
+      "v20": {
+        "phoneHeights": {
+          "overview": 2131,
+          "practice": 2416,
+          "sessions": 2412,
+          "audit": 1445,
+          "plan": 2460,
+          "evidence": 8769,
+          "tools": 2422,
+          "publication": 1903,
+          "benchmark": 2668
+        },
+        "landingScreens": 2.5248815165876777,
+        "longestScreens": 10.389810426540285,
+        "medianScreens": 2.862559241706161,
+        "horizontalOverflow": []
+      }
+    },
+    "accessibility": {
+      "v19": {
+        "failingElements": 9,
+        "violations": [
+          {
+            "width": 390,
+            "view": "whole page",
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "elements": 8,
+            "first": "<div class=\"scroll\"><table><thead><tr><th>Saved at (UTC)</th><th>Condition</th><th>Trials</th><th>Final accuracy</th><th>Actions</th></tr></thead><tbody id=\"v15"
+          },
+          {
+            "width": 1280,
+            "view": "whole page",
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "elements": 1,
+            "first": "<div class=\"scroll\" style=\"max-height:340px;overflow:auto\">"
+          }
+        ]
+      },
+      "v20": {
+        "failingElements": 0,
+        "violations": []
+      }
+    },
+    "fullWeight": {
+      "v19": 33858,
+      "v20": 54983
+    },
+    "consoleErrors": {
+      "v19": [],
+      "v20": []
+    },
+    "tasks": {
+      "Complete six practice cases": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Complete, save and reload a configured session": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Analyse a saved session": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Import a V15 export": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Reject a tampered export": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Reject a broken JSON file": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Generate and export an allocation list": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Forecast and score event counts": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Read all three evidence tables": {
+        "v19": "pass",
+        "v20": "pass"
+      },
+      "Open a shared link to the validation section, slow phone": {
+        "v19": "fail",
+        "v20": "pass"
+      },
+      "Audit a CSV of decision records": {
+        "v19": "not available",
+        "v20": "pass"
+      },
+      "Reject an unusable CSV with a reason": {
+        "v19": "not available",
+        "v20": "pass"
+      },
+      "Calculate a study sample size": {
+        "v19": "not available",
+        "v20": "pass"
+      }
+    },
+    "generator": {
+      "v19": {
+        "first100": {
+          "distinct": 2,
+          "largestShare": 0.52,
+          "chiSquare": 200.47999999999996
+        },
+        "first1000": {
+          "distinct": 4,
+          "largestShare": 0.382,
+          "chiSquare": 874.0039999999999
+        },
+        "firstCaseLimits": 1
+      },
+      "v20": {
+        "first100": {
+          "distinct": 6,
+          "largestShare": 0.23,
+          "chiSquare": 8.120000000000001
+        },
+        "first1000": {
+          "distinct": 6,
+          "largestShare": 0.171,
+          "chiSquare": 0.512
+        },
+        "firstCaseLimits": 7
+      }
+    },
+    "parity": {
+      "sessionAnalysisIdentical": true
+    },
+    "reproduction": {
+      "auditTool": {
+        "rows": 13980,
+        "countsMatchPublished": true
+      },
+      "v20": {
+        "differences": 0
+      },
+      "v19": {
+        "differences": 0
+      },
+      "v17": {
+        "differences": 0
+      },
+      "v18": {
+        "differences": 0
+      }
+    }
+  }
+}

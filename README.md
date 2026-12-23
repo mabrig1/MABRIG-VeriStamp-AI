@@ -6,8 +6,10 @@ Research programme led by Mabrig Korie / MABRIG Technologies.
 
 ## Status
 
-Research prototype and reconstructed V13 manuscript (11 December 2026). Not peer reviewed, not a validated operational audit instrument, and not a deployed website. No DOI has been assigned to this work.
+V20 research prototype (23 December 2026) with a V19 manuscript draft. Not peer reviewed, not a validated operational audit instrument, and not a deployed website. No DOI has been assigned to this work.
 
+- [V20 compared with V19: benchmark results](benchmark/RESULTS.md)
+- [V19 manuscript draft](research/manuscript-v19.md)
 - [V13 manuscript (text edition)](research/manuscript-v13.md)
 - [Evidence and provenance register](research/evidence.md)
 - [Research dashboard](site/index.html)
@@ -23,6 +25,18 @@ Harmful and beneficial switching are measured against ground-truth decision outc
 Use Python 3.10+ to run `python analysis/reliance.py` (downloads the pinned public source or accepts a locally supplied original CSV). The dashboard is a dependency-free static prototype; serve `site/` with a local HTTP server or use that directory as the static output on Cloudflare Pages. No live service, telemetry or deployment is configured.
 
 To reproduce temporal forecasts with an authorized local event-count CSV, install numpy, pandas and scikit-learn; for optional TimesFM inference also install the compatible TimesFM PyTorch package and Hugging Face Hub. Run `python analysis/timesfm_v10.py --data /path/to/event_counts.csv --output outputs --timesfm`. Input columns: task, session, bin_index, start_second, end_second, event_count. TimesFM inference is optional and unverified; the script records failures rather than inventing results. The restricted event-count dataset is not included.
+
+## Run, test and benchmark the app
+
+The site needs no build step. Node.js 20.11 or later is needed for the commands below.
+
+```bash
+npm start
+npm test
+npm run benchmark
+```
+
+`npm start` serves the site at http://127.0.0.1:8080. Tests need no packages. The benchmark needs `npm install`; see [benchmark/README.md](benchmark/README.md). After editing the `<style>` block in `site/index.html`, run `npm test`: it prints the new hash for the content security policy.
 
 ## Data use
 
@@ -59,3 +73,17 @@ Re-read the pinned IUI2025_ConvXAI repository (commit a3be833cb6d39639cc66a5f37e
 ## V19 scientific validation and manuscript consolidation (11 December 2026)
 
 Reanalysed the same pinned Study B source and 102 eligible decisions from 70 participants. Compared training prevalence, interface condition, confidence only, and condition plus confidence in participant-held-out and crossed participant/task-held-out validation. No post-advice activity used as a predictor. Combined model AUROC 0.624/0.631 respectively; confidence-only 0.616/0.627 and lowest Brier in both designs. Combined versus condition-only AUROC differences +0.231/+0.177; approximate Bonferroni 97.5% fixed-prediction cluster-bootstrap intervals [0.089,0.376]/[0.043,0.310] for two contrasts, 5,000 draws. Weak baselines, retrospective eligibility, only three wrong-advice tasks, and same-dataset exploratory hypotheses limit interpretation. Results in `site/v19-validation.json`; exact executed JavaScript algorithm in `analysis/validate_v19.cjs` with source-blob verification. Run `node analysis/validate_v19.cjs /path/to/xailabdata_all.csv /path/to/task_details.csv audit.json` using original pinned files. Node CLI not independently rerun. The new [V19 manuscript draft](research/manuscript-v19.md) consolidates executed V17–V19 findings; V13 is preserved. Dashboard includes calibration, task sensitivity and validation filters. No operational risk classifier, new participant recruitment, DOI, submission, live TimesFM inference or external validation claimed. Deployment and browser interaction not independently checked.
+
+## V20 task-focused app, dataset audit and benchmark (23 December 2026)
+
+**App.** The single long page is now nine views that load their code when opened. V14–V19 tools, control IDs, section links and saved sessions still work. New: an audit of your own decision CSV (runs in a browser worker, no upload), a sample size planner for harmful switching, interval charts, and a strict content security policy. Code is in `site/js/`; `core.js` is shared by the page, tests, benchmark and robustness script.
+
+**Neutral decision buttons.** Approve was highlighted and Reject was not, which could push people toward approval in an exercise about over-approval. Both now look the same. Do not pool V19 and V20 practice sessions without noting this change.
+
+**Generator fix.** The V14–V19 random generator gave related results for neighbouring seeds. For every allocation seed from 0 to 99, "No advice" came last in the first block, and only 2 of the 6 possible orders appeared. For every scenario seed from 0 to 99, the first case had the same limit. V20 uses sfc32 seeded by splitmix32. New sessions are exported as `veristamp.synthetic.session.v2`; V15 exports still validate with the old generator. Allocation lists from earlier versions cannot be recreated in V20, so regenerate any that have not been used.
+
+**Published results rerun.** `audit_v17.py`, `audit_v18.py` and `validate_v19.cjs` were run from the pinned source files and matched the published JSON to 1e-9. This is the first recorded run of the V17 and V18 Python scripts and the V19 Node command.
+
+**Robustness of the V19 finding.** `analysis/robustness_v20.mjs` finds that the pooled AUROC used in V19 scores a model with no information at 0.391 instead of 0.5. Low confidence alone, with no fitted model, still separates harmful switches (AUROC 0.655, 95% interval 0.548 to 0.757, permutation p = 0.006). The gain over the condition-only model is not established: scored within folds with models refitted, it is +0.197 (95% interval −0.024 to +0.377), compared with the published +0.231 (0.089 to 0.376). The V19 manuscript has not been changed and needs revision on this point. The analysis is exploratory and uses the same 102 cases.
+
+**Benchmark.** See [RESULTS.md](benchmark/RESULTS.md). V20 is lighter and shorter at first load, but it takes longer to show the evidence tables and is larger in total if every view is opened.
