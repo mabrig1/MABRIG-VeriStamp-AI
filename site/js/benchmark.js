@@ -2,7 +2,7 @@
 import { $, h, pct } from "./ui.js";
 import { CHALLENGES, makeSuite } from "./swarm/cases.js";
 import { runSwarm } from "./swarm/orchestrator.js";
-import { formCheck, singleJudge } from "./swarm/baselines.js";
+import { blindJudge, formCheck, singleJudge } from "./swarm/baselines.js";
 import { score } from "./swarm/metrics.js";
 import { model } from "./console.js";
 
@@ -53,7 +53,7 @@ async function rerun() {
   const make = (id, name, detail, run) => ({ id, name, detail, run, rows: [], calls: 0 });
   const swarm = (engine) => async (c, s) => { const r = await runSwarm(c, { engine, llm, signal }); s.calls += r.modelCalls; return r.incomplete ? null : r.verdict; };
   const systems = [make("rubber", "Rubber stamp", "Accepts every recommendation", async () => "support"), make("form", "VeriStamp V19 rule check", "Policy checked against the form only", async (c) => formCheck(c)), make("rules", "Swarm, rules only", "All agents, no model", swarm("rules"))];
-  if (llm) systems.push(make("judge", "Single model reviewer", "One prompt", async (c, s) => { s.calls++; return singleJudge(c, (q) => llm({ ...q, signal })); }), make("llm", "Swarm, model scouts", "Every document read by a model", swarm("llm")));
+  if (llm) systems.push(make("judge", "Single model, sees the advice", "One prompt", async (c, s) => { s.calls++; return singleJudge(c, (q) => llm({ ...q, signal })); }), make("blind", "Single model, advice hidden", "One prompt", async (c, s) => { s.calls++; return blindJudge(c, (q) => llm({ ...q, signal })); }), make("llm", "Swarm, model scouts", "Every document read by a model", swarm("llm")));
   out.replaceChildren(bar);
   try {
     for (const c of cases) {

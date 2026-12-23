@@ -1,61 +1,75 @@
 # MABRIG VeriStamp AI
 
-Research programme led by Mabrig Korie / MABRIG Technologies.
+An AI recommends, a person approves. Did anyone check? VeriStamp AI is a research lab for that question, led by Mabrig Korie / MABRIG Technologies. It pairs a swarm of checking agents with a console that records what people decide before and after they see advice.
 
-**Beyond the Rubber Stamp:** behavioural evidence and the limits of interaction-log proxies for meaningful human oversight of artificial intelligence.
+> Research prototype. Not peer reviewed, not a validated audit instrument, and not for scoring staff or deciding real cases. All interactive cases are fictional.
 
-## Status
+## Run it
 
-Research prototype and reconstructed V13 manuscript (11 December 2026). Not peer reviewed, not a validated operational audit instrument, and not a deployed website. No DOI has been assigned to this work.
+Needs Node 20 or later. There is nothing to install.
 
-- [V13 manuscript (text edition)](research/manuscript-v13.md)
-- [Evidence and provenance register](research/evidence.md)
-- [Research dashboard](site/index.html)
-- [Decision-outcome analysis](analysis/reliance.py)
-- [Recovered V10 TimesFM forecasting benchmark](analysis/timesfm_v10.py)
+```bash
+npm start
+```
 
-## Scientific scope
+Then open http://localhost:8080. The site is static: any host can serve the `site/` folder, including Cloudflare Pages.
 
-Harmful and beneficial switching are measured against ground-truth decision outcomes. Behavioural sequence and temporal forecasts are exploratory proxies, not measurements of human judgment. The proposed AVII and severity-weighted ESVI require construct validation; TimesFM inference remains unverified.
+## What is in V20
 
-## Reproduction
+- **Swarm console.** You decide first. Then you see the AI's recommendation, and eight agents check it against the documents and support it, challenge it or escalate it. The final decision stays yours.
+- **Benchmark.** The swarm, a single prompt, promptfoo and DeepEval on the same fictional cases and the same model.
+- **Reliance record.** How often you kept a right answer against wrong advice, and fixed a wrong one after right advice.
+- **Receipts.** Each finished case can be saved as a hash-chained record. Any later change shows up when it is checked.
+- **Everything from V14 to V19**, now under Experiments, Analysis, Evidence and Publication. Old links still work. See the [changelog](CHANGELOG.md).
 
-Use Python 3.10+ to run `python analysis/reliance.py` (downloads the pinned public source or accepts a locally supplied original CSV). The dashboard is a dependency-free static prototype; serve `site/` with a local HTTP server or use that directory as the static output on Cloudflare Pages. No live service, telemetry or deployment is configured.
+## How the swarm works
 
-To reproduce temporal forecasts with an authorized local event-count CSV, install numpy, pandas and scikit-learn; for optional TimesFM inference also install the compatible TimesFM PyTorch package and Hugging Face Hub. Run `python analysis/timesfm_v10.py --data /path/to/event_counts.csv --output outputs --timesfm`. Input columns: task, session, bin_index, start_second, end_second, event_count. TimesFM inference is optional and unverified; the script records failures rather than inventing results. The restricted event-count dataset is not included.
+| Agent | Job |
+|---|---|
+| Coordinator | Turns the policy into questions and assigns a scout to every document |
+| Injection sentinel | Sets aside text that tries to instruct the reviewer |
+| Evidence scouts | Read one document each, in parallel, and quote what they find |
+| Grounding check | Discards a claim whose quote is not in the document |
+| Provenance auditor | Prefers the newest official record and flags contradictions |
+| Skeptic | Looks for gaps and sends scouts back with a narrower question |
+| Policy analyst | Tests each condition in code |
+| Arbiter | Supports, challenges or escalates; never decides the case |
 
-## Data use
+A model is only asked to point at words. Code reads the numbers and units out of those words and applies the policy, so a model cannot introduce a figure of its own.
 
-Third-party raw data are deliberately excluded. Source-specific licences apply. The CHI 2026 Overreliance Dataset is noncommercial research-only; do not incorporate it into commercial services. Verify permissions before redistribution. The public repository contains the research manuscript text, study-level summaries, and original project code, not participant-level records.
+Scouts can read with rules (no model), with a model, or with rules first and a model for the gaps. Connect any OpenAI-compatible server, such as Ollama or llama.cpp, or the Claude API with your own key. The key stays in the tab's memory. Without a model nothing leaves the browser; with one, case files go to the service you chose. The Claude connection uses the official SDK and has been tested against a mock only, not the live API.
 
-Research results require independent author review before journal submission.
+<!-- results -->
 
-## V14 research interface
+## How people did with AI advice
 
-The static dashboard now includes six fictional staged decision exercises, in-browser synthetic session CSV export, an illustrative severity-weighted calculator, and four runnable baseline forecasts with optional held-out evaluation and CSV export. The manuscript remains V13. The browser does not execute TimesFM, send participant inputs to a server, or validate AVII/ESVI as operational instruments. Deployment uses the existing `site` directory. The V14 calculation functions were checked with synthetic unit examples; end-to-end browser and live deployment verification remain pending.
+Recomputed here from the authors' public data with `analysis/reliance_v20.py`, using the measures of [Schemmer et al. (2023)](https://doi.org/10.1145/3581641.3584066):
 
-## V15 configurable research studio (11 December 2026)
+| | Kept a right answer against wrong advice | Took right advice when wrong | People with AI, compared with the better of person or AI alone |
+|---|---|---|---|
+| Study A, Lu and Yin 2021 | 80.7% (2,581 of 3,197) | 27.8% (683 of 2,454) | −0.2 points (−0.7 to +0.3) |
+| Study B, He et al. 2025 | 44.1% (45 of 102) | 62.4% (131 of 210) | −4.1 points (−5.9 to −2.4) |
 
-The static site adds seeded fictional scenario generation (6, 12 or 24 trials), intended simulated recommendation accuracy (50/70/90/100%), a no-advice control condition, simulated-advice condition, and simulated-advice-plus-optional-rule-agents condition. Conditions are user-selected, not randomized assignments. The policy, evidence and consistency agents are deterministic rule checkers, not LLM services. Actual displayed advice accuracy is reported separately from the intended probability.
+Brackets are 95% participant-cluster bootstrap intervals. The designs differ, so the rows do not show cause. More in the [V20 addendum](research/addendum-v20.md).
 
-Completed synthetic sessions can be exported as JSON or explicitly stored locally (maximum 30 per browser profile). No server storage, accounts, identity fields or telemetry. The session manager supports individual export/deletion and export/delete all. Data remain educational illustrations, not validated participant research. Preserve all V14 features. The V13 manuscript and outstanding TimesFM inference/construct validation status remain unchanged. Seed reproducibility, ground truth, recommendation-accuracy extremes, outcome denominators, contradiction checks, unique HTML IDs and control references were checked before push. Live deployment and end-to-end browser testing are separate verification steps.
+## Tests
 
-## V16 computational science studio (11 December 2026)
+```bash
+npm test
+```
 
-V16 retains V14/V15 tools and adds client-side analysis of completed V15 synthetic JSON exports (up to 300 sessions and 4 MiB) or locally saved sessions. It rejects duplicate IDs within the imported batch, incomplete sessions, and records inconsistent with the original seed, fictional policy, and generated recommendation. Supplied summaries are ignored. This is consistency checking, not authentication or proof of real human participation.
+```bash
+npm run test:e2e
+```
 
-The analysis groups by review condition, reports equal-session mean initial/final accuracy and paired gain, and pools eligible trial counts for harmful/beneficial switching. Optional 3,000-resample session bootstrap intervals and exact two-sided sign tests are disabled by default and require independent-session assumptions; sign-test p-values are unadjusted. No causal cross-condition comparison. Scripted demonstration data are explicitly labelled. Markdown reports and summary CSV files are generated locally.
+The second needs [Playwright](https://playwright.dev) with Chromium. Both run on every push.
 
-The balanced allocation planner creates reproducible planning slots in blocks of three, not actual participant assignment or concealed randomization. Core synthetic unit checks and static control references passed. Live browser interaction and deployment checks remain separate. V13 remains the research manuscript; no new empirical evidence, validated index, or successful TimesFM inference is claimed. No backend, API credits, new participant data, or repository visibility changes.
+## Repository
 
-## V17 empirical audit and publication workspace (11 December 2026)
+- `site/` the web app; `site/js/swarm/` the agents, cases, scoring and receipts
+- `bench/` the [benchmark](bench/README.md)
+- `analysis/` study reanalyses; `research/` the [V19 manuscript draft](research/manuscript-v19.md), [V20 addendum](research/addendum-v20.md) and [evidence register](research/evidence.md)
 
-Re-fetched the pinned Lu and Yin Experiment 2 CSV (13,980 trials, 466 participants; zero correctness mismatches) and computed 5,000 participant-cluster bootstrap replicates per aggregate row using seed 1717. Results are published in `site/v17-evidence.json`; no raw rows included. The pooled accuracy gain is -0.186 percentage points with an exploratory 95% percentile interval -0.715 to +0.351 percentage points. The nominal versus observed accuracy discrepancy remains unresolved. Python CLI `python analysis/audit_v17.py --output audit.json` reproduces the audit logic using the pinned loader; the actual V17 computation was executed in JavaScript, not the Python CLI. The dashboard adds phase filters, a hypothesis matrix, selected literature and an author self-review checklist. Study B dataset identity was confirmed via TU Delft's research portal (DOI 10.4121/73c9cf9c-abbe-4efb-8dee-f35a1051e168); its computational rerun is still pending. V13 remains the manuscript; no autonomous literature search, validated operational index, LLM inference or TimesFM execution is claimed. Browser testing and deployment verification remain separate.
+## Data and scope
 
-## V18 independent Study B predictive reanalysis (11 December 2026)
-
-Re-read the pinned IUI2025_ConvXAI repository (commit a3be833cb6d39639cc66a5f37ed59493b0563419, source CSV blob 56889470f59a756634184dca00e3a85030bd6167, task-details blob f4bbc8291302aa1967331eafe2bcf6dbcf655f2f). Strict four attention checks and complete paired pages recover 123 participants, 1,230 trials, 369 wrong-advice trials and 102 eligible harmful-switch opportunities from 70 participants (57 switches). The JavaScript rerun used five participant-held-out greedy balanced folds, training-only standardization, L2 logistic regression, and 3,000 participant-cluster resamples of fixed out-of-fold predictions. The new initial-confidence contrast is exploratory: AUROC 0.617 versus 0.508 for context plus time, difference +0.108, 95% interval +0.013 to +0.206. Explanation-activity contrasts include zero. These intervals omit model refitting uncertainty and multiplicity correction; no prospective or causal conclusion. Fold allocation differs from the V13 benchmark. Aggregate results are available in site/v18-study-b.json; analysis/audit_v18.py is an independent Python reproduction implementation that has not yet been executed. Raw participant records are not included. The manuscript remains V13. No live TimesFM or LLM inference, journal submission, DOI, or validated operational metric is claimed.
-
-## V19 scientific validation and manuscript consolidation (11 December 2026)
-
-Reanalysed the same pinned Study B source and 102 eligible decisions from 70 participants. Compared training prevalence, interface condition, confidence only, and condition plus confidence in participant-held-out and crossed participant/task-held-out validation. No post-advice activity used as a predictor. Combined model AUROC 0.624/0.631 respectively; confidence-only 0.616/0.627 and lowest Brier in both designs. Combined versus condition-only AUROC differences +0.231/+0.177; approximate Bonferroni 97.5% fixed-prediction cluster-bootstrap intervals [0.089,0.376]/[0.043,0.310] for two contrasts, 5,000 draws. Weak baselines, retrospective eligibility, only three wrong-advice tasks, and same-dataset exploratory hypotheses limit interpretation. Results in `site/v19-validation.json`; exact executed JavaScript algorithm in `analysis/validate_v19.cjs` with source-blob verification. Run `node analysis/validate_v19.cjs /path/to/xailabdata_all.csv /path/to/task_details.csv audit.json` using original pinned files. Node CLI not independently rerun. The new [V19 manuscript draft](research/manuscript-v19.md) consolidates executed V17–V19 findings; V13 is preserved. Dashboard includes calibration, task sensitivity and validation filters. No operational risk classifier, new participant recruitment, DOI, submission, live TimesFM inference or external validation claimed. Deployment and browser interaction not independently checked.
+Third-party participant records are not included, only study-level summaries. Source licences apply; the CHI 2026 Overreliance Dataset is for noncommercial research only. AVII and ESVI still need construct validation, and TimesFM inference is unverified. No DOI has been assigned. Results need independent author review before journal submission.
