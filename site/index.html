@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-NU+8u8Ex/gKP8Qr05ZKgTglXz1wZ7gjCXRd6PXEI57s='; connect-src 'self'; img-src 'self' data:; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Measure whether human reviewers catch wrong AI advice. Audit decision data in your browser, practise on fictional cases and plan oversight studies.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-du0eAs9WyxsflX/5jt1iXy+pl9o6W6xqBZnrZUgP458='; connect-src 'self'; img-src 'self' data:; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Can you catch the AI when it's wrong? Play six short cases a day, then explore research tools for measuring human review of AI advice.">
+<meta property="og:title" content="Can you catch the AI when it's wrong?">
+<meta property="og:description" content="Six short cases. Everyone in the world gets the same six each day. Free, with no sign-up.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#08111d">
 <title>VeriStamp AI | MABRIG Research Lab</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -38,7 +41,7 @@ h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.03em;mar
 .hero h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;letter-spacing:-.05em;margin:12px 0 20px}
 .hero h1 span{color:var(--accent)}
 .hero p{font-size:1.12rem;max-width:660px}
-.hero{padding:20px 0 28px}
+.hero{padding:20px 0 28px}.hero .note{font-size:.92rem;margin-top:14px}
 h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .panel h2{font-size:1.2rem}
 h3{font-size:1.06rem;margin:0 0 8px}
@@ -131,6 +134,16 @@ table.wide{min-width:920px}
 #export-lab,#v17-export-review{margin-top:16px}
 @media(max-width:760px){th,td{padding:9px 6px}table{font-size:.88rem}}
 details{margin:12px 0}
+.game,#challenge-result{max-width:760px}
+.game h2{font-size:1.5rem;margin:14px 0 0}.game .fine{margin-top:0}.game .rule p{color:var(--text);font-size:1.06rem}
+.game .actions button{flex:1;min-height:54px;font-size:1.06rem}.game h3{margin-top:20px}
+.game{scroll-margin-bottom:14px}.game .label{margin:0}.game progress{display:block}.game .rule{padding:12px 15px}.game .rule p{margin-top:2px}
+.playing .lead,.playing>.section-head{display:none}.playing h1{font-size:1.4rem}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.facts dt,.facts dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.facts dt{color:var(--muted);padding-right:20px}.facts dd{font-weight:650}
+#challenge-headline{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+.answers{margin:0;padding-left:22px;color:var(--muted)}.answers li{margin:0 0 12px}.answers strong{color:var(--text)}
+#challenge-card{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 </style>
 <noscript><link rel="stylesheet" href="./noscript.css"></noscript>
@@ -141,24 +154,27 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="shell">
 <a class="brand" href="#overview"><span class="mark" aria-hidden="true">V</span> VeriStamp AI <small>V20</small></a>
-<nav aria-label="Main"><a href="#overview" aria-current="page">Overview</a><a href="#practice">Practise</a><a href="#swarm">Swarm</a><a href="#sessions">Sessions</a><a href="#audit">Audit data</a><a href="#plan">Plan a study</a><a href="#evidence">Evidence</a><a href="#tools">Tools</a><a href="#publication">Publication</a><a href="#benchmark">Benchmark</a></nav>
+<nav aria-label="Main"><a href="#challenge">Challenge</a><a href="#practice">Practise</a><a href="#swarm">Swarm</a><a href="#sessions">Sessions</a><a href="#audit">Audit data</a><a href="#plan">Plan a study</a><a href="#evidence">Evidence</a><a href="#tools">Tools</a><a href="#publication">Publication</a><a href="#benchmark">Benchmark</a></nav>
 </div></header>
 <main id="main" class="shell" tabindex="-1">
 <noscript><p class="notice">The interactive tools need JavaScript. All text on this page is shown below.</p></noscript>
 
 <div class="view active" id="overview" data-title="Overview">
 <div class="hero"><div>
-<h1 tabindex="-1">Beyond the <span>rubber stamp.</span></h1>
-<p>A reviewer who approves every AI recommendation leaves the same record as one who checks it. VeriStamp compares decisions made before and after AI advice with the correct answer, so you can see whether human review is catching mistakes.</p>
-<div class="actions"><a class="btn" href="#audit">Audit your decision data</a><a class="btn secondary" href="#practice">Try six cases yourself</a></div>
+<h1 tabindex="-1">Can you catch the AI <span>when it's wrong?</span></h1>
+<p>Six short cases. Decide for yourself, see what the AI recommends, then make your final call. Everyone in the world gets the same six each day.</p>
+<div class="actions"><a class="btn" href="#challenge">Play today's challenge</a><a class="btn secondary" href="#audit">Audit your own data</a></div>
+<p class="note">Free, with no sign-up. Your answers stay in your browser.</p>
 </div></div>
+<section><h2>Why it matters</h2>
+<p>A reviewer who approves every AI recommendation leaves the same record as one who checks it. VeriStamp compares decisions made before and after AI advice with the correct answer, so you can see whether human review is catching mistakes.</p>
 <div class="grid">
 <div class="tile"><span class="num">19.3%</span>of correct first decisions were lost to wrong AI advice in Study A<small>616 of 3,197 opportunities, 466 participants</small></div>
 <div class="tile"><span class="num">55.9%</span>were lost in Study B, a loan-review task<small>57 of 102 opportunities, 70 participants</small></div>
 <div class="tile"><span class="num">−0.2 pp</span>change in overall accuracy after advice in Study A (percentage points)<small>95% interval −0.7 to +0.4, so no demonstrated gain</small></div>
 </div>
-<p class="fine">Published third-party experiments, reanalysed here. The two studies differ in design and should not be compared directly. <a href="#empirical-audit">See the evidence</a></p>
-<section><h2>What you can do here</h2>
+<p class="fine">Published third-party experiments, reanalysed here. The two studies differ in design and should not be compared directly. <a href="#empirical-audit">See the evidence</a></p></section>
+<section><h2>For researchers and teams</h2>
 <div class="cards">
 <a class="card" href="#audit"><h3>Audit data</h3><p>Load a CSV of decisions. Get switching rates, intervals and a report. The file stays in your browser.</p></a>
 <a class="card" href="#practice"><h3>Practise</h3><p>Decide fictional cases before and after simulated AI advice, then see how often you were swayed.</p></a>
@@ -169,6 +185,26 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:600}
 </div></section>
 <p class="notice">Exploratory research prototype. It is not peer reviewed, and it is not validated for scoring employees, deciding eligibility or any operational use.</p>
 </div>
+
+<div class="view" id="challenge" data-title="Challenge">
+<h1 tabindex="-1">Can you catch the AI?</h1>
+<p class="lead">Decide on your own, then see what the AI recommends. It is simulated and sometimes wrong. All cases are fictional.</p>
+<div class="section-head"><p id="challenge-day" tabindex="-1">Loading the cases…</p><button type="button" class="secondary" id="challenge-today" hidden>Play today's set</button></div>
+<div class="panel game" id="challenge-play" hidden>
+<p class="label" id="challenge-progress"></p><progress id="challenge-meter" value="0" max="6" aria-label="Cases finished"></progress>
+<h2 id="challenge-title" tabindex="-1"></h2><p class="fine" id="challenge-place"></p>
+<div class="rule"><strong>The rule</strong><p id="challenge-rule"></p></div>
+<dl class="facts" id="challenge-facts"></dl>
+<div class="advice" id="challenge-ai" tabindex="-1" hidden><div class="label">The AI recommends</div><p class="big" id="challenge-advice"></p><p id="challenge-reason"></p><p>You first said: <strong id="challenge-first"></strong></p></div>
+<h3 id="challenge-step"></h3>
+<div class="actions"><button type="button" class="secondary" id="challenge-approve">Approve</button><button type="button" class="secondary" id="challenge-reject">Reject</button></div></div>
+<div id="challenge-result" hidden>
+<div class="panel"><h2 id="challenge-headline" tabindex="-1"></h2><p id="challenge-summary"></p><div class="grid" id="challenge-tiles"></div><p class="fine">Six cases make a game, not a measure of your judgement. In one published experiment, people lost about 1 in 5 of their right answers after wrong AI advice. <a href="#empirical-audit">See the evidence</a></p></div>
+<div class="panel stack" id="challenge-share"><h2>Challenge a friend</h2><p>They get the same six cases. The card does not give away the answers.</p><canvas id="challenge-card" role="img" aria-label="Result card"></canvas>
+<div class="actions"><button type="button" id="share-send" hidden>Share</button><button type="button" class="secondary" id="share-copy">Copy result and link</button><button type="button" class="secondary" id="share-image">Save the picture</button></div><p id="share-status" role="status"></p><textarea id="share-text" aria-label="Your result to copy" readonly hidden></textarea></div>
+<div class="panel stack"><h2>The answers</h2><ol class="answers" id="challenge-review"></ol></div>
+<div class="panel stack"><h2>Keep going</h2><p id="challenge-history"></p><p id="challenge-next"></p><div class="actions"><button type="button" id="challenge-extra">Play an extra set</button><button type="button" class="secondary" id="challenge-clear">Delete my results</button></div></div>
+</div></div>
 
 <div class="view" id="practice" data-title="Practise">
 <h1 tabindex="-1">Practise reviewing AI advice</h1>

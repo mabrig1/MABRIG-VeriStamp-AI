@@ -78,7 +78,7 @@ Reanalysed the same pinned Study B source and 102 eligible decisions from 70 par
 
 ## V20 task-focused app, dataset audit and benchmark (23 December 2026)
 
-**App.** The single long page is now ten views that load their code when opened. V14–V19 tools, control IDs, section links and saved sessions still work. New: an audit of your own decision CSV (runs in a browser worker, no upload), a sample size planner for harmful switching, interval charts, and a strict content security policy. Code is in `site/js/`; `core.js` is shared by the page, tests, benchmark and robustness script.
+**App.** The single long page is now eleven views that load their code when opened. V14–V19 tools, control IDs, section links and saved sessions still work. New: an audit of your own decision CSV (runs in a browser worker, no upload), a sample size planner for harmful switching, interval charts, and a strict content security policy. Code is in `site/js/`; `core.js` is shared by the page, tests, benchmark and robustness script.
 
 **Neutral decision buttons.** Approve was highlighted and Reject was not, which could push people toward approval in an exercise about over-approval. Both now look the same. Do not pool V19 and V20 practice sessions without noting this change.
 
@@ -97,3 +97,12 @@ Reanalysed the same pinned Study B source and 102 eligible decisions from 70 par
 **Reliance measures.** `analysis/reliance_v20.py` adds one finding: in Study B, people with AI finished 4.1 points below the AI working alone (95% interval 2.4 to 5.9 below), although advice helped them by 4.6 points. Results are in `site/v20-reliance.json`. It is exploratory and not yet in the manuscript.
 
 **Case benchmark.** On 64 new fictional free-prose cases with one small local model (Qwen2.5-1.5B), the swarm handled 63 correctly, against 35 and 44 for two single prompts using the same model. Without a model it handled 39, because it stops every free-prose case. promptfoo (20) and DeepEval (25) were also run, but the model could not grade reliably in the format used, so this is not evidence that the swarm is better than either tool. The same project wrote the cases and the swarm. See [benchmark/swarm/README.md](benchmark/swarm/README.md).
+
+## Daily challenge (24 December 2026)
+
+The home page now opens with a public game: "Can you catch the AI when it's wrong?" Players decide six short fictional cases, see a simulated recommendation, then make a final decision. The set changes at 00:00 UTC and is the same for everyone. At the end they see how many AI mistakes they caught, how many right answers the AI talked them out of, and a card they can share. A shared link opens the same day's set and does not reveal answers.
+
+- **Cases.** Twelve templates in `site/js/challenge/cases.js` fill in new numbers from the date. The AI is wrong two to four times in each set. Its reasons are the same whether it is right or wrong, so the wording gives nothing away. `tests/challenge.test.mjs` works out every answer again from the text players see, for 3,000 days.
+- **Changing cases.** Editing a template changes past days too, so results already saved in a browser may be scored differently.
+- **Privacy.** Answers stay in the player's browser (`veristamp-challenge-v1` in local storage) and can be deleted from the result page. Nothing is collected, so the site cannot tell how many people play.
+- **Limits.** It is a game in English, not a validated measure of judgement, and it has not been tested with real players.

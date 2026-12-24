@@ -2,6 +2,7 @@ import { $ } from "./dom.js";
 
 /* Each view's code loads the first time the view opens. */
 const modules = {
+  challenge: () => import("./challenge/play.js"),
   practice: () => import("./practice.js"), sessions: () => import("./practice.js").then(() => import("./sessions.js")),
   swarm: () => import("./swarm/console.js"),
   audit: () => import("./audit.js"), plan: () => import("./plan.js"), evidence: () => import("./evidence.js"),
@@ -21,10 +22,11 @@ async function show(first) {
   document.querySelectorAll(".view.active").forEach(v => v.classList.remove("active"));
   view.classList.add("active");
   document.title = `${view.dataset.title} | VeriStamp AI`;
-  document.querySelectorAll("nav a").forEach(a => {
+  document.querySelectorAll(".brand, nav a").forEach(a => {
     if (a.hash.slice(1) !== view.id) return a.removeAttribute("aria-current");
     a.setAttribute("aria-current", "page");
-    const nav = a.parentElement;
+    const nav = a.closest("nav");
+    if (!nav) return;
     nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
   });
   const place = () => {

@@ -1,18 +1,18 @@
 # V20 compared with V19
 
-V20 against V19 (commit 9df44bf), measured on 2026-12-23 with the same browser, server and tasks. Timings are medians of 11 loads each.
+V20 against V19 (commit 9df44bf), measured on 2026-12-24 with the same browser, server and tasks. Timings are medians of 11 loads each.
 
 | Measure | V19 | V20 | Change |
 |---|---:|---:|---:|
-| First content visible, slow phone | 0.28 s | 0.25 s | −9% |
-| Main content visible, slow phone | 0.28 s | 0.26 s | −6% |
-| Everything loaded for the first screen | 0.77 s | 0.37 s | −53% |
-| Data for the first screen | 33.1 KB | 17.8 KB | −46% |
-| Evidence tables visible, slow phone | 0.79 s | 1.01 s | +28% |
+| First content visible, slow phone | 0.33 s | 0.28 s | −14% |
+| Main content visible, slow phone | 0.33 s | 0.28 s | −14% |
+| Everything loaded for the first screen | 0.84 s | 0.38 s | −55% |
+| Data for the first screen | 33.1 KB | 18.8 KB | −43% |
+| Evidence tables visible, slow phone | 0.89 s | 1.07 s | +20% |
 | Requests for the first screen | 9 | 3 | −67% |
-| Data if every section is opened | 33.1 KB | 86.3 KB | +161% |
-| Browser work to load | 151 ms | 48 ms | −68% |
-| Landing page length on a phone | 27.1 screens | 2.9 screens | −89% |
+| Data if every section is opened | 33.1 KB | 95.9 KB | +190% |
+| Browser work to load | 201 ms | 57 ms | −71% |
+| Landing page length on a phone | 27.1 screens | 3.2 screens | −88% |
 | Longest page on a phone | 27.1 screens | 12.3 screens | −55% |
 | Elements failing automated accessibility rules | 9 | 0 | −9 |
 | Existing tasks completed, of 10 | 9 | 10 | +1 |

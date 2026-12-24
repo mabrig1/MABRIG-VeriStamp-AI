@@ -16,7 +16,7 @@ const exec = promisify(execFile), root = path.resolve(import.meta.dirname, "..")
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "veristamp-bench-"));
 execFileSync("tar", ["-x", "-C", tmp], { input: execFileSync("git", ["-C", root, "archive", baseline, "site", "analysis"], { maxBuffer: 1 << 28 }) });
 const sites = { v19: await serve(path.join(tmp, "site")), v20: await serve(path.join(root, "site")) }, names = Object.keys(sites);
-const VIEWS = ["overview", "practice", "swarm", "sessions", "audit", "plan", "evidence", "tools", "publication", "benchmark"];
+const VIEWS = ["overview", "challenge", "practice", "swarm", "sessions", "audit", "plan", "evidence", "tools", "publication", "benchmark"];
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const iqr = a => { const s = [...a].sort((x, y) => x - y); return [s[Math.floor(s.length * 0.25)], s[Math.floor(s.length * 0.75)]]; };
 const browser = await chromium.launch(), results = {};
