@@ -3,5 +3,7 @@
   "name": "mabrig-veristamp-ai",
   "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site" },
+  // Branch builds run "wrangler preview", which refuses to start without this block.
+  "previews": {}
 }
